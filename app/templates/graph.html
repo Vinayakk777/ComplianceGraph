@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Graph Explorer — LexGraph{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <h1>Graph Explorer</h1>
+  <p>Visualize the citation graph, entity graph, and community structure. Click nodes to see evidence passages.</p>
+</div>
+
+<div id="graph-status" class="status-banner" role="status" aria-live="polite"></div>
+
+<div class="graph-controls">
+  <div class="control-row">
+    <label for="view-select">View</label>
+    <select id="view-select">
+      <option value="citation">Citation Graph (Case → Case)</option>
+      <option value="entity">Entity Graph (Entity/Concept → RELATES_TO)</option>
+      <option value="community">Community View (Entities colored by community_id)</option>
+    </select>
+  </div>
+
+  <div class="control-row" id="entity-filters" style="display: none;">
+    <label for="type-filter">Node Types</label>
+    <select id="type-filter" multiple>
+      <option value="Case">Case</option>
+      <option value="Chunk">Chunk</option>
+      <option value="Provision">Provision</option>
+    </select>
+  </div>
+
+  <div class="control-row" id="entity-type-filters" style="display: none;">
+    <label for="entity-type-filter">Types</label>
+    <select id="entity-type-filter" multiple>
+      <option value="Entity">Entity</option>
+      <option value="Concept">Concept</option>
+    </select>
+  </div>
+
+  <div class="control-row" id="community-filters" style="display: none;">
+    <label for="community-filter">Community</label>
+    <select id="community-filter">
+      <option value="">All Communities</option>
+    </select>
+  </div>
+
+  <div class="control-row" id="doc-filter-row" style="display: none;">
+    <label for="doc-filter">Doc ID</label>
+    <input type="text" id="doc-filter" placeholder="e.g., lexg-001" />
+  </div>
+
+  <div class="control-row">
+    <label for="limit-input">Node Limit (max 500)</label>
+    <input type="number" id="limit-input" value="500" min="1" max="500" />
+  </div>
+</div>
+
+<div class="graph-legend" id="graph-legend" role="img" aria-label="Graph legend"></div>
+
+<div class="graph-container">
+  <div id="cy" class="cy"></div>
+  <div id="side-panel" class="side-panel" role="complementary" aria-label="Node/Edge details">
+    <div class="side-panel-header">
+      <h3>Details</h3>
+      <button id="close-panel" class="button-secondary" aria-label="Close panel">✕</button>
+    </div>
+    <div class="side-panel-content"></div>
+  </div>
+</div>
+
+<div class="search-box-wrapper">
+  <label for="graph-search">Search nodes</label>
+  <input type="search" id="graph-search" placeholder="Type to highlight matching nodes…" />
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/cytoscape@3.30.1/dist/cytoscape.min.js"></script>
+<script src="{{ url_for('static', path='graph.js') }}"></script>
+{% endblock %}

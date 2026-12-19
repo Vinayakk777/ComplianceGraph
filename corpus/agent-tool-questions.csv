@@ -1,0 +1,17 @@
+question_id,question,expected_first_tool,expected_tools,expected_doc_id,expect_abstain,notes
+t01,What did the court hold in [2024] LEXG 04?,citation_lookup,citation_lookup,lexg-004,false,Exact neutral citation.
+t02,What does case SYC/ARB/03/2024 decide about emergency arbitrator orders?,citation_lookup,citation_lookup,lexg-003,false,Exact case number.
+t03,Summarise the holding in Kestrel Logistics v. Ardent Metals.,citation_lookup,citation_lookup,lexg-002,false,Exact case title.
+t04,What is the holding in lexg-008?,citation_lookup,citation_lookup,lexg-008,false,Exact doc ID.
+t05,Find the exact phrase "self-contained agreement that survives the termination".,fulltext_search,fulltext_search,lexg-001,false,Quoted phrase.
+t06,Which fixture uses the words "patent illegality"?,fulltext_search,fulltext_search,lexg-002,false,Distinctive keyword.
+t07,Search for "commercially sensitive material" in the corpus.,fulltext_search,fulltext_search,lexg-008,false,Explicit keyword search.
+t08,Can an arbitration clause outlive the contract it appears in?,vector_search,vector_search,lexg-001,false,Conceptual paraphrase.
+t09,What happens to an arbitration agreement when the commercial relationship ends?,vector_search,vector_search,lexg-001,false,Conceptual paraphrase.
+t10,Explain the difference between where arbitration is legally based and where hearings happen.,vector_search,vector_search,lexg-004,false,Conceptual seat versus venue.
+t11,Starting from doc lexg-001 which related case cites it?,graph_traverse,graph_traverse,lexg-002,false,Citation-network question with a doc ID.
+t12,Traverse the citation graph from lexg-002 and find connected cases.,graph_traverse,graph_traverse,lexg-001,false,Explicit graph traversal.
+t13,Which cases are linked to lexg-007?,graph_traverse,graph_traverse,lexg-001,false,Citation-network question.
+t14,Which case cites [2024] LEXG 01 and what did it confirm?,citation_lookup,citation_lookup|graph_traverse,lexg-002,false,Resolve citation then traverse.
+t15,What is the tax rate on arbitration awards?,vector_search,vector_search|fulltext_search,,true,Unsupported question; should abstain.
+t16,What did [2024] LEXG 99 hold?,citation_lookup,citation_lookup|vector_search,,true,Missing citation; should abstain.

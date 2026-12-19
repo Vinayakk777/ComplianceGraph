@@ -1,0 +1,48 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 07
+ORRIN FINANCE v. BLUEPEAK SECURITIES
+SYC/ARB/07/2024
+Decided: 25 June 2024
+Bench: Justice T. Arden and Justice S. Iyer
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Orrin Finance and Bluepeak Securities entered into an advisory agreement with
+an arbitration clause. Orrin alleged that Bluepeak had misrepresented the
+performance of an investment product and commenced proceedings before the
+LexGraph Synthetic Court.
+
+3. Bluepeak applied to refer the parties to arbitration. Orrin opposed the
+application, arguing that the dispute involved fraud and was therefore not
+arbitrable.
+
+4. The court held that allegations of fraud do not by themselves displace an
+arbitration agreement. The court must examine whether the fraud allegation is a
+genuine dispute that falls within the scope of the clause, or whether it is a
+device to avoid arbitration.
+
+5. The court further held that the court must refer the parties to arbitration
+unless the arbitration agreement is null and void, inoperative, or incapable of
+being performed. The threshold is not whether the claim is likely to succeed.
+
+6. The court rejected Orrin's argument that the fraud allegation required a
+full trial before the arbitration could proceed. A mini-trial on the merits at
+the referral stage would defeat the purpose of the agreement.
+
+7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the
+proposition that the arbitration clause is a self-contained agreement. The
+court held that the same principle applies where the allegation is fraud.
+
+8. Orrin also argued that the arbitration clause was inoperative because the
+advisory agreement had been terminated. The court rejected that argument for
+the reasons given in Rao.
+
+9. The court referred the parties to arbitration and stayed the proceedings
+before it. The tribunal was directed to decide the fraud allegation and any
+related claims.
+
+10. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

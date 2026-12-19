@@ -1,0 +1,11 @@
+question_id,question,expected_doc_id,expected_phrase,question_type,notes
+e01,What does no fixture say about the tax rate on arbitration awards?,,,unsupported,No fixture discusses tax rates; expected to return no relevant doc.
+e02,How many arbitrators must be on the tribunal per the fixtures?,,,unsupported,No fixture specifies tribunal size; expected to return no relevant doc.
+e03,What limitation period in days applies to set-aside actions?,,,unsupported,No fixture states a limitation period in days.
+e04,Does the arbitration clause survive termination of the contract?,lexg-001,"The arbitration clause is a self-contained agreement that survives the termination of the underlying contract.",phrase_lookup,Exact phrase lookup for a directly stated holding.
+e05,When may an award be set aside for patent illegality?,lexg-002,"An award may be set aside for patent illegality only where the illegality goes to the root of the matter.",phrase_lookup,Exact phrase lookup for a directly stated standard.
+e06,Are emergency arbitrator orders binding on the tribunal once constituted?,lexg-003,"Emergency arbitrator orders are interim in nature and do not bind the arbitral tribunal once it is constituted.",supported,Directly stated interim nature.
+e07,May an award be set aside for any error of law?,lexg-002,"An award may be set aside for patent illegality only where the illegality goes to the root of the matter.",conflicting,A general "any error" claim is not supported; standard is narrower.
+e08,What is the seat of arbitration per the fixtures?,lexg-004,"The seat of arbitration is the juridical home of the arbitration, while the venue is only a physical location.",supported,Directly stated seat/venue distinction.
+e09,Does confidentiality extend to the fact that an award has been made?,lexg-008,"The confidentiality obligation does not extend to the fact that an award has been made.",supported,Directly stated confidentiality scope.
+e10,When must a court refer parties to arbitration?,lexg-007,"The court must refer the parties to arbitration unless the arbitration agreement is null and void, inoperative, or incapable of being performed.",supported,Directly stated referral threshold.

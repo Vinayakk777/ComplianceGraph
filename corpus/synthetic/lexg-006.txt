@@ -1,0 +1,46 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 06
+ASTER MINING v. QUARRY UNION
+SYC/ARB/06/2024
+Decided: 7 June 2024
+Bench: Justice R. Sol and Justice A. Sen
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Aster Mining and Quarry Union entered into a mineral supply agreement with an
+arbitration clause. A dispute arose over the quality of extracted material.
+Aster sent a request for arbitration by courier on 3 January 2024.
+
+3. Quarry Union received the request on 8 January 2024. It argued that the claim
+was time-barred because the limitation period had expired on 5 January 2024.
+
+4. The question was whether arbitration commenced on the date the request was
+posted or the date it was received.
+
+5. The court held that the arbitration commences on the date the request for
+arbitration is received by the respondent. The date of posting is not the
+commencement date unless the Act or the arbitration agreement provides
+otherwise.
+
+6. The court explained that a request for arbitration must be in writing and
+must identify the dispute. It need not be in any particular form, but it must
+make clear that the sender is invoking arbitration.
+
+7. Aster argued that the courier delay was outside its control. The court
+accepted that the delay was unfortunate, but held that the statutory trigger is
+receipt, not dispatch.
+
+8. The court also rejected Quarry Union's argument that the request was invalid
+because it did not name a proposed arbitrator. The Act permits the parties to
+agree on a procedure, and the request had invited Quarry Union to propose a
+panel.
+
+9. Because the request was received on 8 January 2024, after the limitation
+period had expired, the claim was held to be time-barred. The tribunal had no
+jurisdiction to proceed.
+
+10. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

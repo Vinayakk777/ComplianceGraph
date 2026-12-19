@@ -1,0 +1,45 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 05
+VEYRA HEALTH v. LUMEN DIAGNOSTICS
+SYC/ARB/05/2024
+Decided: 19 May 2024
+Bench: Justice M. Quill and Justice S. Iyer
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Veyra Health and Lumen Diagnostics entered into a diagnostics services
+agreement. A dispute arose over unpaid invoices. The tribunal awarded a sum to
+Lumen and ordered Veyra to pay the costs of the arbitration.
+
+3. Veyra challenged the costs order. It argued that the tribunal had not given
+reasons for departing from the general rule that the unsuccessful party pays.
+
+4. The court held that costs must follow the event unless the tribunal records
+reasons for a different allocation. The tribunal's reasons need not be lengthy,
+but they must be intelligible and connected to the circumstances of the case.
+
+5. The court reviewed the award. The tribunal had recorded that Veyra had
+rejected two reasonable settlement offers and had prolonged the proceedings.
+Those reasons were sufficient to justify the costs order.
+
+6. Veyra also challenged the award of interest. It argued that the tribunal had
+no power to award interest after the date of the award.
+
+7. The court held that the tribunal may award interest on the whole or part of
+the sum awarded. The power includes interest for the period before the award and
+may, where the Act permits, continue after the award.
+
+8. The court noted that the hearings were held in another city for convenience,
+but the seat was not changed. That arrangement did not affect the tribunal's
+authority to award costs or interest.
+
+9. The court rejected the argument that the costs order was disproportionate.
+The tribunal had considered the amount in dispute, the conduct of the parties,
+and the complexity of the issues.
+
+10. The challenge was dismissed. The costs order and the interest award were
+upheld. This fixture is intended to exercise chunking, passage search, and
+citation linking. It is not legal advice and must not be cited as authority.

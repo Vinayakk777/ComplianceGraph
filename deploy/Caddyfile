@@ -1,0 +1,32 @@
+# Caddy reverse proxy for LexGraph.
+#
+# Environment (from compose.prod.yaml / .env):
+#   DOMAIN           public hostname, e.g. lexgraph.example.com
+#   BASIC_AUTH_USER  username for HTTP basic auth
+#   BASIC_AUTH_HASH  bcrypt hash from `caddy hash-password`
+#
+# TLS certificates are issued and renewed automatically by Caddy.
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+	}
+
+	# The app already sets security headers; these are defense in depth.
+	reverse_proxy app:8000
+
+	log {
+		output stdout
+		format console
+	}
+}

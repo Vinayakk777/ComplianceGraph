@@ -1,0 +1,444 @@
+{
+  "evaluation": "GraphRAG local/global routing and thematic key-point coverage",
+  "metric_confidence": "SOFTER METRIC. Key-point coverage is a keyword check over extractive/free-text answers. It is not comparable to the deterministic Recall@k or first-tool-accuracy numbers, and it does not establish legal accuracy.",
+  "note": "Synthetic fixtures only. Global answers are assembled from retrieved passages and community context; a key-point hit is not a correctness judgment.",
+  "planner": {
+    "name": "groq",
+    "model": "openai/gpt-oss-120b",
+    "llm_used": true
+  },
+  "graphrag_context": {
+    "entities": 104,
+    "relationships": 80,
+    "communities": 17,
+    "summaries": 23,
+    "too_small": 10
+  },
+  "questions": 13,
+  "global_questions": 8,
+  "local_questions": 5,
+  "first_tool_accuracy": 1.0,
+  "global_first_tool_accuracy": 1.0,
+  "global_routing_accuracy": 1.0,
+  "local_global_avoidance_accuracy": 1.0,
+  "mean_key_point_coverage": 0.6438,
+  "tool_usage_counts": {
+    "global_search": 8,
+    "fulltext_search": 7,
+    "vector_search": 4,
+    "citation_lookup": 4,
+    "graph_traverse": 1
+  },
+  "per_question": [
+    {
+      "question_id": "g01",
+      "question": "What common grounds for challenging arbitral awards appear across these cases?",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search",
+        "fulltext_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "public policy",
+        "patent illegality",
+        "tribunal procedure",
+        "jurisdiction"
+      ],
+      "key_points_hit": [
+        "public policy",
+        "tribunal procedure",
+        "jurisdiction"
+      ],
+      "key_point_coverage": 0.75,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. 6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Veyra also challenged the award of interest. It argued that the tribunal had no power to award interest after the date of the award. 7. The court held that the tribunal may award interest on the whole or part of the sum awarded. The power includes interest for the period before the award and may, where the Act permits, continue after the award. 8. The court noted that the hearings were held in another city for convenience, but the seat was not changed. That arrangement did not affect the tribunal's authority to award costs or interest. 9. The court rejected the argument that the costs order was disproportionate. The tribunal had considered the amount in dispute, the conduct of the parties, and the complexity of the issues. 10. The challenge was dismissed. The costs order and the interest award were upheld. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 3,
+      "run_id": 332
+    },
+    {
+      "question_id": "g02",
+      "question": "Summarize the overall themes in the synthetic fixtures.",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "arbitration clause survival",
+        "seat versus venue",
+        "public policy",
+        "confidentiality",
+        "emergency arbitrator"
+      ],
+      "key_points_hit": [
+        "arbitration clause survival",
+        "seat versus venue",
+        "public policy",
+        "emergency arbitrator"
+      ],
+      "key_point_coverage": 0.8,
+      "abstained": false,
+      "reason": null,
+      "answer": "11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 333
+    },
+    {
+      "question_id": "g03",
+      "question": "Which legal principles recur across the arbitration disputes?",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "arbitration clause survives termination",
+        "seat of arbitration",
+        "public policy",
+        "jurisdiction"
+      ],
+      "key_points_hit": [
+        "arbitration clause survives termination",
+        "seat of arbitration",
+        "public policy",
+        "jurisdiction"
+      ],
+      "key_point_coverage": 1.0,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Veyra also challenged the award of interest. It argued that the tribunal had no power to award interest after the date of the award. 7. The court held that the tribunal may award interest on the whole or part of the sum awarded. The power includes interest for the period before the award and may, where the Act permits, continue after the award. 8. The court noted that the hearings were held in another city for convenience, but the seat was not changed. That arrangement did not affect the tribunal's authority to award costs or interest. 9. The court rejected the argument that the costs order was disproportionate. The tribunal had considered the amount in dispute, the conduct of the parties, and the complexity of the issues. 10. The challenge was dismissed. The costs order and the interest award were upheld. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 334
+    },
+    {
+      "question_id": "g04",
+      "question": "What themes connect the cases about arbitration agreements and termination?",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "self-contained agreement",
+        "survives termination",
+        "commercial relationship ends",
+        "jurisdiction"
+      ],
+      "key_points_hit": [
+        "commercial relationship ends",
+        "jurisdiction"
+      ],
+      "key_point_coverage": 0.5,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. 6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 335
+    },
+    {
+      "question_id": "g05",
+      "question": "Across the corpus, what reasons do courts give for refusing to interfere with awards?",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search",
+        "fulltext_search",
+        "fulltext_search",
+        "vector_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "mere error of law",
+        "not an appeal",
+        "patent illegality",
+        "root of the matter",
+        "reweigh evidence"
+      ],
+      "key_points_hit": [
+        "reweigh evidence"
+      ],
+      "key_point_coverage": 0.2,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. 6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Veyra also challenged the award of interest. It argued that the tribunal had no power to award interest after the date of the award. 7. The court held that the tribunal may award interest on the whole or part of the sum awarded. The power includes interest for the period before the award and may, where the Act permits, continue after the award. 8. The court noted that the hearings were held in another city for convenience, but the seat was not changed. That arrangement did not affect the tribunal's authority to award costs or interest. 9. The court rejected the argument that the costs order was disproportionate. The tribunal had considered the amount in dispute, the conduct of the parties, and the complexity of the issues. 10. The challenge was dismissed. The costs order and the interest award were upheld. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 4,
+      "run_id": 336
+    },
+    {
+      "question_id": "g06",
+      "question": "What common procedural issues arise in these arbitration disputes?",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "tribunal jurisdiction",
+        "hearing venue",
+        "remote hearing",
+        "reasons",
+        "procedural history"
+      ],
+      "key_points_hit": [
+        "tribunal jurisdiction",
+        "hearing venue",
+        "remote hearing",
+        "reasons",
+        "procedural history"
+      ],
+      "key_point_coverage": 1.0,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. 6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 337
+    },
+    {
+      "question_id": "g07",
+      "question": "Summarize the recurring grounds on which parties challenge tribunal authority.",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "jurisdiction",
+        "composition",
+        "procedure",
+        "public policy",
+        "patent illegality"
+      ],
+      "key_points_hit": [
+        "jurisdiction",
+        "public policy"
+      ],
+      "key_point_coverage": 0.4,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Veyra also challenged the award of interest. It argued that the tribunal had no power to award interest after the date of the award. 7. The court held that the tribunal may award interest on the whole or part of the sum awarded. The power includes interest for the period before the award and may, where the Act permits, continue after the award. 8. The court noted that the hearings were held in another city for convenience, but the seat was not changed. That arrangement did not affect the tribunal's authority to award costs or interest. 9. The court rejected the argument that the costs order was disproportionate. The tribunal had considered the amount in dispute, the conduct of the parties, and the complexity of the issues. 10. The challenge was dismissed. The costs order and the interest award were upheld. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 338
+    },
+    {
+      "question_id": "g08",
+      "question": "What patterns appear in how the fixtures treat the seat of arbitration and hearings?",
+      "question_type": "global",
+      "expected_first_tool": "global_search",
+      "expected_tools": [
+        "global_search"
+      ],
+      "selected_tools": [
+        "global_search"
+      ],
+      "first_tool": "global_search",
+      "first_tool_correct": true,
+      "global_routed": true,
+      "key_points": [
+        "seat is juridical home",
+        "venue is physical location",
+        "remote hearing",
+        "change of seat in writing"
+      ],
+      "key_points_hit": [
+        "remote hearing",
+        "change of seat in writing"
+      ],
+      "key_point_coverage": 0.5,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. 6. The tribunal had marked a pricing table as [REDACTED \u2014 SYNTHETIC] in the version circulated to the parties. The court approved that redaction because the table was not relied on in the reasoning. 7. The court also considered whether the existence of the award could be published. It held that the confidentiality obligation does not extend to the fact that an award has been made. The parties and the tribunal may disclose the existence of the award, but not its confidential contents. 8. Torin argued that it should be allowed to publish the entire award because it had been cited in a public filing. The court rejected that argument. A limited reference in a filing does not waive confidentiality over the whole document. 9. The court directed that any published version omit the pricing table and the names of the affected customers. The remainder of the award could be published with a note explaining the redactions. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 339
+    },
+    {
+      "question_id": "l01",
+      "question": "What did the court hold in [2024] LEXG 04?",
+      "question_type": "local",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup"
+      ],
+      "selected_tools": [
+        "citation_lookup",
+        "fulltext_search",
+        "vector_search"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "global_routed": false,
+      "key_points": [
+        "seat of arbitration",
+        "venue",
+        "supervisory jurisdiction"
+      ],
+      "key_points_hit": [
+        "seat of arbitration",
+        "venue",
+        "supervisory jurisdiction"
+      ],
+      "key_point_coverage": 1.0,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court explained that the choice of seat carries with it the law governing the arbitration agreement and determines which court has supervisory jurisdiction. A change of venue for convenience does not alter those consequences. 7. The court rejected Cobalt's argument that the parties had impliedly changed the seat by conducting hearings elsewhere. The agreement required any change of seat to be recorded in writing. 8. The court also rejected the argument that the tribunal had lost jurisdiction because one hearing was held by video conference. A remote hearing is a venue arrangement, not a change of seat. 9. The court directed the parties to place the procedural history before the tribunal and to seek any necessary clarification from the tribunal. The supervisory court for the arbitration remained the court at Meridia. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 5. The court further held that the court must refer the parties to arbitration unless the arbitration agreement is null and void, inoperative, or incapable of being performed. The threshold is not whether the claim is likely to succeed. 6. The court rejected Orrin's argument that the fraud allegation required a full trial before the arbitration could proceed. A mini-trial on the merits at the referral stage would defeat the purpose of the agreement. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause is a self-contained agreement. The court held that the same principle applies where the allegation is fraud. 8. Orrin also argued that the arbitration clause was inoperative because the advisory agreement had been terminated. The court rejected that argument for the reasons given in Rao. 9. The court referred the parties to arbitration and stayed the proceedings before it. The tribunal was directed to decide the fraud allegation and any related claims. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Veyra also challenged the award of interest. It argued that the tribunal had no power to award interest after the date of the award. 7. The court held that the tribunal may award interest on the whole or part of the sum awarded. The power includes interest for the period before the award and may, where the Act permits, continue after the award. 8. The court noted that the hearings were held in another city for convenience, but the seat was not changed. That arrangement did not affect the tribunal's authority to award costs or interest. 9. The court rejected the argument that the costs order was disproportionate. The tribunal had considered the amount in dispute, the conduct of the parties, and the complexity of the issues. 10. The challenge was dismissed. The costs order and the interest award were upheld. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 4,
+      "run_id": 340
+    },
+    {
+      "question_id": "l02",
+      "question": "What does the court say about the exact phrase \"patent illegality\"?",
+      "question_type": "local",
+      "expected_first_tool": "fulltext_search",
+      "expected_tools": [
+        "fulltext_search"
+      ],
+      "selected_tools": [
+        "fulltext_search",
+        "citation_lookup",
+        "vector_search"
+      ],
+      "first_tool": "fulltext_search",
+      "first_tool_correct": true,
+      "global_routed": false,
+      "key_points": [
+        "patent illegality",
+        "root of the matter"
+      ],
+      "key_points_hit": [],
+      "key_point_coverage": 0.0,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 5. The court further held that the court must refer the parties to arbitration unless the arbitration agreement is null and void, inoperative, or incapable of being performed. The threshold is not whether the claim is likely to succeed. 6. The court rejected Orrin's argument that the fraud allegation required a full trial before the arbitration could proceed. A mini-trial on the merits at the referral stage would defeat the purpose of the agreement. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause is a self-contained agreement. The court held that the same principle applies where the allegation is fraud. 8. Orrin also argued that the arbitration clause was inoperative because the advisory agreement had been terminated. The court rejected that argument for the reasons given in Rao. 9. The court referred the parties to arbitration and stayed the proceedings before it. The tribunal was directed to decide the fraud allegation and any related claims. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 4,
+      "run_id": 341
+    },
+    {
+      "question_id": "l03",
+      "question": "Traverse the citation graph from lexg-002.",
+      "question_type": "local",
+      "expected_first_tool": "graph_traverse",
+      "expected_tools": [
+        "graph_traverse"
+      ],
+      "selected_tools": [
+        "graph_traverse"
+      ],
+      "first_tool": "graph_traverse",
+      "first_tool_correct": true,
+      "global_routed": false,
+      "key_points": [
+        "citation graph",
+        "related case"
+      ],
+      "key_points_hit": [],
+      "key_point_coverage": 0.0,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 342
+    },
+    {
+      "question_id": "l04",
+      "question": "Can an arbitration clause outlive the contract it appears in?",
+      "question_type": "local",
+      "expected_first_tool": "vector_search",
+      "expected_tools": [
+        "vector_search"
+      ],
+      "selected_tools": [
+        "vector_search",
+        "fulltext_search",
+        "citation_lookup",
+        "fulltext_search"
+      ],
+      "first_tool": "vector_search",
+      "first_tool_correct": true,
+      "global_routed": false,
+      "key_points": [
+        "arbitration clause",
+        "survives termination"
+      ],
+      "key_points_hit": [
+        "arbitration clause"
+      ],
+      "key_point_coverage": 0.5,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 5. The court further held that the court must refer the parties to arbitration unless the arbitration agreement is null and void, inoperative, or incapable of being performed. The threshold is not whether the claim is likely to succeed. 6. The court rejected Orrin's argument that the fraud allegation required a full trial before the arbitration could proceed. A mini-trial on the merits at the referral stage would defeat the purpose of the agreement. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause is a self-contained agreement. The court held that the same principle applies where the allegation is fraud. 8. Orrin also argued that the arbitration clause was inoperative because the advisory agreement had been terminated. The court rejected that argument for the reasons given in Rao. 9. The court referred the parties to arbitration and stayed the proceedings before it. The tribunal was directed to decide the fraud allegation and any related claims. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. The court added that the emergency order may remain effective as a temporary measure until the tribunal rules on the application, unless the tribunal or a competent court orders otherwise. 7. Solace also challenged the emergency arbitrator on the ground of apparent bias. It pointed to a professional connection between the emergency arbitrator and Northvale's parent company. 8. The court held that an arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality. The duty is continuous and applies at the time of appointment and throughout the proceedings. 9. On the facts, the connection had not been disclosed. The court set aside the emergency order but did not restrain the tribunal from hearing the dispute. The tribunal was directed to consider afresh whether interim relief was warranted. 10. The court emphasised that the emergency procedure is not a substitute for the tribunal's authority. It is a time-limited mechanism for preserving the position until the tribunal can act. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 4,
+      "run_id": 343
+    },
+    {
+      "question_id": "l05",
+      "question": "Which case cites [2024] LEXG 01?",
+      "question_type": "local",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup",
+        "graph_traverse"
+      ],
+      "selected_tools": [
+        "citation_lookup"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "global_routed": false,
+      "key_points": [
+        "cites",
+        "citation"
+      ],
+      "key_points_hit": [
+        "citation"
+      ],
+      "key_point_coverage": 0.5,
+      "abstained": false,
+      "reason": null,
+      "answer": "6. The court further held that the tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement. That authority may be exercised at the threshold, subject to later challenge. 7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02, which confirmed that an arbitration clause may outlive the contract in which it appears. The court agreed with that approach. 8. Rao argued that the clause was too narrow because it referred only to disputes \"arising out of\" the agreement. The court rejected that argument. The phrase covers disputes about termination as well as disputes about performance. 9. The court also rejected the argument that the tribunal had lost authority by deciding the jurisdictional objection before hearing the merits. The Act permits the tribunal to rule on jurisdiction either as a preliminary question or in the final award. 10. For these reasons, the challenge was dismissed. The tribunal was directed to continue. Costs were reserved. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 6. Kestrel also argued that the tribunal ignored a force majeure notice. The court reviewed the record and found that the tribunal had considered the notice but rejected it on the evidence. That was a finding within the tribunal's competence. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause remains effective even after the commercial relationship ends. That principle did not assist Kestrel on the merits. 8. The court rejected the public-policy challenge. An award is not contrary to public policy merely because a court might have reached a different conclusion. The challenge amounted to an invitation to reweigh the evidence. 9. The court also rejected the argument that the tribunal had failed to give reasons. The award set out the relevant contractual provisions, the evidence on delay, and the basis for the damages calculation. 10. The challenge was dismissed and the award was upheld. The parties were left to bear their own costs, with no order as to costs. 11. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. 5. The court further held that the court must refer the parties to arbitration unless the arbitration agreement is null and void, inoperative, or incapable of being performed. The threshold is not whether the claim is likely to succeed. 6. The court rejected Orrin's argument that the fraud allegation required a full trial before the arbitration could proceed. A mini-trial on the merits at the referral stage would defeat the purpose of the agreement. 7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the proposition that the arbitration clause is a self-contained agreement. The court held that the same principle applies where the allegation is fraud. 8. Orrin also argued that the arbitration clause was inoperative because the advisory agreement had been terminated. The court rejected that argument for the reasons given in Rao. 9. The court referred the parties to arbitration and stayed the proceedings before it. The tribunal was directed to decide the fraud allegation and any related claims. 10. This fixture is intended to exercise chunking, passage search, and citation linking. It is not legal advice and must not be cited as authority. Research aid. Verify against the official record. SYNTHETIC \u2014 NOT A REAL JUDGMENT",
+      "steps_used": 2,
+      "run_id": 344
+    }
+  ]
+}

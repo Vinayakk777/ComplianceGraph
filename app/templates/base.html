@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}LexGraph{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='graph.css') }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="wrap header-row">
+        <a class="brand" href="/">LexGraph</a>
+        <nav aria-label="Main">
+          <a href="/chat">Chat</a>
+          <a href="/search">Search</a>
+          <a href="/agent">Agent</a>
+          <a href="/documents">Documents</a>
+          <a href="/graph">Graph</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <p class="synthetic-banner" role="note">{{ synthetic_notice }}</p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="wrap site-footer" role="contentinfo">
+      <p>{{ disclaimer }}</p>
+      <p>
+        Corpus content is synthetic engineering data. It is not legal advice and
+        must not be cited as authority.
+      </p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

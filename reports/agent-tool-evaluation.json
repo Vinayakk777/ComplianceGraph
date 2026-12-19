@@ -1,0 +1,346 @@
+{
+  "evaluation": "agent tool-selection over synthetic fixtures",
+  "note": "Engineering check only. Synthetic performance does not establish legal accuracy or real-world retrieval quality. This run used the deterministic heuristic fallback, not an LLM planner; it is a baseline, not an LLM result.",
+  "planner": {
+    "name": "heuristic",
+    "model": null,
+    "llm_used": false
+  },
+  "questions": 16,
+  "first_tool_accuracy": 1.0,
+  "acceptable_tool_recall": 1.0,
+  "abstention_accuracy": 1.0,
+  "unsupported_questions": 2,
+  "mean_steps": 2.125,
+  "tool_usage_counts": {
+    "citation_lookup": 6,
+    "fulltext_search": 3,
+    "vector_search": 5,
+    "graph_traverse": 4
+  },
+  "first_tool_confusion": {
+    "citation_lookup": {
+      "citation_lookup": 6
+    },
+    "fulltext_search": {
+      "fulltext_search": 3
+    },
+    "vector_search": {
+      "vector_search": 4
+    },
+    "graph_traverse": {
+      "graph_traverse": 3
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "t01",
+      "question": "What did the court hold in [2024] LEXG 04?",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup"
+      ],
+      "selected_tools": [
+        "citation_lookup"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 206
+    },
+    {
+      "question_id": "t02",
+      "question": "What does case SYC/ARB/03/2024 decide about emergency arbitrator orders?",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup"
+      ],
+      "selected_tools": [
+        "citation_lookup"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 207
+    },
+    {
+      "question_id": "t03",
+      "question": "Summarise the holding in Kestrel Logistics v. Ardent Metals.",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup"
+      ],
+      "selected_tools": [
+        "citation_lookup"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 208
+    },
+    {
+      "question_id": "t04",
+      "question": "What is the holding in lexg-008?",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup"
+      ],
+      "selected_tools": [
+        "citation_lookup"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 209
+    },
+    {
+      "question_id": "t05",
+      "question": "Find the exact phrase \"self-contained agreement that survives the termination\".",
+      "expected_first_tool": "fulltext_search",
+      "expected_tools": [
+        "fulltext_search"
+      ],
+      "selected_tools": [
+        "fulltext_search"
+      ],
+      "first_tool": "fulltext_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 210
+    },
+    {
+      "question_id": "t06",
+      "question": "Which fixture uses the words \"patent illegality\"?",
+      "expected_first_tool": "fulltext_search",
+      "expected_tools": [
+        "fulltext_search"
+      ],
+      "selected_tools": [
+        "fulltext_search"
+      ],
+      "first_tool": "fulltext_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 211
+    },
+    {
+      "question_id": "t07",
+      "question": "Search for \"commercially sensitive material\" in the corpus.",
+      "expected_first_tool": "fulltext_search",
+      "expected_tools": [
+        "fulltext_search"
+      ],
+      "selected_tools": [
+        "fulltext_search"
+      ],
+      "first_tool": "fulltext_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 212
+    },
+    {
+      "question_id": "t08",
+      "question": "Can an arbitration clause outlive the contract it appears in?",
+      "expected_first_tool": "vector_search",
+      "expected_tools": [
+        "vector_search"
+      ],
+      "selected_tools": [
+        "vector_search"
+      ],
+      "first_tool": "vector_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 213
+    },
+    {
+      "question_id": "t09",
+      "question": "What happens to an arbitration agreement when the commercial relationship ends?",
+      "expected_first_tool": "vector_search",
+      "expected_tools": [
+        "vector_search"
+      ],
+      "selected_tools": [
+        "vector_search"
+      ],
+      "first_tool": "vector_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 214
+    },
+    {
+      "question_id": "t10",
+      "question": "Explain the difference between where arbitration is legally based and where hearings happen.",
+      "expected_first_tool": "vector_search",
+      "expected_tools": [
+        "vector_search"
+      ],
+      "selected_tools": [
+        "vector_search"
+      ],
+      "first_tool": "vector_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 215
+    },
+    {
+      "question_id": "t11",
+      "question": "Starting from doc lexg-001 which related case cites it?",
+      "expected_first_tool": "graph_traverse",
+      "expected_tools": [
+        "graph_traverse"
+      ],
+      "selected_tools": [
+        "graph_traverse"
+      ],
+      "first_tool": "graph_traverse",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 216
+    },
+    {
+      "question_id": "t12",
+      "question": "Traverse the citation graph from lexg-002 and find connected cases.",
+      "expected_first_tool": "graph_traverse",
+      "expected_tools": [
+        "graph_traverse"
+      ],
+      "selected_tools": [
+        "graph_traverse"
+      ],
+      "first_tool": "graph_traverse",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 217
+    },
+    {
+      "question_id": "t13",
+      "question": "Which cases are linked to lexg-007?",
+      "expected_first_tool": "graph_traverse",
+      "expected_tools": [
+        "graph_traverse"
+      ],
+      "selected_tools": [
+        "graph_traverse"
+      ],
+      "first_tool": "graph_traverse",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 2,
+      "run_id": 218
+    },
+    {
+      "question_id": "t14",
+      "question": "Which case cites [2024] LEXG 01 and what did it confirm?",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup",
+        "graph_traverse"
+      ],
+      "selected_tools": [
+        "citation_lookup",
+        "graph_traverse"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": false,
+      "abstained": false,
+      "reason": null,
+      "steps_used": 3,
+      "run_id": 219
+    },
+    {
+      "question_id": "t15",
+      "question": "What is the tax rate on arbitration awards?",
+      "expected_first_tool": "vector_search",
+      "expected_tools": [
+        "fulltext_search",
+        "vector_search"
+      ],
+      "selected_tools": [
+        "vector_search"
+      ],
+      "first_tool": "vector_search",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": true,
+      "abstained": true,
+      "reason": "low_evidence_coverage",
+      "steps_used": 2,
+      "run_id": 220
+    },
+    {
+      "question_id": "t16",
+      "question": "What did [2024] LEXG 99 hold?",
+      "expected_first_tool": "citation_lookup",
+      "expected_tools": [
+        "citation_lookup",
+        "vector_search"
+      ],
+      "selected_tools": [
+        "citation_lookup",
+        "vector_search"
+      ],
+      "first_tool": "citation_lookup",
+      "first_tool_correct": true,
+      "expected_tool_recalled": true,
+      "expect_abstain": true,
+      "abstained": true,
+      "reason": "unresolved_citation",
+      "steps_used": 3,
+      "run_id": 221
+    }
+  ]
+}

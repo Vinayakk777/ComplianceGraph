@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Chat — LexGraph{% endblock %}
+
+{% block content %}
+  <div class="chat-app">
+    <section class="page-intro chat-intro" aria-labelledby="chat-heading">
+      <h1 id="chat-heading">Ask LexGraph</h1>
+      <p>
+        Ask a question about the synthetic commercial-arbitration corpus. The
+        agent chooses a retrieval tool, checks the evidence, and answers with
+        linked passages. It abstains when the evidence is not sufficient.
+      </p>
+    </section>
+
+    <section class="chat-shell" aria-label="Agent chat">
+      <div class="chat-history" id="chat-history">
+        <div class="chat-empty" id="chat-empty">
+          <p class="chat-empty-title">Start a conversation</p>
+          <p>
+            Ask for a holding, a citation lookup, a conceptual question, or a
+            case that cites another case.
+          </p>
+          <div class="chat-suggestions">
+            <button class="chat-suggestion" type="button" data-chat-suggestion>
+              What did the court hold in [2024] LEXG 01?
+            </button>
+            <button class="chat-suggestion" type="button" data-chat-suggestion>
+              Does an arbitration clause survive termination of the contract?
+            </button>
+            <button class="chat-suggestion" type="button" data-chat-suggestion>
+              Which cases cite [2024] LEXG 01?
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="visually-hidden" id="chat-status" role="status" aria-live="polite"></p>
+
+      <form class="chat-composer" id="chat-form">
+        <label class="visually-hidden" for="chat-input">Your question</label>
+        <textarea
+          id="chat-input"
+          name="query"
+          rows="1"
+          maxlength="500"
+          placeholder="Ask a question about the corpus…"
+          autocomplete="off"
+          required
+        ></textarea>
+        <button class="button-primary" id="chat-send" type="submit">Send</button>
+      </form>
+
+      <p class="chat-footnote">
+        Answers are extractive and citation-linked. The agent may abstain when
+        evidence is insufficient; that is an intentional safety behaviour, not a
+        system failure.
+      </p>
+    </section>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', path='chat.js') }}" defer></script>
+{% endblock %}

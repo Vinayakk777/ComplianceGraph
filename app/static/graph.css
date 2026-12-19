@@ -1,0 +1,223 @@
+.graph-controls {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.control-row:last-child {
+  margin-bottom: 0;
+}
+
+.control-row label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 100px;
+}
+
+.control-row select,
+.control-row input[type="text"],
+.control-row input[type="number"] {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.control-row select[multiple] {
+  min-height: 80px;
+}
+
+.graph-legend {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  min-height: 1.5rem;
+}
+
+.graph-container {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+}
+
+.cy {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.side-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 100%;
+  border-left: 2px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.2s ease-in-out;
+  z-index: 100;
+  box-shadow: -4px 0 16px rgba(0,0,0,0.1);
+}
+
+.side-panel.open {
+  transform: translateX(0);
+}
+
+.side-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.side-panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.button-secondary {
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: var(--muted);
+  border-color: var(--muted);
+  color: var(--white);
+}
+
+.side-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.panel-meta {
+  margin: 0;
+  padding: 0;
+}
+
+.panel-meta dt {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-meta dd {
+  margin: 0.125rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+
+.evidence-text {
+  max-width: none;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-left: 3px solid var(--link);
+  background: var(--paper);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.search-box-wrapper {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.search-box-wrapper label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-box-wrapper input[type="search"] {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.status-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--link);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .graph-container {
+    height: 60vh;
+    min-height: 400px;
+  }
+
+  .side-panel {
+    width: 100%;
+    max-height: 50vh;
+    border-left: none;
+    border-top: 2px solid var(--line);
+    bottom: 0;
+    top: auto;
+    transform: translateY(100%);
+  }
+
+  .side-panel.open {
+    transform: translateY(0);
+  }
+
+  .control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-row label {
+    min-width: auto;
+  }
+}

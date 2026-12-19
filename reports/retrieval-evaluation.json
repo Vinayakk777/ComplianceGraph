@@ -1,0 +1,63 @@
+{
+  "evaluation": "retrieval harness over synthetic fixtures",
+  "note": "Engineering evaluation only. Synthetic performance does not establish legal accuracy or real-world retrieval quality. The legal-evaluation gate is pending: no real corpus or permission is established, and no real judgments are ingested.",
+  "run_date": "2026-11-29T08:59:07.315742+00:00",
+  "code_version": "unknown",
+  "corpus_snapshot": {
+    "manifest_path": "C:\\Users\\Admin\\Desktop\\Lexgraph\\corpus\\manifest.csv",
+    "manifest_sha256": "4b70f3d3b7e1f245239fba154e0b84a187212349628b701eb76d518c2310747a",
+    "questions_path": "C:\\Users\\Admin\\Desktop\\Lexgraph\\corpus\\retrieval-questions.csv",
+    "engineering_questions_path": "C:\\Users\\Admin\\Desktop\\Lexgraph\\corpus\\retrieval-engineering-questions.csv",
+    "document_count": 8,
+    "permission_status_counts": {
+      "synthetic": 8
+    },
+    "retrieval_question_count": 15,
+    "engineering_question_count": 10
+  },
+  "protocol": {
+    "k": 5,
+    "vector_weight": 0.7,
+    "fts_weight": 0.3,
+    "methods": [
+      "keyword",
+      "vector",
+      "hybrid",
+      "graph_assisted"
+    ],
+    "metrics": [
+      "recall_at_5",
+      "precision_at_5",
+      "mrr"
+    ]
+  },
+  "service_availability": {
+    "postgresql": false,
+    "neo4j": false,
+    "postgresql_error": "connection timeout expired\nMultiple connection attempts failed. All failures were:\n- host: 'localhost', port: '5433', hostaddr: '::1': connection timeout expired\n- host: 'localhost', port: '5433', hostaddr: '127.0.0.1': connection timeout expired",
+    "neo4j_error": "Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):\nFailed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)\nFailed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)"
+  },
+  "methods": [
+    {
+      "method": "graph_assisted",
+      "questions": 15,
+      "mean_recall_at_5": 0.0,
+      "mean_precision_at_5": 0.0,
+      "mean_mrr": 0.0,
+      "note": "Neo4j unavailable; graph-assisted retrieval not executed",
+      "per_question": []
+    }
+  ],
+  "citation_resolution": {
+    "note": "Citation resolution requires live PostgreSQL to verify chunk_id, char_start/char_end against stored chunks. Structural citation validation is performed by the /api/answer endpoint.",
+    "resolved": null,
+    "total": null,
+    "resolution_rate": null
+  },
+  "abstention": {
+    "note": "Abstention checks require live PostgreSQL to run /api/answer over the engineering question set (supported/unsupported/conflicting).",
+    "answered": null,
+    "abstained": null,
+    "abstention_rate": null
+  }
+}

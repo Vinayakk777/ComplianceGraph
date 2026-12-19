@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Agent — LexGraph{% endblock %}
+
+{% block content %}
+  <section class="page-intro" aria-labelledby="agent-heading">
+    <h1 id="agent-heading">Agentic retrieval</h1>
+    <p>
+      Ask a question. The planner chooses a retrieval tool, observes the result,
+      and decides whether it needs another tool before drafting a grounded,
+      citation-linked answer.
+    </p>
+    <p class="metadata">
+      Planner: <strong>{{ planner_status.configured_planner }}</strong>
+      {% if planner_status.llm_will_run %}
+        (Groq tool-calling model: {{ planner_status.groq_model }})
+      {% elif planner_status.configured_planner == "groq" %}
+        (GROQ_API_KEY is not set, so agent runs will return a planner error)
+      {% else %}
+        (deterministic fallback; set GROQ_API_KEY for a real LLM planning step)
+      {% endif %}
+    </p>
+  </section>
+
+  <form class="search-form" action="/agent" method="get" role="search">
+    <label for="q">Question</label>
+    <div class="search-controls">
+      <input
+        id="q"
+        name="q"
+        type="search"
+        value="{{ query }}"
+        maxlength="500"
+        autocomplete="off"
+        {% if not query %}autofocus{% endif %}
+      >
+      <label class="inline-label" for="max_steps">Max steps</label>
+      <input
+        id="max_steps"
+        name="max_steps"
+        type="number"
+        min="1"
+        max="4"
+        value="{{ max_steps }}"
+        class="steps-input"
+      >
+      <button class="button-primary" type="submit">Run agent</button>
+    </div>
+    <p class="form-hint">
+      Try: <a href="/agent?q={{ example_query|urlencode }}">{{ example_query }}</a>
+    </p>
+  </form>
+
+  {% if error %}
+    <section class="error-panel" role="alert">
+      <h2>Agent error</h2>
+      <p>{{ error }}</p>
+      <p><a href="/agent?q={{ query|urlencode }}">Retry</a></p>
+    </section>
+  {% elif run %}
+    <section aria-labelledby="answer-heading">
+      <h2 id="answer-heading">Result</h2>
+      <p class="metadata">
+        Status: <strong class="status-badge status-{{ run.status }}">{{ run.status }}</strong>
+        &middot; planner <strong>{{ run.planner.name }}</strong>
+        {% if run.planner.llm_used %}(LLM tool calling){% else %}(heuristic fallback){% endif %}
+        &middot; steps {{ run.steps_used }}/{{ run.max_steps }}
+        &middot; evidence {{ run.evidence_count }}
+        {% if run.reason %}&middot; reason <span class="mono">{{ run.reason }}</span>{% endif %}
+      </p>
+
+      {% if run.abstained %}
+        <div class="empty-panel insufficient-evidence">
+          <h3>Insufficient evidence</h3>
+          <p>
+            The agent stopped without enough grounded evidence to answer.
+            {% if run.reason %}Reason: <span class="mono">{{ run.reason }}</span>.{% endif %}
+          </p>
+        </div>
+      {% else %}
+        <div class="passage agent-answer">{{ run.answer }}</div>
+        {% if run.citations %}
+          <h3>Citations</h3>
+          <ol class="result-list">
+            {% for citation in run.citations %}
+              <li>
+                <article class="result-row">
+                  <p class="metadata">
+                    {{ citation.doc_id }} &middot; chunk {{ citation.chunk_id }}
+                    &middot; chars {{ citation.char_start }}&ndash;{{ citation.char_end }}
+                    &middot; support {{ "%.3f"|format(citation.score or 0) }}
+                  </p>
+                  <p><a href="{{ citation.url }}">Open source passage</a></p>
+                  <p class="passage">{{ citation.text }}</p>
+                </article>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    <section aria-labelledby="trace-heading">
+      <h2 id="trace-heading">Decision trace</h2>
+      <p class="metadata">
+        Every tool call, the planner's stated reason, and the observed result.
+      </p>
+      <ol class="trace-list">
+        {% for step in run.trace %}
+          <li class="trace-step">
+            <h3>
+              Step {{ step.step_number }}:
+              {% if step.tool_called %}{{ step.tool_called }}{% else %}final decision{% endif %}
+            </h3>
+            <p class="metadata">
+              <span class="status-badge status-{{ step.result_status }}">{{ step.result_status }}</span>
+              &middot; {{ step.timestamp }}
+            </p>
+            <p><strong>Reasoning:</strong> {{ step.reasoning }}</p>
+            <p><strong>Observed:</strong> {{ step.result_summary }}</p>
+            {% if step.result and step.result.results %}
+              <ul class="trace-results">
+                {% for result in step.result.results[:5] %}
+                  <li>
+                    <span class="mono">
+                      {{ result.doc_id or "unknown" }}
+                      &middot; chunk {{ result.chunk_id }}
+                      &middot; score {{ "%.3f"|format(result.agent_score or 0) }}
+                      &middot; {{ result.relation or "" }}
+                    </span>
+                    {% if result.title %}<br><strong>{{ result.title }}</strong>{% endif %}
+                    <p class="passage">{{ result.text }}</p>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if step.result and step.result.details and step.result.details.relationships %}
+              <p class="metadata">
+                Relationships:
+                {% for relationship in step.result.details.relationships %}
+                  {{ relationship.type }} {{ relationship.source_doc_id }}&rarr;{{ relationship.target_doc_id }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+      {% if run.warnings %}
+        <section class="error-panel" role="status">
+          <h3>Guardrail warnings</h3>
+          <ul>
+            {% for warning in run.warnings %}<li>{{ warning }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+      {% if run.run_id %}
+        <p class="metadata">
+          Persisted trace:
+          <a href="/api/agent/runs/{{ run.run_id }}">/api/agent/runs/{{ run.run_id }}</a>
+        </p>
+      {% endif %}
+    </section>
+  {% else %}
+    <section class="empty-panel" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">Recent agent runs</h2>
+      {% if recent_runs %}
+        <ol class="result-list">
+          {% for item in recent_runs %}
+            <li>
+              <article class="result-row">
+                <p class="metadata">
+                  #{{ item.id }} &middot; {{ item.status }}
+                  &middot; planner {{ item.planner }}
+                  &middot; steps {{ item.steps_used }}
+                  &middot; {{ item.created_at }}
+                </p>
+                <p>{{ item.question }}</p>
+                <p>
+                  <a href="/agent?q={{ item.question|urlencode }}">Run again</a>
+                  &middot;
+                  <a href="/api/agent/runs/{{ item.id }}">View trace JSON</a>
+                </p>
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p>No agent runs recorded yet.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}

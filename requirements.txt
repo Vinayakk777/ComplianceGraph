@@ -1,0 +1,11 @@
+fastapi==0.163.1
+uvicorn[standard]==0.55.0
+jinja2==3.1.6
+psycopg[binary]==3.3.9
+fastembed==0.9.1
+neo4j==6.4.1
+pymupdf==2.2
+python-igraph==1.0.0
+leidenalg==0.12.0
+pytest==9.2.0
+httpx==0.29.0

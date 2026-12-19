@@ -1,0 +1,16 @@
+question_id,question,expected_doc_id,expected_phrase,question_type,notes
+q01,What did the court hold about whether an arbitration clause survives termination of the underlying contract?,lexg-001,"The arbitration clause is a self-contained agreement that survives the termination of the underlying contract.",answerable,Separability holding
+q02,Can an arbitral tribunal rule on its own jurisdiction?,lexg-001,"The tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement.",answerable,Kompetenz-kompetenz holding
+q03,When may an award be set aside for patent illegality?,lexg-002,"An award may be set aside for patent illegality only where the illegality goes to the root of the matter.",answerable,Public-policy challenge
+q04,Are emergency arbitrator orders binding on the tribunal once it is constituted?,lexg-003,"Emergency arbitrator orders are interim in nature and do not bind the arbitral tribunal once it is constituted.",answerable,Emergency relief
+q05,What disclosure must an arbitrator make about independence and impartiality?,lexg-003,"An arbitrator must disclose any circumstance that may give rise to justifiable doubts as to independence or impartiality.",answerable,Disclosure duty
+q06,What is the difference between the seat and the venue of arbitration?,lexg-004,"The seat of arbitration is the juridical home of the arbitration, while the venue is only a physical location.",answerable,Seat and venue
+q07,How should a tribunal allocate costs?,lexg-005,"Costs must follow the event unless the tribunal records reasons for a different allocation.",answerable,Costs order
+q08,Can a tribunal award interest on the sum awarded?,lexg-005,"The tribunal may award interest on the whole or part of the sum awarded.",answerable,Interest
+q09,When does arbitration commence for limitation purposes?,lexg-006,"The arbitration commences on the date the request for arbitration is received by the respondent.",answerable,Commencement
+q10,Do allegations of fraud make a dispute non-arbitrable?,lexg-007,"Allegations of fraud do not by themselves displace an arbitration agreement.",answerable,Arbitrability
+q11,When must a court refer parties to arbitration?,lexg-007,"The court must refer the parties to arbitration unless the arbitration agreement is null and void, inoperative, or incapable of being performed.",answerable,Referral threshold
+q12,When may a tribunal permit redaction of commercially sensitive material?,lexg-008,"The tribunal may permit redaction of commercially sensitive material where the redacted text is not necessary to the decision.",answerable,Redaction
+q13,Does confidentiality extend to the fact that an award has been made?,lexg-008,"The confidentiality obligation does not extend to the fact that an award has been made.",answerable,Confidentiality scope
+q14,Which fixture states that a change of hearing venue does not change the seat?,lexg-004,"The hearing venue may move without changing the seat.",distractor,Contrasts with lexg-005 which mentions a venue move without stating the rule
+q15,What limit applies to redaction of the tribunal's reasoning?,lexg-008,"Redaction must not remove material that is necessary to understand the tribunal's reasoning.",answerable,Redaction limit

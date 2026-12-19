@@ -1,0 +1,116 @@
+# Production stack: Caddy (TLS + basic auth) -> FastAPI app -> PostgreSQL/pgvector.
+#
+#   cp .env.production.example .env      # then fill in real secrets
+#   docker compose -f compose.prod.yaml up -d --build
+#
+# Optional graph UI (Neo4j is never required by search/answer/GraphRAG):
+#   docker compose -f compose.prod.yaml --profile graph up -d neo4j
+#
+# Nothing except Caddy (80/443) is reachable from the internet. The app port is
+# bound to 127.0.0.1 for host-side health checks and debugging only.
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lexgraph
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: lexgraph
+    volumes:
+      - lexgraph-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lexgraph -d lexgraph"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://lexgraph:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/lexgraph
+      MODEL_CACHE_DIR: /data/models
+      # Neo4j is optional. When the graph profile is not running these point at
+      # a host that does not resolve, and graph routes degrade gracefully.
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USERNAME: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-}
+      NEO4J_DATABASE: neo4j
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GRAPHRAG_EXTRACTION_MODEL: ${GRAPHRAG_EXTRACTION_MODEL:-openai/gpt-oss-20b}
+      GRAPHRAG_MAX_SUMMARIES: ${GRAPHRAG_MAX_SUMMARIES:-200}
+      AGENT_PLANNER: ${AGENT_PLANNER:-auto}
+      AGENT_MAX_STEPS: ${AGENT_MAX_STEPS:-4}
+      AGENT_MAX_RESULTS_PER_TOOL: ${AGENT_MAX_RESULTS_PER_TOOL:-5}
+      AGENT_SEND_PASSAGE_TEXT: ${AGENT_SEND_PASSAGE_TEXT:-true}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    volumes:
+      - lexgraph-models:/data/models
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 180s
+    command: >
+      sh -c "python scripts/migrate.py &&
+             python -m app.ingest --manifest ${INGEST_MANIFEST:-corpus/manifest.csv} &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${APP_WORKERS:-1}"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?set BASIC_AUTH_USER in .env}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?set BASIC_AUTH_HASH in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  neo4j:
+    image: neo4j:5
+    profiles: ["graph"]
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-}
+    volumes:
+      - lexgraph-neo4j:/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'cypher-shell -u neo4j -p "$$NEO4J_PASSWORD" "RETURN 1" >/dev/null 2>&1 || exit 1',
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  lexgraph-db:
+  lexgraph-models:
+  lexgraph-neo4j:
+  caddy-data:
+  caddy-config:

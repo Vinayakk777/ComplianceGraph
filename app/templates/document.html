@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ document.title }} — LexGraph{% endblock %}
+
+{% block content %}
+  <p class="breadcrumb"><a href="/documents">Documents</a> / {{ document.doc_id }}</p>
+
+  <div class="document-layout">
+    <aside class="metadata-rail" aria-labelledby="metadata-heading">
+      <h1 id="metadata-heading">{{ document.title }}</h1>
+      <p class="synthetic-banner rail-notice">{{ synthetic_notice }}</p>
+
+      <dl>
+        <dt>Court</dt>
+        <dd>{{ document.court }}</dd>
+
+        <dt>Citation</dt>
+        <dd>{{ document.neutral_citation or "Not recorded" }}</dd>
+
+        <dt>Case number</dt>
+        <dd>{{ document.case_number or "Not recorded" }}</dd>
+
+        <dt>Decision date</dt>
+        <dd>{{ document.decision_date or "Not recorded" }}</dd>
+
+        <dt>Bench</dt>
+        <dd>{{ document.bench or "Not recorded" }}</dd>
+
+        <dt>Document class</dt>
+        <dd>{{ document.doc_class }}</dd>
+
+        <dt>Source</dt>
+        <dd>
+          {% if document.source_url %}
+            {% if document.source_url.startswith("synthetic://") %}
+              <span class="mono">{{ document.source_url }}</span>
+            {% else %}
+              <a href="{{ document.source_url }}" rel="noreferrer">Official source</a>
+            {% endif %}
+          {% else %}
+            Not recorded
+          {% endif %}
+        </dd>
+
+        <dt>Permission</dt>
+        <dd>{{ document.permission_status }}</dd>
+
+        <dt>Passages</dt>
+        <dd>{{ chunks|length }}</dd>
+      </dl>
+
+      {% if document.attribution_text %}
+        <p class="notice">{{ document.attribution_text }}</p>
+      {% endif %}
+
+      {% if query %}
+        <p class="rail-query">
+          Highlighting query: <strong>{{ query }}</strong>
+        </p>
+      {% endif %}
+    </aside>
+
+    <section class="document-column" aria-labelledby="text-heading">
+      <div class="document-heading-row">
+        <h2 id="text-heading">Document text</h2>
+        {% if body.selected %}
+          <p class="mono">
+            characters {{ body.selected.char_start }}&ndash;{{ body.selected.char_end }}
+          </p>
+        {% endif %}
+      </div>
+
+      <p class="disclaimer">{{ disclaimer }}</p>
+
+      <div class="document-text">
+        {%- if body.before %}{{ body.before }}{% endif -%}
+        {%- if body.selected -%}
+          <mark class="passage-highlight">{% for segment in body.passage %}{% if segment.match %}<mark>{{ segment.text }}</mark>{% else %}{{ segment.text }}{% endif %}{% endfor %}</mark>
+        {%- else -%}
+          {% for segment in body.passage %}{% if segment.match %}<mark>{{ segment.text }}</mark>{% else %}{{ segment.text }}{% endif %}{% endfor %}
+        {%- endif -%}
+        {%- if body.after %}{{ body.after }}{% endif -%}
+      </div>
+
+      {% if body.selected %}
+        <p class="passage-source">
+          <a href="/documents/{{ document.doc_id }}">Open the full document without the passage highlight</a>
+        </p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

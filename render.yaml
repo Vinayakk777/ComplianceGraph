@@ -1,0 +1,49 @@
+# Zero-cost Render Blueprint for LexGraph (free web service only).
+#
+# Render's free plan has 512 MB RAM, no persistent disk, and sleeps after
+# ~15 minutes of inactivity. Use a free external pgvector database (Neon or
+# Supabase) for DATABASE_URL -- Render's own free Postgres expires.
+#
+#   Render Dashboard -> New -> Blueprint -> pick this repo
+#   When prompted set DATABASE_URL (Neon/Supabase, sslmode=require),
+#   APP_BASIC_AUTH_PASSWORD, and optionally GROQ_API_KEY.
+#
+# Add NEO4J_* secrets to enable the /graph explorer against Neo4j Aura Free.
+
+services:
+  - type: web
+    name: lexgraph
+    runtime: python
+    plan: free
+    healthCheckPath: /health
+    buildCommand: pip install -r requirements.txt
+    # The synthetic corpus is already loaded into Neon. Keeping startup to
+    # migrations + uvicorn makes Render's 512 MB cold starts faster and safer.
+    # To seed a fresh database once, run:
+    #   python -m app.ingest --manifest corpus/manifest.csv
+    startCommand: python scripts/migrate.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_BASIC_AUTH_USER
+        value: admin
+      - key: APP_BASIC_AUTH_PASSWORD
+        sync: false
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_USERNAME
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false
+      - key: NEO4J_DATABASE
+        value: neo4j
+      - key: NEO4J_CONNECT_TIMEOUT
+        value: "10"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: AGENT_PLANNER
+        value: auto
+      - key: PYTHONUNBUFFERED
+        value: "1"

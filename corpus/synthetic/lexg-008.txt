@@ -1,0 +1,49 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 08
+SABLE CONSUMER GOODS v. TORIN RETAIL
+SYC/ARB/08/2024
+Decided: 9 July 2024
+Bench: Justice M. Quill and Justice A. Sen
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Sable Consumer Goods and Torin Retail entered into a distribution agreement
+with an arbitration clause. The tribunal awarded damages to Sable. Torin later
+sought to publish the award on its website.
+
+3. Sable applied for an order restricting publication. It argued that the award
+contained commercially sensitive pricing information and that publication would
+harm its business.
+
+4. The court held that the tribunal may permit redaction of commercially
+sensitive material where the redacted text is not necessary to the decision.
+The tribunal must balance confidentiality against the public interest in
+understanding the outcome.
+
+5. The court added that redaction must not remove material that is necessary to
+understand the tribunal's reasoning. A party cannot use confidentiality to
+conceal the basis of an adverse finding.
+
+6. The tribunal had marked a pricing table as [REDACTED — SYNTHETIC] in the
+version circulated to the parties. The court approved that redaction because the
+table was not relied on in the reasoning.
+
+7. The court also considered whether the existence of the award could be
+published. It held that the confidentiality obligation does not extend to the
+fact that an award has been made. The parties and the tribunal may disclose the
+existence of the award, but not its confidential contents.
+
+8. Torin argued that it should be allowed to publish the entire award because
+it had been cited in a public filing. The court rejected that argument. A
+limited reference in a filing does not waive confidentiality over the whole
+document.
+
+9. The court directed that any published version omit the pricing table and the
+names of the affected customers. The remainder of the award could be published
+with a note explaining the redactions.
+
+10. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

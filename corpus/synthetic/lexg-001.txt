@@ -1,0 +1,51 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 01
+RAO v. MERIDIAN ARBITRATION LLP
+SYC/ARB/01/2024
+Decided: 14 March 2024
+Bench: Justice M. Quill and Justice R. Sol
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. A. Rao entered into a consulting agreement with Meridian Arbitration LLP.
+The agreement contained a clause referring "any dispute arising out of or in
+connection with this agreement" to arbitration under the Synthetic Commercial
+Arbitration Act, 2024.
+
+3. Meridian terminated the agreement and commenced arbitration. Rao objected,
+arguing that the arbitration clause fell away with the contract. The tribunal
+rejected the objection and proceeded. Rao challenged that ruling.
+
+4. The first question is whether the arbitration clause survives termination of
+the underlying contract. The second is whether the tribunal may decide that
+question in the first instance.
+
+5. The court held that the arbitration clause is a self-contained agreement
+that survives the termination of the underlying contract. The clause is not
+destroyed merely because the commercial relationship has ended.
+
+6. The court further held that the tribunal may rule on its own jurisdiction,
+including objections to the existence or validity of the arbitration agreement.
+That authority may be exercised at the threshold, subject to later challenge.
+
+7. The court considered Kestrel Logistics v. Ardent Metals [2024] LEXG 02,
+which confirmed that an arbitration clause may outlive the contract in which it
+appears. The court agreed with that approach.
+
+8. Rao argued that the clause was too narrow because it referred only to
+disputes "arising out of" the agreement. The court rejected that argument. The
+phrase covers disputes about termination as well as disputes about performance.
+
+9. The court also rejected the argument that the tribunal had lost authority by
+deciding the jurisdictional objection before hearing the merits. The Act permits
+the tribunal to rule on jurisdiction either as a preliminary question or in the
+final award.
+
+10. For these reasons, the challenge was dismissed. The tribunal was directed to
+continue. Costs were reserved.
+
+11. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

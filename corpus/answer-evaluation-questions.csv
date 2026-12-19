@@ -1,0 +1,11 @@
+question_id,question,expected_answerable,expected_doc_id,expected_phrase,question_type,notes
+a01,Does the arbitration clause survive termination of the underlying contract?,true,lexg-001,"The arbitration clause is a self-contained agreement that survives the termination of the underlying contract.",supported,Separability holding is directly stated in the fixture.
+a02,Can the tribunal rule on its own jurisdiction?,true,lexg-001,"The tribunal may rule on its own jurisdiction, including objections to the existence or validity of the arbitration agreement.",supported,Kompetenz-kompetenz holding is directly stated.
+a03,When may an award be set aside for patent illegality?,true,lexg-002,"An award may be set aside for patent illegality only where the illegality goes to the root of the matter.",supported,Public-policy standard is directly stated.
+a04,Are emergency arbitrator orders binding on the tribunal once constituted?,true,lexg-003,"Emergency arbitrator orders are interim in nature and do not bind the arbitral tribunal once it is constituted.",supported,Interim nature is directly stated.
+a05,What is the seat of arbitration?,true,lexg-004,"The seat of arbitration is the juridical home of the arbitration, while the venue is only a physical location.",supported,Seat vs venue distinction is directly stated.
+b01,What is the applicable tax rate on arbitration awards?,false,,,unsupported,No fixture discusses tax rates on awards.
+b02,How many arbitrators must be on the tribunal?,false,,,unsupported,No fixture specifies tribunal size.
+b03,What is the statute of limitations for filing a set-aside action in days?,false,,,unsupported,No fixture states a limitation period in days.
+c01,Does the arbitration clause survive termination of the contract?,true,lexg-001,"The arbitration clause is a self-contained agreement that survives the termination of the underlying contract.",conflicting,The fixture supports survival; no conflicting passage exists in this synthetic set, so this is a supported question used as a control.
+c02,May an award be set aside for any error of law?,false,lexg-002,"An award may be set aside for patent illegality only where the illegality goes to the root of the matter.",conflicting,The fixture restricts set-aside to patent illegality going to the root; a general 'any error' claim is unsupported.

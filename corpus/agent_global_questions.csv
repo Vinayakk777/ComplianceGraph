@@ -1,0 +1,14 @@
+question_id,question,question_type,expected_first_tool,expected_tools,reference_key_points,notes
+g01,What common grounds for challenging arbitral awards appear across these cases?,global,global_search,global_search,public policy|patent illegality|tribunal procedure|jurisdiction,Thematic question over multiple awards.
+g02,Summarize the overall themes in the synthetic fixtures.,global,global_search,global_search,arbitration clause survival|seat versus venue|public policy|confidentiality|emergency arbitrator,Whole-corpus summary.
+g03,Which legal principles recur across the arbitration disputes?,global,global_search,global_search,arbitration clause survives termination|seat of arbitration|public policy|jurisdiction,Cross-case principle question.
+g04,What themes connect the cases about arbitration agreements and termination?,global,global_search,global_search,self-contained agreement|survives termination|commercial relationship ends|jurisdiction,Thematic connection across cases.
+g05,"Across the corpus, what reasons do courts give for refusing to interfere with awards?",global,global_search,global_search,mere error of law|not an appeal|patent illegality|root of the matter|reweigh evidence,Aggregate reasoning question.
+g06,What common procedural issues arise in these arbitration disputes?,global,global_search,global_search,tribunal jurisdiction|hearing venue|remote hearing|reasons|procedural history,Procedural theme question.
+g07,Summarize the recurring grounds on which parties challenge tribunal authority.,global,global_search,global_search,jurisdiction|composition|procedure|public policy|patent illegality,Thematic challenge-grounds question.
+g08,What patterns appear in how the fixtures treat the seat of arbitration and hearings?,global,global_search,global_search,seat is juridical home|venue is physical location|remote hearing|change of seat in writing,Cross-case seat/venue question.
+l01,What did the court hold in [2024] LEXG 04?,local,citation_lookup,citation_lookup,seat of arbitration|venue|supervisory jurisdiction,Exact neutral citation control.
+l02,"What does the court say about the exact phrase ""patent illegality""?",local,fulltext_search,fulltext_search,patent illegality|root of the matter,Exact phrase control.
+l03,Traverse the citation graph from lexg-002.,local,graph_traverse,graph_traverse,citation graph|related case,Explicit graph control.
+l04,Can an arbitration clause outlive the contract it appears in?,local,vector_search,vector_search,arbitration clause|survives termination,Conceptual local control.
+l05,Which case cites [2024] LEXG 01?,local,citation_lookup,citation_lookup|graph_traverse,cites|citation,Citation-to-graph control.

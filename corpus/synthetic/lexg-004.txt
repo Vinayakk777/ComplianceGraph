@@ -1,0 +1,45 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 04
+MERIDIA PORT AUTHORITY v. COBALT MARINE
+SYC/ARB/04/2024
+Decided: 2 May 2024
+Bench: Justice T. Arden and Justice P. Nair
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Meridia Port Authority and Cobalt Marine entered into a terminal services
+agreement. The arbitration clause stated that the seat of arbitration would be
+Meridia and that hearings could be held at any convenient location.
+
+3. A dispute arose over berthing charges. Cobalt commenced arbitration. The
+parties disagreed about which court could supervise the arbitration.
+
+4. Cobalt argued that because the hearings had taken place in another city, the
+seat had changed to that city. Meridia argued that the seat remained Meridia.
+
+5. The court held that the seat of arbitration is the juridical home of the
+arbitration, while the venue is only a physical location. The hearing venue may
+move without changing the seat.
+
+6. The court explained that the choice of seat carries with it the law governing
+the arbitration agreement and determines which court has supervisory
+jurisdiction. A change of venue for convenience does not alter those
+consequences.
+
+7. The court rejected Cobalt's argument that the parties had impliedly changed
+the seat by conducting hearings elsewhere. The agreement required any change of
+seat to be recorded in writing.
+
+8. The court also rejected the argument that the tribunal had lost jurisdiction
+because one hearing was held by video conference. A remote hearing is a venue
+arrangement, not a change of seat.
+
+9. The court directed the parties to place the procedural history before the
+tribunal and to seek any necessary clarification from the tribunal. The
+supervisory court for the arbitration remained the court at Meridia.
+
+10. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

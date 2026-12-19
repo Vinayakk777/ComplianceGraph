@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} — LexGraph{% endblock %}
+
+{% block content %}
+  <section class="error-panel" role="alert">
+    <h1>{{ heading }}</h1>
+    <p>{{ message }}</p>
+    <p><a href="/search">Return to search</a></p>
+  </section>
+{% endblock %}

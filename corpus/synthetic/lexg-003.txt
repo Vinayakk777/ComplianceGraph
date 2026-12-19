@@ -1,0 +1,50 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 03
+NORTHVALE INFRASTRUCTURE v. SOLACE ENGINEERING
+SYC/ARB/03/2024
+Decided: 11 April 2024
+Bench: Justice R. Sol and Justice P. Nair
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Northvale Infrastructure and Solace Engineering entered into a construction
+contract with an arbitration clause. Northvale sought urgent relief to prevent
+Solace from removing equipment from a site.
+
+3. Before the tribunal was constituted, Northvale applied for an emergency
+arbitrator under the Synthetic Commercial Arbitration Act, 2024. The emergency
+arbitrator granted a temporary preservation order.
+
+4. Solace later argued that the emergency arbitrator's order was binding on the
+newly constituted tribunal and that the tribunal could not revisit it.
+
+5. The court held that emergency arbitrator orders are interim in nature and do
+not bind the arbitral tribunal once it is constituted. The tribunal must make
+its own assessment of the application.
+
+6. The court added that the emergency order may remain effective as a temporary
+measure until the tribunal rules on the application, unless the tribunal or a
+competent court orders otherwise.
+
+7. Solace also challenged the emergency arbitrator on the ground of apparent
+bias. It pointed to a professional connection between the emergency arbitrator
+and Northvale's parent company.
+
+8. The court held that an arbitrator must disclose any circumstance that may
+give rise to justifiable doubts as to independence or impartiality. The duty is
+continuous and applies at the time of appointment and throughout the
+proceedings.
+
+9. On the facts, the connection had not been disclosed. The court set aside the
+emergency order but did not restrain the tribunal from hearing the dispute. The
+tribunal was directed to consider afresh whether interim relief was warranted.
+
+10. The court emphasised that the emergency procedure is not a substitute for
+the tribunal's authority. It is a time-limited mechanism for preserving the
+position until the tribunal can act.
+
+11. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

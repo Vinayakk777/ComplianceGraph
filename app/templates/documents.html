@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Documents — LexGraph{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <h1>Documents</h1>
+    <p>
+      Eight synthetic fixtures from
+      <span class="mono">LexGraph Synthetic Court</span>. Every document is
+      labelled and none is a real judgment.
+    </p>
+  </section>
+
+  {% if error %}
+    <section class="error-panel" role="alert">
+      <h2>Documents unavailable</h2>
+      <p>{{ error }}</p>
+      <p><a href="/documents">Retry</a></p>
+    </section>
+  {% elif documents %}
+    <ul class="document-list">
+      {% for document in documents %}
+        <li>
+          <article class="document-row">
+            <h2><a href="/documents/{{ document.doc_id }}">{{ document.title }}</a></h2>
+            <p class="metadata">
+              {{ document.neutral_citation or "No citation" }}
+              &middot; {{ document.decision_date or "No date" }}
+              &middot; {{ document.court }}
+              &middot; {{ document.chunk_count }} passage{% if document.chunk_count != 1 %}s{% endif %}
+            </p>
+            <p class="notice">{{ document.synthetic_notice or document.attribution_text or "Source attribution unavailable." }}</p>
+          </article>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <section class="empty-panel">
+      <h2>No documents ingested</h2>
+      <p>Run the ingestion command before browsing the corpus.</p>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+SYNTHETIC — NOT A REAL JUDGMENT
+
+LexGraph Synthetic Court
+[2024] LEXG 02
+KESTREL LOGISTICS v. ARDENT METALS
+SYC/ARB/02/2024
+Decided: 28 March 2024
+Bench: Justice M. Quill and Justice T. Arden
+
+1. This is a synthetic fixture created for engineering testing. It is not a
+real judgment, court, party, or statute.
+
+2. Kestrel Logistics and Ardent Metals entered into a supply agreement with an
+arbitration clause. A dispute arose over delayed delivery. The tribunal found
+that Kestrel had breached the agreement and awarded damages to Ardent.
+
+3. Kestrel challenged the award under section 34 of the Synthetic Commercial
+Arbitration Act, 2024. It argued that the tribunal had misread the delivery
+schedule and that the award was therefore contrary to public policy.
+
+4. The court observed that the court does not sit in appeal over the merits of
+an arbitral award. A mere error of law or fact is not enough to justify
+interference.
+
+5. The court held that an award may be set aside for patent illegality only
+where the illegality goes to the root of the matter. The alleged error in this
+case concerned the interpretation of a delivery timetable, not a fundamental
+illegality.
+
+6. Kestrel also argued that the tribunal ignored a force majeure notice. The
+court reviewed the record and found that the tribunal had considered the notice
+but rejected it on the evidence. That was a finding within the tribunal's
+competence.
+
+7. The court referred to Rao v. Meridian Arbitration LLP [2024] LEXG 01 for the
+proposition that the arbitration clause remains effective even after the
+commercial relationship ends. That principle did not assist Kestrel on the
+merits.
+
+8. The court rejected the public-policy challenge. An award is not contrary to
+public policy merely because a court might have reached a different conclusion.
+The challenge amounted to an invitation to reweigh the evidence.
+
+9. The court also rejected the argument that the tribunal had failed to give
+reasons. The award set out the relevant contractual provisions, the evidence on
+delay, and the basis for the damages calculation.
+
+10. The challenge was dismissed and the award was upheld. The parties were left
+to bear their own costs, with no order as to costs.
+
+11. This fixture is intended to exercise chunking, passage search, and citation
+linking. It is not legal advice and must not be cited as authority.

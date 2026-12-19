@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Search — LexGraph{% endblock %}
+
+{% block content %}
+  <section class="page-intro" aria-labelledby="search-heading">
+    <h1 id="search-heading">Search passages</h1>
+    <p>
+      Search the synthetic commercial-arbitration corpus. Every result links to
+      the exact passage in its source document.
+    </p>
+  </section>
+
+  <form class="search-form" action="/search" method="get" role="search">
+    <label for="q">Query</label>
+    <div class="search-controls">
+      <input
+        id="q"
+        name="q"
+        type="search"
+        value="{{ query }}"
+        maxlength="500"
+        autocomplete="off"
+        {% if not searched %}autofocus{% endif %}
+      >
+      <button class="button-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  {% if error %}
+    <section class="error-panel" role="alert">
+      <h2>Search error</h2>
+      <p>{{ error }}</p>
+      <p><a href="/search?q={{ query|urlencode }}">Retry search</a></p>
+    </section>
+  {% elif not searched %}
+    <section class="empty-panel" aria-labelledby="empty-heading">
+      <h2 id="empty-heading">Start with a question</h2>
+      <p>
+        This corpus is synthetic. It is useful for testing passage retrieval,
+        not for establishing legal accuracy.
+      </p>
+      <p>
+        Example query:
+        <a href="/search?q={{ example_query|urlencode }}">{{ example_query }}</a>
+      </p>
+    </section>
+  {% elif results %}
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">
+        {{ results|length }} passage{% if results|length != 1 %}s{% endif %}
+        for &ldquo;{{ query }}&rdquo;
+      </h2>
+
+      <ol class="result-list">
+        {% for result in results %}
+          <li>
+            <article class="result-row">
+              <h3>
+                <a href="{{ result.url }}">{{ result.title }}</a>
+              </h3>
+              <p class="metadata">
+                {{ result.neutral_citation or "No citation" }}
+                &middot; {{ result.decision_date or "No date" }}
+                &middot; {{ result.court }}
+                &middot; similarity {{ "%.3f"|format(result.score) }}
+              </p>
+              <p class="passage">
+                {% for segment in result.segments %}{% if segment.match %}<mark>{{ segment.text }}</mark>{% else %}{{ segment.text }}{% endif %}{% endfor %}
+              </p>
+              <p class="citation-detail">
+                <span class="mono">doc {{ result.doc_id }} &middot; chunk {{ result.chunk_id }} &middot; chars {{ result.char_start }}&ndash;{{ result.char_end }}</span>
+              </p>
+              <p class="result-actions">
+                <a href="{{ result.url }}">Open source passage</a>
+              </p>
+              <p class="notice">
+                {% if result.synthetic_notice %}
+                  {{ result.synthetic_notice }}
+                {% elif result.attribution_text %}
+                  {{ result.attribution_text }}
+                {% else %}
+                  Source attribution unavailable.
+                {% endif %}
+              </p>
+            </article>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <section class="empty-panel insufficient-evidence" aria-labelledby="insufficient-heading">
+      <h2 id="insufficient-heading">Insufficient evidence</h2>
+      <p>No passage matched &ldquo;{{ query }}&rdquo;. Try different wording.</p>
+      <p><a href="/">Clear the query</a></p>
+    </section>
+  {% endif %}
+{% endblock %}
