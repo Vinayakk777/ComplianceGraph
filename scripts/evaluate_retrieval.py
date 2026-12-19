@@ -25,9 +25,14 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+from app.config import _load_local_env  # noqa: E402
+
+_load_local_env(ROOT / ".env")
 
 try:
     import psycopg
@@ -44,6 +49,15 @@ except Exception:  # pragma: no cover - neo4j optional at import  # noqa: BLE001
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
+
+ENV_FILE_PATH = ROOT / ".env"
+REQUIRED_ENV_VARS: tuple[str, ...] = (
+    "NEO4J_URI",
+    "NEO4J_USERNAME",
+    "NEO4J_PASSWORD",
+    "NEO4J_DATABASE",
+    "DATABASE_URL",
+)
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
@@ -234,33 +248,104 @@ def hybrid_search_retrieval(conn, query: str, limit: int = K) -> list[dict[str, 
 
 
 def graph_assisted_search(query: str, limit: int = K) -> list[dict[str, Any]]:
-    """Graph-assisted retrieval via Neo4j bounded traversal.
+    """Graph-assisted retrieval via PostgreSQL seeding and Neo4j traversal.
 
-    Finds cases related to the query's expected document via graph traversal,
-    then returns those cases' chunks. Returns empty when Neo4j is unavailable.
+    Natural-language questions rarely contain a document id, so hybrid search
+    over canonical PostgreSQL passages supplies seed documents. Aura then
+    expands those seeds over bounded ``CITES`` paths between ``Case`` nodes.
+    The final passages still come from canonical PostgreSQL chunks for the
+    seed and graph-reached documents. Returns empty when either store is
+    unavailable so callers can report graph-assisted retrieval as not executed
+    rather than silently fabricating rows.
     """
 
-    if GraphDatabase is None:
+    if GraphDatabase is None or psycopg is None:
         return []
 
-    results: list[dict[str, Any]] = []
+    conn = None
+    driver = None
     try:
+        conn = pg_connect(DATABASE_URL)
+        seed_rows = hybrid_search_retrieval(conn, query, limit=limit)
+        seed_docs: list[str] = []
+        for row in seed_rows:
+            doc_id = row.get("doc_id")
+            if doc_id and str(doc_id) not in seed_docs:
+                seed_docs.append(str(doc_id))
+        if not seed_docs:
+            return []
+
         driver = GraphDatabase.driver(
             NEO4J_URI,
             auth=(NEO4J_USERNAME, NEO4J_PASSWORD),
-            connection_timeout=5000,
+            connection_timeout=5,
         )
+        reached_docs = list(seed_docs)
         with driver.session(database=NEO4J_DATABASE) as session:
-            # Bounded traversal: find related cases from any starting case,
-            # then surface their most relevant chunks (keyword match on text).
-            session.run(
-                "MATCH (c:Case) WHERE c.doc_id CONTAINS $q RETURN c LIMIT 1",
-                q=query,
+            records = session.run(
+                """
+                UNWIND $doc_ids AS seed_doc_id
+                MATCH (seed:Case {doc_id: seed_doc_id})
+                OPTIONAL MATCH (seed)-[:CITES*1..2]-(neighbor:Case)
+                WITH seed_doc_id, collect(DISTINCT neighbor.doc_id) AS neighbors
+                UNWIND ([seed_doc_id] + neighbors) AS doc_id
+                RETURN DISTINCT doc_id
+                """,
+                doc_ids=seed_docs,
             )
-        driver.close()
+            for record in records:
+                doc_id = record.get("doc_id")
+                if doc_id and str(doc_id) not in reached_docs:
+                    reached_docs.append(str(doc_id))
+
+        if not reached_docs:
+            return []
+
+        rows = conn.execute(
+            """
+            WITH ranked AS (
+                SELECT
+                    c.id AS chunk_id,
+                    c.document_id,
+                    c.ordinal,
+                    c.char_start,
+                    c.char_end,
+                    c.text,
+                    ts_rank(c.tsv, plainto_tsquery('english', %s)) AS score,
+                    d.doc_id,
+                    d.title,
+                    array_position(%s::text[], d.doc_id) AS seed_rank,
+                    row_number() OVER (
+                        PARTITION BY d.id
+                        ORDER BY
+                            ts_rank(c.tsv, plainto_tsquery('english', %s)) DESC,
+                            c.ordinal
+                    ) AS doc_chunk_rank
+                FROM chunks c
+                JOIN documents d ON d.id = c.document_id
+                WHERE d.doc_id = ANY(%s::text[])
+            )
+            SELECT chunk_id, document_id, ordinal, char_start, char_end,
+                   text, score, doc_id, title
+            FROM ranked
+            WHERE doc_chunk_rank = 1
+            ORDER BY
+                CASE WHEN seed_rank IS NULL THEN 1 ELSE 0 END,
+                seed_rank NULLS LAST,
+                score DESC,
+                doc_id
+            LIMIT %s
+            """,
+            (query, seed_docs, query, reached_docs, limit),
+        ).fetchall()
+        return [dict(row) for row in rows]
     except Exception:  # noqa: BLE001 - graph retrieval degrades gracefully
         return []
-    return results
+    finally:
+        if conn is not None:
+            conn.close()
+        if driver is not None:
+            driver.close()
 
 
 # ---------------------------------------------------------------------------
@@ -401,6 +486,65 @@ def abstention_report() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# Preflight / diagnostics
+# ---------------------------------------------------------------------------
+
+def preflight() -> int:
+    """Report env availability without connecting to any store."""
+
+    print(f"env_file: {'present' if ENV_FILE_PATH.exists() else 'absent'}")
+    print(f"env_file_path: {ENV_FILE_PATH}")
+    missing: list[str] = []
+    for name in REQUIRED_ENV_VARS:
+        is_set = bool((os.getenv(name) or "").strip())
+        print(f"{name}: {'set' if is_set else 'MISSING'}")
+        if not is_set:
+            missing.append(name)
+    return 0 if not missing else 5
+
+
+def _format_host_port(url: str, default_port: int) -> str:
+    """Return host:port only; never include userinfo, path, or query."""
+
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname or "<unknown>"
+        port = parts.port
+    except ValueError:
+        return "<invalid>"
+    if port is None:
+        port = default_port
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    return f"{host}:{port}" if port is not None else host
+
+
+def _format_dsn_target(dsn: str) -> str:
+    """Return DSN host, port, and database name only; never credentials."""
+
+    try:
+        parts = urlsplit(dsn)
+        host = parts.hostname or "<unknown>"
+        port = parts.port or 5432
+        database = parts.path.lstrip("/") or "<unknown>"
+    except ValueError:
+        return "host=<invalid>"
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    return f"host={host} port={port} db={database}"
+
+
+def _has_metric_failures(report: dict[str, Any]) -> bool:
+    for method in report.get("methods", []):
+        if not isinstance(method, dict):
+            continue
+        for result in method.get("per_question", []) or []:
+            if isinstance(result, dict) and result.get("error"):
+                return True
+    return False
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -500,10 +644,31 @@ def main() -> int:
 
     print(json.dumps(report, indent=2))
 
-    # Exit non-zero only if a method errored; service unavailability is
-    # reported, not treated as a harness failure.
-    return 0
+    if not neo4j_available and not pg_available:
+        exit_reason = "both_unreachable"
+        exit_code = 4
+    elif not neo4j_available:
+        exit_reason = "neo4j_unreachable"
+        exit_code = 2
+    elif not pg_available:
+        exit_reason = "postgres_unreachable"
+        exit_code = 3
+    elif _has_metric_failures(report):
+        exit_reason = "metrics_failed"
+        exit_code = 1
+    else:
+        exit_reason = "ok"
+        exit_code = 0
+
+    if not neo4j_available:
+        print(f"neo4j_target: {_format_host_port(NEO4J_URI, 7687)}")
+    if not pg_available:
+        print(f"postgresql_target: {_format_dsn_target(DATABASE_URL)}")
+    print(f"exit_reason={exit_reason}")
+    return exit_code
 
 
 if __name__ == "__main__":
+    if "--preflight" in sys.argv[1:]:
+        raise SystemExit(preflight())
     raise SystemExit(main())

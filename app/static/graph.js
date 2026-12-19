@@ -29,6 +29,10 @@
     "#aec7e8", "#ffbb78", "#98df8a", "#ff9896", "#c5b0d5",
   ];
 
+  const EDGE_TYPES = new Set([
+    "AMENDS", "SUPERSEDES", "APPLIES_TO_HSN", "CITES", "EFFECTIVE_FROM",
+  ]);
+
   function showStatus(message, isError = false) {
     GRAPH_STATUS.textContent = message;
     GRAPH_STATUS.style.background = isError ? "#fff0f0" : "#f0f8ff";
@@ -44,33 +48,46 @@
     GRAPH_LEGEND.innerHTML = "";
     if (!legendData || Object.keys(legendData).length === 0) return;
 
-    const ul = document.createElement("ul");
-    ul.style.listStyle = "none";
-    ul.style.display = "flex";
-    ul.style.flexWrap = "wrap";
-    ul.style.gap = "1rem";
-    ul.style.padding = "0";
-    ul.style.margin = "0.5rem 0";
+    const entries = Object.entries(legendData);
+    const edgeEntries = entries.filter(([label]) => EDGE_TYPES.has(label));
+    const entityEntries = entries.filter(([label]) => !EDGE_TYPES.has(label));
 
-    Object.entries(legendData).forEach(([label, color]) => {
-      const li = document.createElement("li");
-      li.style.display = "flex";
-      li.style.alignItems = "center";
-      li.style.gap = "0.5rem";
-      li.style.fontSize = "0.8125rem";
+    function appendGroup(title, items, isEdge) {
+      if (items.length === 0) return;
+      const group = document.createElement("div");
+      group.className = "graph-legend-group";
+      if (title) {
+        const heading = document.createElement("span");
+        heading.className = "graph-legend-title";
+        heading.textContent = title;
+        group.append(heading);
+      }
+      items.forEach(([label, color]) => {
+        const item = document.createElement("span");
+        item.className = "graph-legend-item";
 
-      const swatch = document.createElement("span");
-      swatch.style.width = "1rem";
-      swatch.style.height = "1rem";
-      swatch.style.border = "1px solid var(--line)";
-      swatch.style.background = color;
-      swatch.style.flexShrink = "0";
+        const swatch = document.createElement("span");
+        if (isEdge) {
+          swatch.className = "graph-legend-line";
+          swatch.style.borderTopColor = color;
+        } else {
+          swatch.className = "graph-legend-swatch";
+          swatch.style.background = color;
+        }
 
-      const text = document.createTextNode(label);
-      li.append(swatch, text);
-      ul.append(li);
-    });
-    GRAPH_LEGEND.append(ul);
+        const text = document.createTextNode(label);
+        item.append(swatch, text);
+        group.append(item);
+      });
+      GRAPH_LEGEND.append(group);
+    }
+
+    if (edgeEntries.length > 0) {
+      appendGroup("Entities", entityEntries, false);
+      appendGroup("Edges", edgeEntries, true);
+    } else {
+      appendGroup(null, entityEntries, false);
+    }
   }
 
   function initCytoscape(elements) {
@@ -118,9 +135,9 @@
           selector: "edge",
           style: {
             width: "mapData(weight, 1, 5, 1, 4)",
-            "line-color": "#999",
+            "line-color": "data(color)",
             "target-arrow-shape": "triangle",
-            "target-arrow-color": "#999",
+            "target-arrow-color": "data(color)",
             "curve-style": "bezier",
             opacity: 0.7,
           },
@@ -376,6 +393,7 @@
         hideStatus();
       }
 
+      const legend = payload.legend || {};
       const elements = [
         ...payload.nodes.map((n) => ({
           group: "nodes",
@@ -401,6 +419,7 @@
             weight: e.weight || 1,
             support_count: e.support_count ?? 1,
             evidence_text: e.evidence_text ?? null,
+            color: legend[e.type] || "#999",
           },
         })),
       ];
@@ -443,13 +462,13 @@
 
     if (TYPE_FILTER && TYPE_FILTER.style.display !== "none") {
       const selected = Array.from(TYPE_FILTER.selectedOptions).map((o) => o.value);
-      if (selected.length > 0 && selected.length < 3) {
+      if (selected.length > 0 && selected.length < TYPE_FILTER.options.length) {
         params.types = selected.join(",");
       }
     }
     if (ENTITY_TYPE_FILTER && ENTITY_TYPE_FILTER.style.display !== "none") {
       const selected = Array.from(ENTITY_TYPE_FILTER.selectedOptions).map((o) => o.value);
-      if (selected.length > 0 && selected.length < 2) {
+      if (selected.length > 0 && selected.length < ENTITY_TYPE_FILTER.options.length) {
         params.types = selected.join(",");
       }
     }

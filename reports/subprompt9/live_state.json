@@ -1,0 +1,17 @@
+{
+  "documents_total": 188,
+  "documents_public_domain": 180,
+  "documents_synthetic": 8,
+  "chunks_total": 5137,
+  "chunks_gst_pf": 5120,
+  "canonical_entities": 923,
+  "resolved_relationship_groups": 1677,
+  "zero_amends_supersedes": 0,
+  "community_count": 160,
+  "summaries_extractive": 42,
+  "summaries_too_small": 118,
+  "summaries_llm": 0,
+  "aura_graphrag_nodes": 923,
+  "aura_relates_to": 1677,
+  "aura_zero_amends_supersedes": 0
+}

@@ -35,17 +35,26 @@ from app.graphrag.schemas import (
     _name_key,
 )
 
-EXTRACTION_PROMPT = """You extract a legal knowledge graph from one passage of a synthetic arbitration corpus.
+EXTRACTION_PROMPT = """You extract a legal knowledge graph from one passage of a GST/PF compliance corpus.
 
 Return only JSON with this shape:
 {
   "entities": [
-    {"name": "exact text from the passage", "type": "party|arbitrator|contract_clause|legal_concept|case_citation", "evidence": "exact supporting substring"}
+    {"name": "exact text from the passage", "type": "Circular|Notification|Section|HSN|Rule", "evidence": "exact supporting substring"}
   ],
   "relationships": [
-    {"source": "entity name", "target": "entity name", "type": "DISPUTE_BETWEEN|PARTY_TO|ARBITRATOR_IN|APPLIES_CONCEPT|CITES|CO_OCCURS_WITH|RELATED_TO", "evidence": "exact supporting substring"}
+    {"source": "entity name", "target": "entity name", "type": "AMENDS|SUPERSEDES|APPLIES_TO_HSN|CITES|EFFECTIVE_FROM", "evidence": "exact supporting substring"}
   ]
 }
+
+Few-shot examples:
+Example 1 (CBIC circular; Circular number=170/2024, issuing_body=CBIC; Section act=CGST Act 2017, section_number=16):
+Passage: "Circular No. 170/2024-Central Tax clarifies that Section 16 of the CGST Act, 2017 governs input tax credit."
+Output: {"entities": [{"name": "Circular No. 170/2024-Central Tax", "type": "Circular", "evidence": "Circular No. 170/2024-Central Tax"}, {"name": "Section 16 of the CGST Act, 2017", "type": "Section", "evidence": "Section 16 of the CGST Act, 2017"}], "relationships": [{"source": "Circular No. 170/2024-Central Tax", "target": "Section 16 of the CGST Act, 2017", "type": "CITES", "evidence": "Circular No. 170/2024-Central Tax clarifies that Section 16 of the CGST Act, 2017"}]}
+
+Example 2 (HSN rate row; HSN hsn_code=1006, gst_rate=5.0, effective_date=2017-07-01):
+Passage: "Notification No. 14/2022-Central Tax (Rate) prescribes 5% GST on HSN 1006 with effect from 01.07.2017."
+Output: {"entities": [{"name": "Notification No. 14/2022-Central Tax (Rate)", "type": "Notification", "evidence": "Notification No. 14/2022-Central Tax (Rate)"}, {"name": "HSN 1006", "type": "HSN", "evidence": "HSN 1006"}], "relationships": [{"source": "Notification No. 14/2022-Central Tax (Rate)", "target": "HSN 1006", "type": "APPLIES_TO_HSN", "evidence": "Notification No. 14/2022-Central Tax (Rate) prescribes 5% GST on HSN 1006"}]}
 
 Rules:
 - Use only facts explicitly stated in the passage.
@@ -184,6 +193,79 @@ def provenance_from_payload(
 
 
 # Display name, entity type, and a deliberately small legal-domain pattern set.
+_CIRCULAR_RE = re.compile(
+    r"\bCircular\s+No\.?\s*"
+    r"(\d{1,4}(?:\s*/\s*\d{1,2})?\s*/\s*\d{4})"
+    r"(?:\s*[-\u2013\u2014]\s*"
+    r"(?:Central\s+Tax|CT|GST|Customs|CGST|IGST)"
+    r"(?:\s*\([^)]*\))?)?",
+    re.IGNORECASE,
+)
+_NOTIFICATION_RE = re.compile(
+    r"\bNotification\s+No\.?\s*"
+    r"(\d{1,4}(?:\s*/\s*\d{1,2})?\s*/\s*\d{4})"
+    r"(?:\s*[-\u2013\u2014]\s*"
+    r"(?:Central\s+Tax|CT|GST|Customs|CGST|IGST|Integrated\s+Tax|"
+    r"State\s+Tax|Union\s+Territory\s+Tax)"
+    r"(?:\s*\([^)]*\))?)?",
+    re.IGNORECASE,
+)
+_SECTION_RE = re.compile(
+    r"(?<![A-Za-z])(?:Section|Sec\.?|s\.)\s*"
+    r"(\d+[A-Za-z]?(?:\s*\(\s*\d+[A-Za-z]?\s*\))?)",
+    re.IGNORECASE,
+)
+_RULE_RE = re.compile(
+    r"(?<![A-Za-z])(?:PF\s+)?Rule\s+"
+    r"(\d+[A-Za-z]?(?:\s*\([^)\n]{1,12}\))?)",
+    re.IGNORECASE,
+)
+_HSN_RE = re.compile(
+    r"(?<![A-Za-z0-9])HSN(?:\s+(?:Code|No\.?))?\s*[:\-]?\s*(\d{4,8})(?![0-9])",
+    re.IGNORECASE,
+)
+_COMPLIANCE_ACT_PATTERNS: list[tuple[str, str]] = [
+    (
+        r"central\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "CGST Act 2017",
+    ),
+    (r"\bcgst\s+act(?:\s*,?\s*2017)?", "CGST Act 2017"),
+    (r"\bcgst\b", "CGST Act 2017"),
+    (
+        r"integrated\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "IGST Act 2017",
+    ),
+    (r"\bigst\s+act(?:\s*,?\s*2017)?", "IGST Act 2017"),
+    (r"\bigst\b", "IGST Act 2017"),
+    (
+        r"state\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "SGST Act 2017",
+    ),
+    (r"\bsgst\s+act(?:\s*,?\s*2017)?", "SGST Act 2017"),
+    (
+        r"union\s+territory\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "UTGST Act 2017",
+    ),
+    (r"\butgst\s+act(?:\s*,?\s*2017)?", "UTGST Act 2017"),
+    (
+        r"employees'?\s+provident\s+funds?\s+and\s+miscellaneous\s+"
+        r"provisions\s+act(?:\s*,?\s*1952)?",
+        "EPF Act 1952",
+    ),
+    (r"\bepf\s*(?:&|and)\s*mp\s*act(?:\s*,?\s*1952)?", "EPF Act 1952"),
+    (r"\bepf\s+act(?:\s*,?\s*1952)?", "EPF Act 1952"),
+    (
+        r"employees'?\s+provident\s+funds?\s+scheme(?:\s*,?\s*1952)?",
+        "EPF Scheme 1952",
+    ),
+    (r"\bepf\s+scheme(?:\s*,?\s*1952)?", "EPF Scheme 1952"),
+    (r"employees'?\s+pension\s+scheme(?:\s*,?\s*1995)?", "EPS 1995"),
+    (
+        r"employees'?\s+deposit\s+linked\s+insurance\s+scheme"
+        r"(?:\s*,?\s*1976)?",
+        "EDLI Scheme 1976",
+    ),
+]
 _HEURISTIC_PATTERNS: list[tuple[str, str, str]] = [
     ("arbitration clause", "contract_clause", r"\barbitration\s+clauses?\b"),
     ("arbitration agreement", "contract_clause", r"\barbitration\s+agreements?\b"),
@@ -216,6 +298,23 @@ _HEURISTIC_PATTERNS: list[tuple[str, str, str]] = [
     ),
     ("force majeure", "contract_clause", r"\bforce majeure\b"),
 ]
+
+
+def _compliance_act_span(text: str, offset: int) -> tuple[int, str] | None:
+    """Return the earliest known Act/Scheme phrase after a section reference."""
+
+    window = text[offset : offset + 160]
+    best: tuple[int, int, str] | None = None
+    for pattern, canonical in _COMPLIANCE_ACT_PATTERNS:
+        match = re.search(pattern, window, re.IGNORECASE)
+        if not match:
+            continue
+        start, end = match.span()
+        if best is None or start < best[0] or (start == best[0] and end > best[1]):
+            best = (start, end, canonical)
+    if best is None:
+        return None
+    return best[1], best[2]
 
 
 class HeuristicExtractor:
@@ -257,6 +356,33 @@ class HeuristicExtractor:
             add(" ".join(title.split()).rstrip(".,;:"), "case_citation", match.group(0))
             add(match.group("left"), "party", match.group("left"))
             add(match.group("right"), "party", match.group("right"))
+
+        seen_compliance: dict[str, set[str]] = {}
+        for pattern, entity_type, cap, with_act in (
+            (_CIRCULAR_RE, "Circular", 6, False),
+            (_NOTIFICATION_RE, "Notification", 6, False),
+            (_RULE_RE, "Rule", 6, False),
+            (_HSN_RE, "HSN", 6, False),
+            (_SECTION_RE, "Section", 8, True),
+        ):
+            for match in pattern.finditer(text):
+                if with_act:
+                    found = _compliance_act_span(text, match.end())
+                    end = match.end() + (found[0] if found else 0)
+                    raw_span = text[match.start() : end]
+                else:
+                    raw_span = match.group(0)
+                cleaned = " ".join(raw_span.split()).strip(" ,;:")
+                if len(cleaned) < 2:
+                    continue
+                key = _name_key(cleaned)
+                seen_for_type = seen_compliance.setdefault(entity_type, set())
+                if key in seen_for_type:
+                    continue
+                seen_for_type.add(key)
+                add(cleaned, entity_type, raw_span)
+                if len(seen_for_type) >= cap:
+                    break
 
         for display, entity_type, pattern in _HEURISTIC_PATTERNS:
             match = re.search(pattern, text, re.IGNORECASE)
@@ -300,6 +426,19 @@ class HeuristicExtractor:
                     evidence=span,
                 )
             )
+
+        compliance_sources = (
+            by_type.get("Circular", [])
+            + by_type.get("Notification", [])
+            + by_type.get("Rule", [])
+        )
+        sections = by_type.get("Section", [])
+        hsns = by_type.get("HSN", [])
+        for source in compliance_sources[:8]:
+            for section in sections[:8]:
+                add(source, section, "CITES")
+            for hsn in hsns[:6]:
+                add(source, hsn, "APPLIES_TO_HSN")
 
         for citation in citations[:4]:
             for party in parties[:5]:

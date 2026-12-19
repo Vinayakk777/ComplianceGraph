@@ -11,6 +11,8 @@ PUBLIC_DOMAIN_BASES = {
     "Indian Copyright Act 1957 s.52(1)(q) — court judgment",
     "Indian Copyright Act 1957 s.17(d) + s.52(1)(q) — Government work (bare act)",
     "CC-BY-4.0 dataset compilation — underlying text is Government work",
+    "Indian Copyright Act 1957 s.52(1)(q) — government notification",
+    "Indian Copyright Act 1957 s.17(d) + s.52(1)(q) — government work",
 }
 
 

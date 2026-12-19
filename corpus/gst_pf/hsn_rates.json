@@ -1,0 +1,352 @@
+[
+  {
+    "hsn_code": "0402",
+    "description": "Milk and cream, concentrated or containing added sugar or other sweetening matter, including skimmed milk powder, milk food for babies [other than condensed milk]",
+    "gst_rate": 5,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-0402"
+  },
+  {
+    "hsn_code": "0402",
+    "description": "Milk and cream, concentrated or containing added sugar or other sweetening matter, including condensed milk",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-0402"
+  },
+  {
+    "hsn_code": "0403",
+    "description": "Cream, yogurt, kephir and other fermented or acidified milk and cream, whether or not concentrated or containing added sugar or other sweetening matter or flavoured or containing added fruit, nuts or cocoa",
+    "gst_rate": 5,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-0403"
+  },
+  {
+    "hsn_code": "0403",
+    "description": "Yoghurt; Cream, kephir and other fermented or acidified milk and cream, whether or not concentrated or containing added sugar or other sweetening matter or flavored or containing added fruit, nuts or cocoa; Pre-packaged and labelled Curd, Lassi and Butter milk",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-0403"
+  },
+  {
+    "hsn_code": "0405",
+    "description": "Butter and other fats (i.e. ghee, butter oil, etc.) and oils derived from milk; dairy spreads",
+    "gst_rate": 12,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-0405"
+  },
+  {
+    "hsn_code": "0405",
+    "description": "Butter and other fats and oils derived from milk, including ghee; dairy spreads",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-0405"
+  },
+  {
+    "hsn_code": "0801",
+    "description": "Cashew nuts, whether or not shelled or peeled",
+    "gst_rate": 5,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-0801"
+  },
+  {
+    "hsn_code": "0801",
+    "description": "Cashew nuts, whether or not shelled or peeled, desiccated coconuts; Brazil nuts, dried, whether or not Shelled or Peeled",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-0801"
+  },
+  {
+    "hsn_code": "0902",
+    "description": "Tea, whether or not flavoured [other than unprocessed green leaves of tea]",
+    "gst_rate": 5,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-0902"
+  },
+  {
+    "hsn_code": "0902",
+    "description": "Tea, whether or not flavoured [other than unprocessed green leaves of tea]",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-0902"
+  },
+  {
+    "hsn_code": "1006",
+    "description": "Rice put up in unit container and bearing a registered brand name",
+    "gst_rate": 5,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-1006"
+  },
+  {
+    "hsn_code": "1006",
+    "description": "Rice, pre-packaged and labelled",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-1006"
+  },
+  {
+    "hsn_code": "1701",
+    "description": "Beet sugar, cane sugar, khandsari sugar",
+    "gst_rate": 5,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-1701"
+  },
+  {
+    "hsn_code": "1701",
+    "description": "Cane or beet sugar and chemically pure sucrose, in solid form including refined sugar containing added flavouring or colouring matter, sugar cubes [other than jaggery of all types, khandsari sugar, rab]",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-1701"
+  },
+  {
+    "hsn_code": "1905",
+    "description": "All goods i.e. Waffles and wafers other than coated with chocolate or containing chocolate; biscuits; Pastries and cakes [other than pizza bread, Waffles and wafers coated with chocolate or containing chocolate, papad, bread]",
+    "gst_rate": 18,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-1905"
+  },
+  {
+    "hsn_code": "1905",
+    "description": "Pastry, cakes, biscuits and other bakers’ wares, whether or not containing cocoa; communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products; Un-fried or un-cooked snack pellets, by whatever name called, manufactured through process of extrusion; Extruded or expanded products, savoury or salted",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-1905"
+  },
+  {
+    "hsn_code": "2106",
+    "description": "Food preparations not elsewhere specified or included i.e. Protein concentrates and textured protein substances, Sugar-syrups containing added flavouring or colouring matter, not elsewhere specified or included; lactose syrup; glucose syrup and malto dextrine syrup, Compound preparations for making non-alcoholic beverages, Food flavouring material, Churna for pan, Custard powder",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-2106"
+  },
+  {
+    "hsn_code": "2106",
+    "description": "Food preparations not elsewhere specified or included [other than pan masala]",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-2106"
+  },
+  {
+    "hsn_code": "2202",
+    "description": "All goods [including aerated waters], containing added sugar or other sweetening matter or flavoured",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-2202"
+  },
+  {
+    "hsn_code": "2202",
+    "description": "All goods (including aerated waters), containing added sugar or other sweetening matter or flavoured",
+    "gst_rate": 40,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-2202"
+  },
+  {
+    "hsn_code": "2402",
+    "description": "Cigars, cheroots, cigarillos and cigarettes, of tobacco or of tobacco substitutes",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-2402"
+  },
+  {
+    "hsn_code": "2402",
+    "description": "Cigars, cheroots, cigarillos and cigarettes, of tobacco or of tobacco substitutes",
+    "gst_rate": 28,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-2402"
+  },
+  {
+    "hsn_code": "2710",
+    "description": "Petroleum oils and oils obtained from bituminous minerals, other than petroleum crude; preparations not elsewhere specified or included, containing by weight 70% or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils; [other than Avgas and Kerosene PDS and other than petrol, Diesel and ATF, not in GST]",
+    "gst_rate": 18,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-2710"
+  },
+  {
+    "hsn_code": "2710",
+    "description": "Petroleum oils and oils obtained from bituminous minerals, other than petroleum crude; preparations not elsewhere specified or included, containing by weight 70% or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils; Avgas (other than kerosene PDS, petrol, diesel and ATF which are not in GST)",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-2710"
+  },
+  {
+    "hsn_code": "3004",
+    "description": "Medicaments (excluding goods of heading 30.02, 30.05 or 30.06) consisting of mixed or unmixed products for therapeutic or prophylactic uses, put up in measured doses (including those in the form of transdermal administration systems) or in forms or packings for retail sale, including Ayurvaedic, Unani, homoeopathic siddha or Bio-chemic systems medicaments, put up for retail sale",
+    "gst_rate": 12,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-3004"
+  },
+  {
+    "hsn_code": "3004",
+    "description": "Medicaments (excluding goods of heading 3002, 3005 or 3006) consisting of mixed or unmixed products for therapeutic or prophylactic uses, put up in measured doses (including those in the form of transdermal administration systems) or in forms or packings for retail sale, including Ayurvedic, Unani, homoeopathic siddha or Bio-chemic systems medicaments, put up for retail sale",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-3004"
+  },
+  {
+    "hsn_code": "3926",
+    "description": "Other articles of plastics and articles of other materials of headings 3901 to 3914 [other than bangles of plastic, PVC Belt Conveyor, plastic beads and plastic tarpaulins]",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-3926"
+  },
+  {
+    "hsn_code": "3926",
+    "description": "Other articles of plastics and articles of other materials of headings 3901 to 3914 [other than bangles of plastic, plastic beads and feeding bottles]",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-3926"
+  },
+  {
+    "hsn_code": "6403",
+    "description": "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of leather",
+    "gst_rate": 18,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-6403"
+  },
+  {
+    "hsn_code": "6403",
+    "description": "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of leather",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-6403"
+  },
+  {
+    "hsn_code": "7108",
+    "description": "Gold (including gold plated with platinum) unwrought or in semi- manufactured forms, or in powder form",
+    "gst_rate": 3,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-7108"
+  },
+  {
+    "hsn_code": "7108",
+    "description": "Gold (including gold plated with platinum) unwrought or in semi- manufactured forms, or in powder form",
+    "gst_rate": 3,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-7108"
+  },
+  {
+    "hsn_code": "7308",
+    "description": "Structures (excluding prefabricated buildings of heading 94.06) and parts of structures (for example, bridges and bridge sections, lock‑gates, towers, lattice masts, roofs, roofing frame‑works, doors and windows and their frames and thresholds for doors, and shutters, balustrades, pillars, and columns), of iron or steel; plates, rods, angles, shapes, section, tubes and the like, prepared for using structures, of iron or steel [other than transmission towers]",
+    "gst_rate": 18,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-7308"
+  },
+  {
+    "hsn_code": "7308",
+    "description": "Structures (excluding prefabricated buildings of heading 94.06) and parts of structures (for example, bridges and bridge-sections, lock-gates, towers, lattice masts, roofs, roofing frame-works, doors and windows and their frames and thresholds for doors, and shutters, balustrades, pillars, and columns), of iron or steel; plates, rods, angles, shapes, section, tubes and the like, prepared for using structures, of iron or steel [other than transmission towers]",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-7308"
+  },
+  {
+    "hsn_code": "8413",
+    "description": "Power driven pumps primarily designed for handling water, namely,",
+    "gst_rate": 12,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-8413"
+  },
+  {
+    "hsn_code": "8413",
+    "description": "(a) Concrete pumps [8413 40 00]; (b) other rotary positive displacement pumps [8413 60]; (c) Power driven pumps primarily designed for handling water, namely, centrifugal pumps (horizontal and vertical), deep tube-well turbine pumps, submersible pumps, axial flow and mixed flow vertical pumps]; Pumps for dispensing fuel or lubricants of the type used in filling stations or garages [8413 11], Fuel, lubricating or cooling medium pumps for internal combustion piston engines [8413 30]",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-8413"
+  },
+  {
+    "hsn_code": "8471",
+    "description": "Automatic data processing machines and units thereof; magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",
+    "gst_rate": 18,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-8471"
+  },
+  {
+    "hsn_code": "8471",
+    "description": "Automatic data processing machines and units thereof; magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-8471"
+  },
+  {
+    "hsn_code": "8504",
+    "description": "Static converters (for example, rectifiers) and inductors [other than Transformers Industrial Electronics; Electrical Transformer; Static Convertors (UPS)]",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-8504"
+  },
+  {
+    "hsn_code": "8504",
+    "description": "Electrical transformers, static converters (for example, rectifiers) and inductors other than charger or charging station for Electrically operated vehicles",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-8504"
+  },
+  {
+    "hsn_code": "8517",
+    "description": "Telephone sets; other apparatus for the transmission or reception of voice, images or other data, including apparatus for communication in a wired or wireless network (such as a local or wide area network), other than transmission or reception apparatus of heading 8443, 8525, 8527 or 8528",
+    "gst_rate": 18,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-8517"
+  },
+  {
+    "hsn_code": "8517",
+    "description": "All goods",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-8517"
+  },
+  {
+    "hsn_code": "8528",
+    "description": "Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television, whether or not incorporating radio-broadcast receiver or sound or video recording or reproducing apparatus [other than computer monitors not exceeding 17 inches]",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-8528"
+  },
+  {
+    "hsn_code": "8528",
+    "description": "Television set (including LCD or LED television), Computer Monitors, Set top Box for Television; monitors and projectors, not incorporating television reception apparatus, reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-8528"
+  },
+  {
+    "hsn_code": "8703",
+    "description": "Motor cars and other motor vehicles principally designed for the transport of persons (other than those of heading 8702), including station wagons and racing cars [other than Cars for physically handicapped persons]",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-8703"
+  },
+  {
+    "hsn_code": "8703",
+    "description": "Petrol, Liquefied petroleum gases (LPG) or compressed natural gas (CNG) driven motor vehicles of engine capacity not exceeding 1200cc and of length not exceeding 4000 mm",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-8703"
+  },
+  {
+    "hsn_code": "9403",
+    "description": "Other furniture [other than bamboo furniture] and parts thereof",
+    "gst_rate": 28,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-9403"
+  },
+  {
+    "hsn_code": "9403",
+    "description": "Other furniture [other than furniture wholly made of bamboo, cane or rattan] and parts thereof",
+    "gst_rate": 18,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-9403"
+  },
+  {
+    "hsn_code": "9503",
+    "description": "Toys like tricycles, scooters, pedal cars etc. (including parts and accessories thereof) [other than electronic toys]",
+    "gst_rate": 12,
+    "effective_date": "2017-07-01",
+    "source_doc_id": "hsn-9503"
+  },
+  {
+    "hsn_code": "9503",
+    "description": "Toys like tricycles, scooters, pedal cars etc. (including parts and accessories thereof) [other than electronic toys]",
+    "gst_rate": 5,
+    "effective_date": "2025-09-22",
+    "source_doc_id": "hsn-9503"
+  }
+]

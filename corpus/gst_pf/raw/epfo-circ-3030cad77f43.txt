@@ -1,0 +1,71 @@
+Telegram :
+E-Mail :
+"KENDRIYA NIDHI" New Delhi
+ndcepfoObol.net.in
+Telephone :
+FAX :
+(011)26178852
+(011)26178853
+(011)26178831
+Employees' Provident Fund Organisation
+National Data Center
+(Ministry of Labour, Govt. of India)
+6th  Floor, NBCC Tower, 15-Bhikaji Cama Place, New Delhi-110066
+No. ACC(IS)/PS/Misc/SMS/2010/40
+4
+Date: "1 — c—=2c tl
+To
+All Regional PF Commissioners/OICs,
+Regional & Sub Regional Offices
+Sub: Augmentation of NEFT payment mode while settling claims— reg.
+Sir,
+You must be aware that a new dashboard from MIS point of view on claim status
+data being uploaded by all field offices bas been developed and the link to same has been
+given in the EPFO Website home page which could be accessed with your login ID. The
+dashboard displays the total no of claims received, approved, rejected, cheque payment
+made & payment made through NEFT by each office (RO/SRO) on daily, weekly,
+monthly & yearly basis. It also displays if the payment NEFT data uploaded by any office
+with a 'green dot' and if not with a 'red dot'. This also displays the Annual A/C work load
+for last 3 years .You are requested to monitor your office by taking the help of these MIS
+dashboard which is updated on a daily basis from the data dump of your office.
+CPFC is personally monitoring the performance of each office displayed in the
+dashboard. During a recent review meeting he has expressed his dissatisfaction on the
+number of claims being settled through NEFT payment mode. On analysis of data for the
+last two months, it was found that while some of the offices have not been able to utilize
+this facility to its potential; few offices have approved most of the claims through NEFT.
+You will observe that though the NEFT payments have improved to 61O/0 on an average
+the message to the members are sent only for 41% cases. This is because the SMS is sent
+only when bank gives 'R-1' report on a text format that payment has been successfully
+transmitted to the destination bank branch After the successful credit of the amount in the
+member bank account another report comes from the bank in `html format' as `R-2'. This
+Page 1 of 2
+
+has to be uploaded to complete the financial transaction and reconciliation of payment side
+cash book. Unfortunately many offices though adopt the NEFT mode but don't liaise with
+the local branch to get the `1Z-1' & `1Z-2' report, owing to which their members are l's'er
+informed about their payment & they keep coming to EPFO Office & send their
+grievances and the payment side cash books remain unreconciled ,
+As the NEFT payment mode has been introduced with the intention of speedy
+payment and easy reconciliation, such operational level delays defeat the very purpose of
+the facility. You are therefore requested to pay personal attention in this regard and ensure
+that there are no such difficulty in the usage of NEFT payment mode while settling claims.
+If necessary, you can communicate with the banks concerned and bring out any difficulty
+faced in this regard to the notice of Head Office.
+All offices are requested to work towards a target of 100 % of claim settlement using
+NEFT mode of payment and the other payment options like cheque and money order
+should be used sparingly on need basis. The corresponding files for sending SMS should be
+uploaded invariably and any difficulty in this regard should invariably be brought to the
+notice of the undersigned.
+This issues with the approval of CPFC.
+Yours faithfully,
+(B.K. PANDA)
+ACC(IS & PROJECT)
+Copy to:
+1. PS to CPFC - for information.
+2. FA& CAO - for information.
+3. All ACCs (Political Stations)
+They are requested to monitor the
+performance under their jurisdiction
+(B.K. PANDA)
+ACC(IS & PROJECT)
+Pare 2 of 2

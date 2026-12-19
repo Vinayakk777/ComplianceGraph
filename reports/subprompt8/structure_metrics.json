@@ -1,0 +1,1367 @@
+{
+  "documents_total": 188,
+  "documents_public_domain": 180,
+  "documents_synthetic": 8,
+  "documents_by_class": [
+    {
+      "doc_class": "epfo_circular",
+      "c": 40
+    },
+    {
+      "doc_class": "final_judgment",
+      "c": 8
+    },
+    {
+      "doc_class": "gst_circular",
+      "c": 40
+    },
+    {
+      "doc_class": "gst_council_minute",
+      "c": 15
+    },
+    {
+      "doc_class": "gst_notification",
+      "c": 40
+    },
+    {
+      "doc_class": "hsn_table",
+      "c": 25
+    },
+    {
+      "doc_class": "pf_rule",
+      "c": 20
+    }
+  ],
+  "documents_by_source": [
+    {
+      "source_id": "epfindia.gov.in",
+      "c": 60
+    },
+    {
+      "source_id": "gstcouncil.gov.in",
+      "c": 15
+    },
+    {
+      "source_id": "synthetic-demo",
+      "c": 8
+    },
+    {
+      "source_id": "taxinformation.cbic.gov.in",
+      "c": 105
+    }
+  ],
+  "documents_by_raw_format": [
+    {
+      "raw_format": "json",
+      "c": 25
+    },
+    {
+      "raw_format": "txt",
+      "c": 163
+    }
+  ],
+  "chunks_total": 5137,
+  "chunks_gst_pf": 5120,
+  "chunks_synthetic": 17,
+  "chunks_by_class": [
+    {
+      "doc_class": "epfo_circular",
+      "c": 389
+    },
+    {
+      "doc_class": "final_judgment",
+      "c": 17
+    },
+    {
+      "doc_class": "gst_circular",
+      "c": 388
+    },
+    {
+      "doc_class": "gst_council_minute",
+      "c": 2984
+    },
+    {
+      "doc_class": "gst_notification",
+      "c": 696
+    },
+    {
+      "doc_class": "hsn_table",
+      "c": 55
+    },
+    {
+      "doc_class": "pf_rule",
+      "c": 608
+    }
+  ],
+  "ingestion_runs": [
+    {
+      "id": 1,
+      "manifest_path": "C:\\Users\\Admin\\Desktop\\ComplianceGraph\\corpus\\manifest.csv",
+      "docs_seen": 8,
+      "docs_inserted": 8,
+      "docs_updated": 0,
+      "docs_skipped": 0,
+      "finished_at": "2026-12-19 10:45:34.595909+05:30"
+    },
+    {
+      "id": 2,
+      "manifest_path": "C:\\Users\\Admin\\Desktop\\ComplianceGraph\\corpus\\gst_pf\\manifest.csv",
+      "docs_seen": 180,
+      "docs_inserted": 180,
+      "docs_updated": 0,
+      "docs_skipped": 0,
+      "finished_at": "2026-12-19 19:41:33.929449+05:30"
+    }
+  ],
+  "extraction_runs": [
+    {
+      "id": 1,
+      "manifest_path": "corpus/gst_pf/manifest.csv",
+      "chunks_seen": 5120,
+      "chunks_extracted": 5120,
+      "chunks_skipped": 0,
+      "entities_created": 3956,
+      "relationships_created": 2058,
+      "llm_used": false,
+      "model": null,
+      "errors": []
+    }
+  ],
+  "chunk_extractions": [
+    {
+      "extraction_method": "heuristic",
+      "llm_used": false,
+      "chunks": 5120,
+      "entities": 3956,
+      "relationships": 2058
+    }
+  ],
+  "entities_total_mentions": 3956,
+  "entities_by_type_mentions": [
+    {
+      "entity_type": "arbitrator",
+      "c": 157
+    },
+    {
+      "entity_type": "case_citation",
+      "c": 15
+    },
+    {
+      "entity_type": "Circular",
+      "c": 113
+    },
+    {
+      "entity_type": "contract_clause",
+      "c": 6
+    },
+    {
+      "entity_type": "HSN",
+      "c": 66
+    },
+    {
+      "entity_type": "legal_concept",
+      "c": 659
+    },
+    {
+      "entity_type": "Notification",
+      "c": 302
+    },
+    {
+      "entity_type": "party",
+      "c": 27
+    },
+    {
+      "entity_type": "Rule",
+      "c": 537
+    },
+    {
+      "entity_type": "Section",
+      "c": 2074
+    }
+  ],
+  "entities_canonical_total": 923,
+  "entities_by_type_canonical": [
+    {
+      "entity_type": "arbitrator",
+      "c": 1
+    },
+    {
+      "entity_type": "case_citation",
+      "c": 14
+    },
+    {
+      "entity_type": "Circular",
+      "c": 80
+    },
+    {
+      "entity_type": "contract_clause",
+      "c": 1
+    },
+    {
+      "entity_type": "HSN",
+      "c": 38
+    },
+    {
+      "entity_type": "legal_concept",
+      "c": 10
+    },
+    {
+      "entity_type": "Notification",
+      "c": 132
+    },
+    {
+      "entity_type": "party",
+      "c": 25
+    },
+    {
+      "entity_type": "Rule",
+      "c": 172
+    },
+    {
+      "entity_type": "Section",
+      "c": 450
+    }
+  ],
+  "aliases_total": 3956,
+  "relationships_total_mentions": 2058,
+  "relationships_by_type_mentions": [
+    {
+      "relationship_type": "APPLIES_CONCEPT",
+      "c": 4
+    },
+    {
+      "relationship_type": "APPLIES_TO_HSN",
+      "c": 2
+    },
+    {
+      "relationship_type": "ARBITRATOR_IN",
+      "c": 1
+    },
+    {
+      "relationship_type": "CITES",
+      "c": 776
+    },
+    {
+      "relationship_type": "CO_OCCURS_WITH",
+      "c": 30
+    },
+    {
+      "relationship_type": "PARTY_TO",
+      "c": 31
+    },
+    {
+      "relationship_type": "RELATED_TO",
+      "c": 1214
+    }
+  ],
+  "resolved_relationship_groups": 1677,
+  "communities": [
+    {
+      "detection_run_id": 1,
+      "community_id": 0,
+      "member_count": 92
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 1,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 2,
+      "member_count": 60
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 3,
+      "member_count": 72
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 4,
+      "member_count": 78
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 5,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 6,
+      "member_count": 49
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 7,
+      "member_count": 33
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 8,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 9,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 10,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 11,
+      "member_count": 82
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 12,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 13,
+      "member_count": 30
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 14,
+      "member_count": 27
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 15,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 16,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 17,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 18,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 19,
+      "member_count": 26
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 20,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 21,
+      "member_count": 21
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 22,
+      "member_count": 13
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 23,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 24,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 25,
+      "member_count": 50
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 26,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 27,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 28,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 29,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 30,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 31,
+      "member_count": 28
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 32,
+      "member_count": 38
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 33,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 34,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 35,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 36,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 37,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 38,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 39,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 40,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 41,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 42,
+      "member_count": 13
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 43,
+      "member_count": 5
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 44,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 45,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 46,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 47,
+      "member_count": 4
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 48,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 49,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 50,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 51,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 52,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 53,
+      "member_count": 14
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 54,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 55,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 56,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 57,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 58,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 59,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 60,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 61,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 62,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 63,
+      "member_count": 4
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 64,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 65,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 66,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 67,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 68,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 69,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 70,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 71,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 72,
+      "member_count": 4
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 73,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 74,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 75,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 76,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 77,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 78,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 79,
+      "member_count": 6
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 80,
+      "member_count": 4
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 81,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 82,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 83,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 84,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 85,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 86,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 87,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 88,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 89,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 90,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 91,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 92,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 93,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 94,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 95,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 96,
+      "member_count": 5
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 97,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 98,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 99,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 100,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 101,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 102,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 103,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 104,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 105,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 106,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 107,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 108,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 109,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 110,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 111,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 112,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 113,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 114,
+      "member_count": 4
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 115,
+      "member_count": 2
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 116,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 117,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 118,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 119,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 120,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 121,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 122,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 123,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 124,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 125,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 126,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 127,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 128,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 129,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 130,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 131,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 132,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 133,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 134,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 135,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 136,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 137,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 138,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 139,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 140,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 141,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 142,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 143,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 144,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 145,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 146,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 147,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 148,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 149,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 150,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 151,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 152,
+      "member_count": 3
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 153,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 154,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 155,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 156,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 157,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 158,
+      "member_count": 1
+    },
+    {
+      "detection_run_id": 1,
+      "community_id": 159,
+      "member_count": 1
+    }
+  ],
+  "community_runs": [
+    {
+      "id": 1,
+      "algorithm": "leidenalg.leiden",
+      "graph_name": "lexgraph-entities",
+      "community_count": 160,
+      "modularity": 0.618264385657748,
+      "singleton_count": 118,
+      "largest_community_size": 92,
+      "size_distribution": {
+        "0": 92,
+        "1": 3,
+        "2": 60,
+        "3": 72,
+        "4": 78,
+        "5": 1,
+        "6": 49,
+        "7": 33,
+        "8": 3,
+        "9": 2,
+        "10": 1,
+        "11": 82,
+        "12": 1,
+        "13": 30,
+        "14": 27,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 26,
+        "20": 1,
+        "21": 21,
+        "22": 13,
+        "23": 1,
+        "24": 3,
+        "25": 50,
+        "26": 1,
+        "27": 1,
+        "28": 1,
+        "29": 1,
+        "30": 1,
+        "31": 28,
+        "32": 38,
+        "33": 1,
+        "34": 1,
+        "35": 1,
+        "36": 3,
+        "37": 1,
+        "38": 1,
+        "39": 1,
+        "40": 1,
+        "41": 1,
+        "42": 13,
+        "43": 5,
+        "44": 1,
+        "45": 1,
+        "46": 1,
+        "47": 4,
+        "48": 1,
+        "49": 1,
+        "50": 1,
+        "51": 1,
+        "52": 3,
+        "53": 14,
+        "54": 2,
+        "55": 1,
+        "56": 1,
+        "57": 1,
+        "58": 1,
+        "59": 1,
+        "60": 1,
+        "61": 1,
+        "62": 2,
+        "63": 4,
+        "64": 1,
+        "65": 3,
+        "66": 1,
+        "67": 1,
+        "68": 1,
+        "69": 3,
+        "70": 1,
+        "71": 1,
+        "72": 4,
+        "73": 1,
+        "74": 1,
+        "75": 1,
+        "76": 1,
+        "77": 1,
+        "78": 1,
+        "79": 6,
+        "80": 4,
+        "81": 3,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "85": 1,
+        "86": 1,
+        "87": 1,
+        "88": 1,
+        "89": 1,
+        "90": 2,
+        "91": 1,
+        "92": 1,
+        "93": 2,
+        "94": 1,
+        "95": 1,
+        "96": 5,
+        "97": 1,
+        "98": 1,
+        "99": 1,
+        "100": 1,
+        "101": 2,
+        "102": 2,
+        "103": 1,
+        "104": 1,
+        "105": 1,
+        "106": 1,
+        "107": 1,
+        "108": 1,
+        "109": 1,
+        "110": 1,
+        "111": 1,
+        "112": 1,
+        "113": 1,
+        "114": 4,
+        "115": 2,
+        "116": 1,
+        "117": 1,
+        "118": 1,
+        "119": 1,
+        "120": 1,
+        "121": 1,
+        "122": 1,
+        "123": 1,
+        "124": 1,
+        "125": 1,
+        "126": 1,
+        "127": 1,
+        "128": 1,
+        "129": 1,
+        "130": 1,
+        "131": 1,
+        "132": 1,
+        "133": 1,
+        "134": 1,
+        "135": 1,
+        "136": 1,
+        "137": 1,
+        "138": 1,
+        "139": 1,
+        "140": 1,
+        "141": 1,
+        "142": 1,
+        "143": 1,
+        "144": 1,
+        "145": 1,
+        "146": 1,
+        "147": 1,
+        "148": 1,
+        "149": 1,
+        "150": 1,
+        "151": 1,
+        "152": 3,
+        "153": 1,
+        "154": 1,
+        "155": 1,
+        "156": 1,
+        "157": 1,
+        "158": 1,
+        "159": 1
+      },
+      "trivial": false,
+      "note": "Community structure was measured on this synthetic corpus. It is still a small, synthetic graph and is not evidence of real-world thematic quality."
+    }
+  ],
+  "summaries_by_status": [
+    {
+      "status": "summarized_extractive",
+      "c": 42,
+      "with_embedding": 42,
+      "llm_used_rows": 0
+    },
+    {
+      "status": "too_small_to_summarize",
+      "c": 118,
+      "with_embedding": 0,
+      "llm_used_rows": 0
+    }
+  ],
+  "summaries_total": 160,
+  "summaries_citation_validation_error_rows": 160,
+  "aura_labels": [
+    {
+      "l": "Case",
+      "c": 8
+    },
+    {
+      "l": "Concept",
+      "c": 11
+    },
+    {
+      "l": "Court",
+      "c": 1
+    },
+    {
+      "l": "Entity",
+      "c": 912
+    },
+    {
+      "l": "Provision",
+      "c": 17
+    }
+  ],
+  "aura_relationships": [
+    {
+      "t": "CITES",
+      "c": 3
+    },
+    {
+      "t": "IN_CASE",
+      "c": 17
+    },
+    {
+      "t": "IN_COURT",
+      "c": 8
+    },
+    {
+      "t": "RELATES_TO",
+      "c": 1677
+    }
+  ],
+  "aura_relates_to_types": [
+    {
+      "relationship_type": "APPLIES_CONCEPT",
+      "c": 4
+    },
+    {
+      "relationship_type": "APPLIES_TO_HSN",
+      "c": 2
+    },
+    {
+      "relationship_type": "ARBITRATOR_IN",
+      "c": 1
+    },
+    {
+      "relationship_type": "CITES",
+      "c": 633
+    },
+    {
+      "relationship_type": "CO_OCCURS_WITH",
+      "c": 9
+    },
+    {
+      "relationship_type": "PARTY_TO",
+      "c": 29
+    },
+    {
+      "relationship_type": "RELATED_TO",
+      "c": 999
+    }
+  ],
+  "aura_graphrag_entity_labels": [
+    {
+      "label": "Concept",
+      "entities": 11,
+      "with_community_id": 11,
+      "distinct_communities": 7
+    },
+    {
+      "label": "Entity",
+      "entities": 912,
+      "with_community_id": 912,
+      "distinct_communities": 158
+    }
+  ],
+  "community_size_bands": [
+    {
+      "band": "1",
+      "communities": 118,
+      "members": 118
+    },
+    {
+      "band": "2-4",
+      "communities": 22,
+      "members": 63
+    },
+    {
+      "band": "5-9",
+      "communities": 3,
+      "members": 16
+    },
+    {
+      "band": "10-19",
+      "communities": 3,
+      "members": 40
+    },
+    {
+      "band": "20-49",
+      "communities": 8,
+      "members": 252
+    },
+    {
+      "band": "50+",
+      "communities": 6,
+      "members": 434
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+'" -i ':;ff +r 'Sfft ~"lf f.tfW ~"1f 0 '1
+.E~lPLOYEES· PRO"'IDE~" Fl:'ND ORGAr\"lSATIO~
+S:n:f ~ ~
+~
+• ...:rrr.:r ~
+~ll:\ISTRYOF L4J30L"R & E:\lPLO\'")lE,-,\J. GOYERXME:;\-rOF IXDL-\
+~
+Of ,~i'"4 Head Office
+~
+f.'U'..T "1'!I'"!f.,4
+• . s >;fIll';; nrrr ~.:rt ~-uQ066
+Bhavishva ):idhi Shawano 14. Bhikaiji Cama Plac . "Xe'
+•• · D Ihi·uoo66
+\\'ebsite: ww'W.l?Pfindia.Slov.in.
+;.
+. .'
+WEB CIRCULATION ONLY
+Central Analysis & Intelligence Unit
+(CAIU)
+No. CAIU/SOP/2022/(E-47416)/2hIE
+To,
+Date:
+UL 2023
+~a.l J
+All ACC(HQ)/ACC (Zones)
+All RPFC-I/RPFC-II/APFC In-charge ofField Offices
+Sub: - Standard Operating Procedure (SOP) for Inspection of Establishments-reg.
+Ref - 1} HO letter no. CAIUISOPI2022117206
+dated 21.03.2023
+2) HO No. CAIUIOll(5}2016IInspectionI20509 dated 2710212018
+Sir I Madam,
+Please refer to HO letter no. CAIU/SOP/2022117206 dated 21.03.2023, wherein
+approved Standard Operating Procedure (SOP) for Inspection of Establishments was shared
+for ready reference and necessary preparatory activities. It was also stated that the date of
+effectiveness for the SOP will be communicated in due course.
+2.
+The development of IT Tools for complete implementation of the SOP is under
+process and the automated system is being operationalised in stages. However, the processes
+of SOP can be implemented within existing framework using already available tools. The
+SOP, thus, is made effective from 01-August-2023.
+3.
+The mechanism for implementation to be adopted, using already available tools, is
+listed as follows:
+Para No. of
+SOP
+OIC of Field Office.
+4.1
+(Periodic
+Desk Review)
+Tasks to be done
+Responsibility
+i.
+Each field office shall undertake a Desk
+Review of all the establishments (which
+are not marked as "closed") within their
+jurisdiction, at least once in a year.
+Each field office will undertake Desk
+Review with the following selection-cum-
+prioritization criteria:
+a.
+All establishments
+starting from
+Oldest
+Registration
+Code
+(Establishment Master sorted in
+ascending order of Establishment
+PFCode).
+ii.
+Page 1 of 5
+
+111.
+b.
+Physical
+inspection
+will
+be
+assigned to EO only where nudging
+has been completed
+and desk
+review has been undertaken.
+The report format as per Annexure-I of this
+Circular would be used for Periodic Desk
+Review Report which would be recorded
+in compliance e-file of the establishment
+for further necessary action. It is also
+desirable that each desk review compares
+monthly report of at least 14 month period
+to examine variations in membership and
+contribution. Idea is to develop a time-
+series report in each establishment file with
+each desk review.
+Part-A of the Desk Review Report is
+available on MIS Portal as a system
+generated Report. (MIS Desk review report
+work flow enclosed)
+Part B of the Desk Review Report contains
+fields which have to be manually recorded
+in the format in e- file.
+In
+respect
+of establishments
+where
+insufficient data is found in system/office
+records,
+triangulation
+with
+readily
+available data of other agencies (eg.
+Websites of ESIC/GSTN/MCAIetc.) may
+be undertaken in order to ascertain the
+present
+activity
+status
+(eg.
+defaulter/closed/inactive)
+of
+such
+establishments.
+Any findings in the Periodic Desk Review
+of establishments, deemed fit for carrying
+out inspection of the establishment after
+approval of the RPFC-I10IC,
+should be
+regulated as per the existing mechanism of
+CAIU portal and this SOP for permission
+from the respective Zonal Office.
+EO to refer Desk Review
+Report before proceeding
+for Inspection.
+OIC ofField Office
+4.2
+IV.
+v.
+VI.
+VII.
+Relevant SSAlSSSA, entrusted with Periodic Desk
+Review task, to review at least 40 establishments
+(Periodic
+.
+.
+D k R
+.
+) per month and submit review report through e-
+es
+eview ff
+o nee.
+CAIU (RO)
+5.2
+(Nudge and
+Watch)
+A. Nudge and Watch:
+1.
+To make Priority Matrix available to IS
+Division
+for
+identification
+of
+establishments.
+Page 2 of 5
+
+B. Nudge and Watch:
+1.
+Providing office wise list of defaulting
+establishments as per priority matrix to
+CAIU.
+11.
+Weekly SMS & e-mail alerts to all
+defaulting
+establishment
+and
+owner/employer during Nudging Phase as
+per Priority Matrix.
+111.
+SMS alert to all members whose
+contribution is not deposited by due date.
+C. Nudge and Watch:
+1.
+To include any response of the
+establishment during this phase in the Desk
+Review Report and compliance e- file of
+the establishment.
+IS Division
+Field Office
+5.4 (Physical After conclusion of Nudging Phase, IS Division to
+Inspection) provide following list to CAIU:
+1.
+List of establishments as per Priority
+Matrix (Key List I) and limited to the
+Regional Office capacity for undertaking
+Inspections in that month. The list will
+exclude those names that have complied
+during the nudging phase.
+11.
+Remaining defaulter list (Key List II) for
+the respective wage month for information
+and further analysis.
+Uploading Key List I on SSP after nudging phase
+ends.
+Physical Inspection:
+1.
+On every first working day of the week,
+Regional Head (on SSP) will identify
+number of Inspectors available for
+Inspections that week. Regional Head will
+thereafter select this number on SSP,
+which in turn will generate the list of
+establishments for Inspections.
+These
+establishments will then be allocated one
+each to the available EOs. Wherever
+necessary, Regional Head may allot it to a
+Squad also.
+11.
+Once inspection is assigned, EO should
+complete the Inspection within 5 working
+days from the start date of inspection and
+upload its report within next 48 hours on
+IS Division
+CAIU(HO)
+Field Office
+Page 3 of 5
+
+111.
+IV.
+SSP.
+The process will be repeated each week.
+In
+case,
+Inspection
+has
+not
+been
+undertaken or the report has not been
+submitted in time in that week, Circle
+Officer will get the reasons and comments
+recorded in the file.
+Inspection Report Format as in Annexure-
+C of SOP for Inspection of Establishments
+to be filled by the EO for submitting
+Inspection Report.
+e-SCN to be sent on the registered email
+ID of establishment.
+5.5
+(Inspection
+Report and
+follow up
+action)
+v.
+vi.
+Inspection Report and follow up action:
+i.
+Sending Inspection Report electronically to
+the establishment and its owner / employer
+on the registered email address.
+Inspection
+report
+to be put up m
+establishment
+e- file
+by the
+Dealing
+Assistant within 3 working days for
+necessary action of the Circle Officer. The
+Circle Officer will examine the report and
+record necessary directions/actions on the
+e-file within 5 working days.
+To record any response received from the
+establishment
+in compliance e-file and
+further necessary action.
+In case of non-production of records, Para
+5.5(ii) of SOP should be followed.
+Field Office
+11.
+111.
+IV.
+6.1 & 6.2 To obtain recommendations of the Committee on
+CAIU(RO)
+(Priority
+Matrix)
+6.3 B
+(Non-ECR
+Category)
+Priority Matrix and prioritization criteria.
+Inspections in respect of Non-ECR Category
+parameters as listed under Para 6.3B of SOP to
+continue as per existing mechanism of CAIU
+portal.
+CAIU(RO), CAIU(ZO)
+and Field Office
+8
+(Monitoring
+Mechanism)
+To monitor the inspections from SSP dashboard.
+CAIU(RO), CAIU(ZO)
+and OIC of Field Office
+4.
+Accordingly, the Circular No. HO No. CAIUI011 (5)2016IInspectionl20509 dated
+27102/2018 stands withdrawn with immediate effect.
+5.
+It is requested to follow the above-mentioned processes of SOP, which will be carried
+out within the existing framework using a hybrid of already available tools.
+Page 4 of 5
+
+6.
+Till this SOP gets institutionalized,
+OIC of RO/DO, Zonal Heads and ACC
+(CAIU,HO) will monitor it on a weekly basis at respective level. This monitoring report on
+implementation, progress and challenges will be forwarded to ACC (HQ), CAIU.
+7.
+Any difficulty faced by Field Offices shall be informed to Zonal Office for onward
+transmission to HO with their comments and proposed solutions.
+(This issues with the approval of Central PF Commissioner)
+Encl:
+1. Approved SOP for Inspection of Establishments
+2. Annexure-I (Periodic Desk Review Report format)
+3. MIS Desk review report workflow
+Additional Central PF Commissioner
+Copy for information to:
+1. PS to CPFC
+2. PS to FA & CAOI ACC(HQ) IS I CVO
+3. PS to All ACC(HQ)/ACCs at Head Office
+4. Director, PDUNASS/RPFCs in-charge of ZTI's
+5. ACC(IS): for necessary action
+6. DD(OL): for providing Hindi version
+7. RPFC-I, NDC: with request to upload on official website
+8. All Officers at Head Office
+9. Guard file
+Page 5 of 5

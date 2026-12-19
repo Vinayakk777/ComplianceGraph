@@ -14,7 +14,7 @@
   <div class="control-row">
     <label for="view-select">View</label>
     <select id="view-select">
-      <option value="citation">Citation Graph (Case → Case)</option>
+      <option value="citation">Citation Graph (Compliance Entities → Typed Edges)</option>
       <option value="entity">Entity Graph (Entity/Concept → RELATES_TO)</option>
       <option value="community">Community View (Entities colored by community_id)</option>
     </select>
@@ -23,6 +23,11 @@
   <div class="control-row" id="entity-filters" style="display: none;">
     <label for="type-filter">Node Types</label>
     <select id="type-filter" multiple>
+      <option value="Circular">Circular</option>
+      <option value="Notification">Notification</option>
+      <option value="Section">Section</option>
+      <option value="HSN">HSN</option>
+      <option value="Rule">Rule</option>
       <option value="Case">Case</option>
       <option value="Chunk">Chunk</option>
       <option value="Provision">Provision</option>
@@ -55,7 +60,24 @@
   </div>
 </div>
 
-<div class="graph-legend" id="graph-legend" role="img" aria-label="Graph legend"></div>
+<div class="graph-legend" id="graph-legend" role="img" aria-label="Graph legend">
+  <div class="graph-legend-group">
+    <span class="graph-legend-title">Entities</span>
+    <span class="graph-legend-item"><span class="graph-legend-swatch" style="background:#1f77b4"></span>Circular</span>
+    <span class="graph-legend-item"><span class="graph-legend-swatch" style="background:#ff7f0e"></span>Notification</span>
+    <span class="graph-legend-item"><span class="graph-legend-swatch" style="background:#2ca02c"></span>Section</span>
+    <span class="graph-legend-item"><span class="graph-legend-swatch" style="background:#d62728"></span>HSN</span>
+    <span class="graph-legend-item"><span class="graph-legend-swatch" style="background:#9467bd"></span>Rule</span>
+  </div>
+  <div class="graph-legend-group">
+    <span class="graph-legend-title">Edges</span>
+    <span class="graph-legend-item"><span class="graph-legend-line" style="border-top-color:#8c564b"></span>AMENDS</span>
+    <span class="graph-legend-item"><span class="graph-legend-line" style="border-top-color:#e377c2"></span>SUPERSEDES</span>
+    <span class="graph-legend-item"><span class="graph-legend-line" style="border-top-color:#bcbd22"></span>APPLIES_TO_HSN</span>
+    <span class="graph-legend-item"><span class="graph-legend-line" style="border-top-color:#17becf"></span>CITES</span>
+    <span class="graph-legend-item"><span class="graph-legend-line" style="border-top-color:#aec7e8"></span>EFFECTIVE_FROM</span>
+  </div>
+</div>
 
 <div class="graph-container">
   <div id="cy" class="cy"></div>

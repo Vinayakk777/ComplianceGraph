@@ -1,0 +1,55 @@
+{
+  "hsn_code": "2106",
+  "source_doc_id": "hsn-2106",
+  "subset_note": "Structured subset extract of the CBIC CGST rate schedule (not the full CBIC HSN schedule): this document holds the selected 2017 and 2025 schedule rows for HSN code 2106, with both notifications and the rate history.",
+  "notifications": [
+    {
+      "notification_no": "1/2017-Central Tax (Rate)",
+      "notification_id": "1001010",
+      "notification_date": "2017-06-28",
+      "effective_date": "2017-07-01",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1001010",
+      "schedule": "IV",
+      "cgst_rate_percent": 14.0,
+      "gst_rate_percent": 28,
+      "entry": {
+        "code": "2106",
+        "description": "Food preparations not elsewhere specified or included i.e. Protein concentrates and textured protein substances, Sugar-syrups containing added flavouring or colouring matter, not elsewhere specified or included; lactose syrup; glucose syrup and malto dextrine syrup, Compound preparations for making non-alcoholic beverages, Food flavouring material, Churna for pan, Custard powder",
+        "schedule": "IV",
+        "cgst_rate_percent": 14.0,
+        "gst_rate_percent": 28
+      }
+    },
+    {
+      "notification_no": "09/2025-Central Tax (Rate)",
+      "notification_id": "1010436",
+      "notification_date": "2025-09-17",
+      "effective_date": "2025-09-22",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1010436",
+      "schedule": "I",
+      "cgst_rate_percent": 2.5,
+      "gst_rate_percent": 5,
+      "entry": {
+        "code": "2106 (other than 21069020)",
+        "description": "Food preparations not elsewhere specified or included [other than pan masala]",
+        "schedule": "I",
+        "cgst_rate_percent": 2.5,
+        "gst_rate_percent": 5
+      }
+    }
+  ],
+  "rate_history": [
+    {
+      "effective_date": "2017-07-01",
+      "gst_rate_percent": 28,
+      "notification_id": "1001010",
+      "notification_no": "1/2017-Central Tax (Rate)"
+    },
+    {
+      "effective_date": "2025-09-22",
+      "gst_rate_percent": 5,
+      "notification_id": "1010436",
+      "notification_no": "09/2025-Central Tax (Rate)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+﻿{
+  "detection_run_id": 1,
+  "communities_total": 160,
+  "communities_seen": 160,
+  "communities_over_cap": 0,
+  "communities_skipped_outside_window": 0,
+  "summary_limit": null,
+  "summary_offset": 0,
+  "summarized_llm": 0,
+  "summarized_extractive": 42,
+  "too_small_to_summarize": 118,
+  "skipped_existing": 0,
+  "errors": [],
+  "llm_used": false,
+  "model": null,
+  "status": "measured",
+  "note": "Summaries are measured on a synthetic corpus. Singleton or near-singleton communities are recorded as too_small_to_summarize and were not given filler summaries."
+}

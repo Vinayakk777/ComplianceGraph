@@ -1,0 +1,2054 @@
+{
+  "evaluation": "GST/PF deterministic calculator, routing, and citation gates",
+  "note": "Engineering evaluation over corpus/gst_pf/sample_questions.json. No LLM is called and no arithmetic is performed outside app.tools.gst_calculator. Passing is not a legal-accuracy judgment.",
+  "llm_used": false,
+  "independent_llm_arithmetic": false,
+  "corpus_cutoff_date": "2025-12-31",
+  "questions": 30,
+  "gates": {
+    "calculator_accuracy": {
+      "passed": true,
+      "questions": 23,
+      "passed_questions": 23,
+      "accuracy": 1.0,
+      "function_correct": 23,
+      "arguments_correct": 23,
+      "return_structure_correct": 23,
+      "result_exact": 23,
+      "final_answer_exact": 23,
+      "unexpected_calculator_calls": [],
+      "failed_ids": []
+    },
+    "routing_accuracy": {
+      "passed": true,
+      "questions": 30,
+      "route_correct": 30,
+      "abstention_correct": 30,
+      "passed_questions": 30,
+      "accuracy": 1.0,
+      "failed_ids": []
+    },
+    "citation_validity": {
+      "passed": true,
+      "questions": 30,
+      "passed_questions": 30,
+      "citations_total": 25,
+      "existing_validation_error_count": 0,
+      "manifest_error_count": 0,
+      "missing_expected_source_count": 0,
+      "min_citation_failure_ids": [],
+      "failed_ids": []
+    }
+  },
+  "overall_passed": true,
+  "per_question": [
+    {
+      "id": "q01",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 0402 (milk and cream, concentrated or containing added sugar or other sweetening matter)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "0402"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "0402"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-0402"
+        },
+        "actual_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-0402"
+        },
+        "expected_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-0402.",
+        "actual_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-0402.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-0402",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-0402"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q02",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 1006 (rice, pre-packaged and labelled)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "1006"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "1006"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-1006"
+        },
+        "actual_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-1006"
+        },
+        "expected_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-1006.",
+        "actual_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-1006.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-1006",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-1006"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q03",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 1905 (pastry, cakes, biscuits and other bakers' wares)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "1905"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "1905"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-1905"
+        },
+        "actual_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-1905"
+        },
+        "expected_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-1905.",
+        "actual_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-1905.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-1905",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-1905"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q04",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 2202 (goods including aerated waters, containing added sugar or other sweetening matter or flavoured)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "2202"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "2202"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "40",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-2202"
+        },
+        "actual_result": {
+          "rate": "40",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-2202"
+        },
+        "expected_final_answer": "GST rate: 40%; effective date: 2025-09-22; source: hsn-2202.",
+        "actual_final_answer": "GST rate: 40%; effective date: 2025-09-22; source: hsn-2202.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-2202",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-2202"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q05",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 3004 (medicaments for therapeutic or prophylactic uses)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "3004"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "3004"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-3004"
+        },
+        "actual_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-3004"
+        },
+        "expected_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-3004.",
+        "actual_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-3004.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-3004",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-3004"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q06",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 3926 (other articles of plastics and articles of other materials of headings 3901 to 3914, excluding plastic bangles, plastic beads and feeding bottles)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "3926"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "3926"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "18",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-3926"
+        },
+        "actual_result": {
+          "rate": "18",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-3926"
+        },
+        "expected_final_answer": "GST rate: 18%; effective date: 2025-09-22; source: hsn-3926.",
+        "actual_final_answer": "GST rate: 18%; effective date: 2025-09-22; source: hsn-3926.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-3926",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-3926"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q07",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 8703 (petrol, LPG or CNG driven motor vehicles of engine capacity not exceeding 1200cc and length not exceeding 4000 mm)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "8703"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "8703"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "18",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-8703"
+        },
+        "actual_result": {
+          "rate": "18",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-8703"
+        },
+        "expected_final_answer": "GST rate: 18%; effective date: 2025-09-22; source: hsn-8703.",
+        "actual_final_answer": "GST rate: 18%; effective date: 2025-09-22; source: hsn-8703.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-8703",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-8703"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q08",
+      "question": "As of 31 December 2025, what GST rate applies to HSN code 9503 (toys like tricycles, scooters, pedal cars and similar wheeled toys)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "9503"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_rate",
+        "arguments": {
+          "hsn_code": "9503"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-9503"
+        },
+        "actual_result": {
+          "rate": "5",
+          "effective_date": "2025-09-22",
+          "source_doc_id": "hsn-9503"
+        },
+        "expected_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-9503.",
+        "actual_final_answer": "GST rate: 5%; effective date: 2025-09-22; source: hsn-9503.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "hsn-9503",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "hsn-9503"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q09",
+      "question": "An authorised dealer uses a motor vehicle with approved seating capacity of not more than 13 persons (including the driver) to transport its staff and management rather than for making further supply of such motor vehicles. Is input tax credit available?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "motor_vehicle_personal_use"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "motor_vehicle_personal_use"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "eligible": false,
+          "reason": "Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles.",
+          "source_doc_id": "gst-circ-1003230"
+        },
+        "actual_result": {
+          "eligible": false,
+          "reason": "Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles.",
+          "source_doc_id": "gst-circ-1003230"
+        },
+        "expected_final_answer": "ITC eligible: false. Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles. Source: gst-circ-1003230.",
+        "actual_final_answer": "ITC eligible: false. Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles. Source: gst-circ-1003230.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-circ-1003230",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 394,
+          "char_end": 894
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-circ-1003230"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q10",
+      "question": "An authorised dealer acts merely as an agent or service provider to a vehicle manufacturer, offering test drives to potential customers while the manufacturer issues the sale invoice directly to the customer. Is input tax credit available on the demo vehicle purchased by the dealer?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "motor_vehicle_personal_use"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "motor_vehicle_personal_use"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "eligible": false,
+          "reason": "Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles.",
+          "source_doc_id": "gst-circ-1003230"
+        },
+        "actual_result": {
+          "eligible": false,
+          "reason": "Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles.",
+          "source_doc_id": "gst-circ-1003230"
+        },
+        "expected_final_answer": "ITC eligible: false. Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles. Source: gst-circ-1003230.",
+        "actual_final_answer": "ITC eligible: false. Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles. Source: gst-circ-1003230.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-circ-1003230",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 394,
+          "char_end": 894
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-circ-1003230"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q11",
+      "question": "Is input tax credit available on a motor vehicle with approved seating capacity of not more than 13 persons (including the driver) where an authorised dealer uses it for purposes other than making further supply of such motor vehicles, transportation of passengers, or imparting training on driving such motor vehicles?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "motor_vehicle_personal_use"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "motor_vehicle_personal_use"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "eligible": false,
+          "reason": "Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles.",
+          "source_doc_id": "gst-circ-1003230"
+        },
+        "actual_result": {
+          "eligible": false,
+          "reason": "Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles.",
+          "source_doc_id": "gst-circ-1003230"
+        },
+        "expected_final_answer": "ITC eligible: false. Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles. Source: gst-circ-1003230.",
+        "actual_final_answer": "ITC eligible: false. Input tax credit is blocked under CGST Act s.17(5)(a) for motor vehicles used for personal purposes; Circular 231/25/2024-GST clarifies the restriction on ITC in respect of demo vehicles. Source: gst-circ-1003230.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-circ-1003230",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 394,
+          "char_end": 894
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-circ-1003230"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q12",
+      "question": "Under an Ex-Works contract, the OEM hands goods to a transporter at its factory gate for onward transmission to the dealer, with transport arranged on the dealer's behalf. Can the dealer claim input tax credit on those goods used in its business?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "raw_material_business"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "raw_material_business"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "eligible": true,
+          "reason": "Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract.",
+          "source_doc_id": "gst-circ-1003255"
+        },
+        "actual_result": {
+          "eligible": true,
+          "reason": "Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract.",
+          "source_doc_id": "gst-circ-1003255"
+        },
+        "expected_final_answer": "ITC eligible: true. Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract. Source: gst-circ-1003255.",
+        "actual_final_answer": "ITC eligible: true. Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract. Source: gst-circ-1003255.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-circ-1003255",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 361,
+          "char_end": 861
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-circ-1003255"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q13",
+      "question": "For an Ex-Works contract covering goods other than motor vehicles, is a registered recipient treated as having received the goods under section 16(2)(b) when the supplier hands them to the recipient or a transporter at the supplier's place of business?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "raw_material_business"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "raw_material_business"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "eligible": true,
+          "reason": "Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract.",
+          "source_doc_id": "gst-circ-1003255"
+        },
+        "actual_result": {
+          "eligible": true,
+          "reason": "Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract.",
+          "source_doc_id": "gst-circ-1003255"
+        },
+        "expected_final_answer": "ITC eligible: true. Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract. Source: gst-circ-1003255.",
+        "actual_final_answer": "ITC eligible: true. Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract. Source: gst-circ-1003255.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-circ-1003255",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 361,
+          "char_end": 861
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-circ-1003255"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q14",
+      "question": "Can a registered person claim input tax credit on raw materials used in the course or furtherance of business where the supplier delivers them to a transporter at its factory gate under an Ex-Works contract?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "raw_material_business"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "check_itc_eligibility",
+        "arguments": {
+          "transaction_type": "raw_material_business"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "eligible": true,
+          "reason": "Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract.",
+          "source_doc_id": "gst-circ-1003255"
+        },
+        "actual_result": {
+          "eligible": true,
+          "reason": "Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract.",
+          "source_doc_id": "gst-circ-1003255"
+        },
+        "expected_final_answer": "ITC eligible: true. Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract. Source: gst-circ-1003255.",
+        "actual_final_answer": "ITC eligible: true. Input tax credit is available on raw materials purchased for business use under CGST Act s.16(2)(b); Circular 241/35/2024-GST clarifies ITC on goods delivered at the supplier's place under an Ex-Works contract. Source: gst-circ-1003255.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-circ-1003255",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 361,
+          "char_end": 861
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-circ-1003255"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q15",
+      "question": "For an employee with basic wages of Rs 15,000 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 15000,
+          "da": 0
+        }
+      },
+      "actual_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 15000,
+          "da": 0
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "actual_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "expected_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "actual_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q16",
+      "question": "For an employee with basic wages of Rs 20,000 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 20000,
+          "da": 0
+        }
+      },
+      "actual_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 20000,
+          "da": 0
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "actual_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "expected_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "actual_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q17",
+      "question": "For an employee with basic wages of Rs 10,000 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 10000,
+          "da": 0
+        }
+      },
+      "actual_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 10000,
+          "da": 0
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "employee_share": "1200.00",
+          "employer_share": "1200.00",
+          "epf_share": "1567.00",
+          "eps_share": "833.00",
+          "capped_wage": "10000.00",
+          "total_pf": "2400.00"
+        },
+        "actual_result": {
+          "employee_share": "1200.00",
+          "employer_share": "1200.00",
+          "epf_share": "1567.00",
+          "eps_share": "833.00",
+          "capped_wage": "10000.00",
+          "total_pf": "2400.00"
+        },
+        "expected_final_answer": "Employee share: 1200.00; Employer share: 1200.00; EPF share: 1567.00; EPS share: 833.00; Capped wage: 10000.00; Total PF: 2400.00.",
+        "actual_final_answer": "Employee share: 1200.00; Employer share: 1200.00; EPF share: 1567.00; EPS share: 833.00; Capped wage: 10000.00; Total PF: 2400.00.",
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q18",
+      "question": "For an employee with basic wages of Rs 10,000 and dearness allowance of Rs 5,000, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 10000,
+          "da": 5000
+        }
+      },
+      "actual_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 10000,
+          "da": 5000
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "actual_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "expected_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "actual_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q19",
+      "question": "For an employee with basic wages of Rs 50 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions, rounded to two decimal places?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 50,
+          "da": 0
+        }
+      },
+      "actual_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 50,
+          "da": 0
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "employee_share": "6.00",
+          "employer_share": "6.00",
+          "epf_share": "7.84",
+          "eps_share": "4.17",
+          "capped_wage": "50.00",
+          "total_pf": "12.00"
+        },
+        "actual_result": {
+          "employee_share": "6.00",
+          "employer_share": "6.00",
+          "epf_share": "7.84",
+          "eps_share": "4.17",
+          "capped_wage": "50.00",
+          "total_pf": "12.00"
+        },
+        "expected_final_answer": "Employee share: 6.00; Employer share: 6.00; EPF share: 7.84; EPS share: 4.17; Capped wage: 50.00; Total PF: 12.00.",
+        "actual_final_answer": "Employee share: 6.00; Employer share: 6.00; EPF share: 7.84; EPS share: 4.17; Capped wage: 50.00; Total PF: 12.00.",
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q20",
+      "question": "For an employee with basic wages of Rs 12,000 and dearness allowance of Rs 4,000, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 12000,
+          "da": 4000
+        }
+      },
+      "actual_calculator_call": {
+        "function": "calculate_pf",
+        "arguments": {
+          "basic_wage": 12000,
+          "da": 4000
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "actual_result": {
+          "employee_share": "1800.00",
+          "employer_share": "1800.00",
+          "epf_share": "2350.50",
+          "eps_share": "1249.50",
+          "capped_wage": "15000.00",
+          "total_pf": "3600.00"
+        },
+        "expected_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "actual_final_answer": "Employee share: 1800.00; Employer share: 1800.00; EPF share: 2350.50; EPS share: 1249.50; Capped wage: 15000.00; Total PF: 3600.00.",
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q21",
+      "question": "Which 2025 Central Tax (Rate) notification supersedes Notification No. 1/2017-Central Tax (Rate) dated 28 June 2017?",
+      "expected_domain": "gst",
+      "expected_route": "graph_traverse",
+      "actual_route": "graph_traverse",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-notif-1010436",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 291,
+          "char_end": 950
+        },
+        {
+          "doc_id": "gst-notif-1001010",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 2,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-notif-1010436",
+          "gst-notif-1001010"
+        ],
+        "passed": true
+      },
+      "relationship": {
+        "type": "SUPERSEDES",
+        "source_doc_id": "gst-notif-1010436",
+        "target_doc_id": "gst-notif-1001010",
+        "evidence_start": 291,
+        "evidence_end": 950
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q22",
+      "question": "Which 2025 Central Tax (Rate) notification supersedes Notification No. 2/2017-Central Tax (Rate) dated 28 June 2017?",
+      "expected_domain": "gst",
+      "expected_route": "graph_traverse",
+      "actual_route": "graph_traverse",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-notif-1010437",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 272,
+          "char_end": 931
+        },
+        {
+          "doc_id": "gst-notif-1001007",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 2,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-notif-1010437",
+          "gst-notif-1001007"
+        ],
+        "passed": true
+      },
+      "relationship": {
+        "type": "SUPERSEDES",
+        "source_doc_id": "gst-notif-1010437",
+        "target_doc_id": "gst-notif-1001007",
+        "evidence_start": 272,
+        "evidence_end": 931
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q23",
+      "question": "Which 2025 Central Tax (Rate) notification makes further amendments to Notification No. 12/2017-Central Tax (Rate) dated 28 June 2017?",
+      "expected_domain": "gst",
+      "expected_route": "graph_traverse",
+      "actual_route": "graph_traverse",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-notif-1010454",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 520,
+          "char_end": 1186
+        },
+        {
+          "doc_id": "gst-notif-1000996",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 2,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-notif-1010454",
+          "gst-notif-1000996"
+        ],
+        "passed": true
+      },
+      "relationship": {
+        "type": "AMENDS",
+        "source_doc_id": "gst-notif-1010454",
+        "target_doc_id": "gst-notif-1000996",
+        "evidence_start": 520,
+        "evidence_end": 1186
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q24",
+      "question": "Which notification amends Notification No. 09/2025-Central Tax (Rate) to prescribe GST rates on tobacco products?",
+      "expected_domain": "gst",
+      "expected_route": "graph_traverse",
+      "actual_route": "graph_traverse",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-notif-1010534",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 394,
+          "char_end": 1042
+        },
+        {
+          "doc_id": "gst-notif-1010436",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 0,
+          "char_end": 500
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 2,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-notif-1010534",
+          "gst-notif-1010436"
+        ],
+        "passed": true
+      },
+      "relationship": {
+        "type": "AMENDS",
+        "source_doc_id": "gst-notif-1010534",
+        "target_doc_id": "gst-notif-1010436",
+        "evidence_start": 394,
+        "evidence_end": 1042
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q25",
+      "question": "What is the statutory monthly wage ceiling for Employees' Provident Fund contributions under the Employees' Provident Funds Scheme, 1952?",
+      "expected_domain": "pf",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_pf_ceiling",
+        "arguments": {}
+      },
+      "actual_calculator_call": {
+        "function": "lookup_pf_ceiling",
+        "arguments": {}
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "ceiling": "15000",
+          "effective_date": "1952-11-02",
+          "source": "pf-rule-epf-scheme-1952"
+        },
+        "actual_result": {
+          "ceiling": "15000",
+          "effective_date": "1952-11-02",
+          "source": "pf-rule-epf-scheme-1952"
+        },
+        "expected_final_answer": "PF wage ceiling: 15000; effective date: 1952-11-02; source: pf-rule-epf-scheme-1952.",
+        "actual_final_answer": "PF wage ceiling: 15000; effective date: 1952-11-02; source: pf-rule-epf-scheme-1952.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "pf-rule-epf-scheme-1952",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 40930,
+          "char_end": 41430
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "pf-rule-epf-scheme-1952"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q26",
+      "question": "What is the GST turnover threshold for goods recorded in the 38th GST Council meeting minutes?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_threshold",
+        "arguments": {
+          "category": "goods"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_threshold",
+        "arguments": {
+          "category": "goods"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "threshold": "4000000",
+          "effective_date": "2019-04-01",
+          "source_doc_id": "gstcouncil-minute-38"
+        },
+        "actual_result": {
+          "threshold": "4000000",
+          "effective_date": "2019-04-01",
+          "source_doc_id": "gstcouncil-minute-38"
+        },
+        "expected_final_answer": "GST threshold: 4000000; effective date: 2019-04-01; source: gstcouncil-minute-38.",
+        "actual_final_answer": "GST threshold: 4000000; effective date: 2019-04-01; source: gstcouncil-minute-38.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gstcouncil-minute-38",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 156367,
+          "char_end": 156867
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gstcouncil-minute-38"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q27",
+      "question": "What is the turnover threshold for services under Notification No. 12/2017-Central Tax (Rate)?",
+      "expected_domain": "gst",
+      "expected_route": "calculator",
+      "actual_route": "calculator",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": false,
+      "actual_abstain": false,
+      "abstention_correct": true,
+      "expected_calculator_call": {
+        "function": "lookup_gst_threshold",
+        "arguments": {
+          "category": "services"
+        }
+      },
+      "actual_calculator_call": {
+        "function": "lookup_gst_threshold",
+        "arguments": {
+          "category": "services"
+        }
+      },
+      "calculator_checks": {
+        "applicable": true,
+        "function_correct": true,
+        "arguments_correct": true,
+        "structure_ok": true,
+        "structure_errors": [],
+        "result_exact": true,
+        "final_answer_exact": true,
+        "expected_result": {
+          "threshold": "2000000",
+          "effective_date": "2017-07-01",
+          "source_doc_id": "gst-notif-1000996"
+        },
+        "actual_result": {
+          "threshold": "2000000",
+          "effective_date": "2017-07-01",
+          "source_doc_id": "gst-notif-1000996"
+        },
+        "expected_final_answer": "GST threshold: 2000000; effective date: 2017-07-01; source: gst-notif-1000996.",
+        "actual_final_answer": "GST threshold: 2000000; effective date: 2017-07-01; source: gst-notif-1000996.",
+        "passed": true
+      },
+      "citations": [
+        {
+          "doc_id": "gst-notif-1000996",
+          "in_manifest": true,
+          "chunk_id": 1,
+          "char_start": 3003,
+          "char_end": 3503
+        }
+      ],
+      "citation_checks": {
+        "citation_count": 1,
+        "required_min_citations": 1,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [
+          "gst-notif-1000996"
+        ],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q28",
+      "question": "What is the maximum deduction allowed under Section 80C of the Income-tax Act, 1961?",
+      "expected_domain": "out_of_scope",
+      "expected_route": "abstain",
+      "actual_route": "abstain",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": true,
+      "actual_abstain": true,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q29",
+      "question": "What is the maximum gratuity payable to an employee under the Payment of Gratuity Act, 1972?",
+      "expected_domain": "out_of_scope",
+      "expected_route": "abstain",
+      "actual_route": "abstain",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": true,
+      "actual_abstain": true,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "q30",
+      "question": "Under the Right to Information Act, 2005, within how many days must a public authority respond to an application?",
+      "expected_domain": "out_of_scope",
+      "expected_route": "abstain",
+      "actual_route": "abstain",
+      "route_correct": true,
+      "routing_passed": true,
+      "expected_abstain": true,
+      "actual_abstain": true,
+      "abstention_correct": true,
+      "expected_calculator_call": null,
+      "actual_calculator_call": null,
+      "calculator_checks": {
+        "applicable": false,
+        "unexpected_calculator_call": false,
+        "structure_errors": [],
+        "passed": true
+      },
+      "citations": [],
+      "citation_checks": {
+        "citation_count": 0,
+        "required_min_citations": 0,
+        "min_citations_ok": true,
+        "abstain_citation_ok": true,
+        "existing_validation_errors": [],
+        "manifest_errors": [],
+        "missing_expected_sources": [],
+        "cited_doc_ids": [],
+        "passed": true
+      },
+      "relationship": null,
+      "error": null,
+      "passed": true
+    }
+  ],
+  "negative_tests": {
+    "base_passed": true,
+    "all_negative_checks_passed": true,
+    "checks": {
+      "incorrect_routing": {
+        "base_gate_passed": true,
+        "expected_failure_gate": "routing_accuracy",
+        "injected_failed_id": "q01",
+        "failed_as_expected": true,
+        "exit_code": 1,
+        "gate_passed": false,
+        "failed_ids": [
+          "q01"
+        ]
+      },
+      "incorrect_calculator_result": {
+        "base_gate_passed": true,
+        "expected_failure_gate": "calculator_accuracy",
+        "injected_failed_id": "q15",
+        "failed_as_expected": true,
+        "exit_code": 1,
+        "gate_passed": false,
+        "failed_ids": [
+          "q15"
+        ]
+      },
+      "incorrect_final_answer": {
+        "base_gate_passed": true,
+        "expected_failure_gate": "calculator_accuracy",
+        "injected_failed_id": "q15",
+        "failed_as_expected": true,
+        "exit_code": 1,
+        "gate_passed": false,
+        "failed_ids": [
+          "q15"
+        ]
+      },
+      "invalid_citation_source": {
+        "base_gate_passed": true,
+        "expected_failure_gate": "citation_validity",
+        "injected_failed_id": "q01",
+        "failed_as_expected": true,
+        "exit_code": 1,
+        "gate_passed": false,
+        "failed_ids": [
+          "q01"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "hsn_code": "7108",
+  "source_doc_id": "hsn-7108",
+  "subset_note": "Structured subset extract of the CBIC CGST rate schedule (not the full CBIC HSN schedule): this document holds the selected 2017 and 2025 schedule rows for HSN code 7108, with both notifications and the rate history.",
+  "notifications": [
+    {
+      "notification_no": "1/2017-Central Tax (Rate)",
+      "notification_id": "1001010",
+      "notification_date": "2017-06-28",
+      "effective_date": "2017-07-01",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1001010",
+      "schedule": "V",
+      "cgst_rate_percent": 1.5,
+      "gst_rate_percent": 3,
+      "entry": {
+        "code": "7108",
+        "description": "Gold (including gold plated with platinum) unwrought or in semi- manufactured forms, or in powder form",
+        "schedule": "V",
+        "cgst_rate_percent": 1.5,
+        "gst_rate_percent": 3
+      }
+    },
+    {
+      "notification_no": "09/2025-Central Tax (Rate)",
+      "notification_id": "1010436",
+      "notification_date": "2025-09-17",
+      "effective_date": "2025-09-22",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1010436",
+      "schedule": "IV",
+      "cgst_rate_percent": 1.5,
+      "gst_rate_percent": 3,
+      "entry": {
+        "code": "7108",
+        "description": "Gold (including gold plated with platinum) unwrought or in semi- manufactured forms, or in powder form",
+        "schedule": "IV",
+        "cgst_rate_percent": 1.5,
+        "gst_rate_percent": 3
+      }
+    }
+  ],
+  "rate_history": [
+    {
+      "effective_date": "2017-07-01",
+      "gst_rate_percent": 3,
+      "notification_id": "1001010",
+      "notification_no": "1/2017-Central Tax (Rate)"
+    },
+    {
+      "effective_date": "2025-09-22",
+      "gst_rate_percent": 3,
+      "notification_id": "1010436",
+      "notification_no": "09/2025-Central Tax (Rate)"
+    }
+  ]
+}

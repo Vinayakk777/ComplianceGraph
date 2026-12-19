@@ -1,0 +1,55 @@
+{
+  "hsn_code": "8528",
+  "source_doc_id": "hsn-8528",
+  "subset_note": "Structured subset extract of the CBIC CGST rate schedule (not the full CBIC HSN schedule): this document holds the selected 2017 and 2025 schedule rows for HSN code 8528, with both notifications and the rate history.",
+  "notifications": [
+    {
+      "notification_no": "1/2017-Central Tax (Rate)",
+      "notification_id": "1001010",
+      "notification_date": "2017-06-28",
+      "effective_date": "2017-07-01",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1001010",
+      "schedule": "IV",
+      "cgst_rate_percent": 14.0,
+      "gst_rate_percent": 28,
+      "entry": {
+        "code": "8528",
+        "description": "Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television, whether or not incorporating radio-broadcast receiver or sound or video recording or reproducing apparatus [other than computer monitors not exceeding 17 inches]",
+        "schedule": "IV",
+        "cgst_rate_percent": 14.0,
+        "gst_rate_percent": 28
+      }
+    },
+    {
+      "notification_no": "09/2025-Central Tax (Rate)",
+      "notification_id": "1010436",
+      "notification_date": "2025-09-17",
+      "effective_date": "2025-09-22",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1010436",
+      "schedule": "II",
+      "cgst_rate_percent": 9.0,
+      "gst_rate_percent": 18,
+      "entry": {
+        "code": "8528",
+        "description": "Television set (including LCD or LED television), Computer Monitors, Set top Box for Television; monitors and projectors, not incorporating television reception apparatus, reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus",
+        "schedule": "II",
+        "cgst_rate_percent": 9.0,
+        "gst_rate_percent": 18
+      }
+    }
+  ],
+  "rate_history": [
+    {
+      "effective_date": "2017-07-01",
+      "gst_rate_percent": 28,
+      "notification_id": "1001010",
+      "notification_no": "1/2017-Central Tax (Rate)"
+    },
+    {
+      "effective_date": "2025-09-22",
+      "gst_rate_percent": 18,
+      "notification_id": "1010436",
+      "notification_no": "09/2025-Central Tax (Rate)"
+    }
+  ]
+}

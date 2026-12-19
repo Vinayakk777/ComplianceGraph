@@ -1,0 +1,141 @@
+WSU/ErroneousLinkingofUAN/E-838432/2024-25/
+For E-Office/Web Circulation
+10
+
+Page 1 of 5
+Version 1.0 dated 11-Jan-2025
+
+Employees’ Provident Fund Organisation
+User Manual for Delinking of Member IDs
+
+
+Introduction
+This guide provides step-by-step instructions for members to delink their wrongly
+linked Member IDs via the unified portal. Follow the instructions carefully to ensure
+a smooth process.
+
+
+Steps to Delink Member IDs
+
+1. Login to the Member Interface
+
+1.
+Open
+the
+Member
+Interface
+of
+unified
+portal
+(https://unifiedportal-
+mem.epfindia.gov.in/memberinterface/).
+2.
+Enter your UAN, Password, and Captcha.
+3.
+Click the Sign in button.
+
+2. OTP Verification
+
+1.
+After signing in, an OTP will be sent to your registered mobile number.
+2.
+Enter the OTP received on your registered mobile in the designated field.
+3.
+Complete the captcha and click the Submit button.
+2816210/2025/WSU-I
+197
+
+Page 2 of 5
+Version 1.0 dated 11-Jan-2025
+
+Employees’ Provident Fund Organisation
+
+3. Accessing the Service History
+
+1.
+After successful login, navigate to the View menu.
+2.
+Click on the Service History sub-menu.
+
+2816210/2025/WSU-I
+198
+
+Page 3 of 5
+Version 1.0 dated 11-Jan-2025
+
+Employees’ Provident Fund Organisation
+4. Viewing Service History
+
+1.
+On the Service History page, you can view all your service records.
+2.
+To delink wrongly linked previous member ID details, click the Delink button next
+to the corresponding record.
+
+5. Confirmation Prompt
+
+1.
+A confirmation alert will appear. Click OK to proceed.
+
+2816210/2025/WSU-I
+199
+
+Page 4 of 5
+Version 1.0 dated 11-Jan-2025
+
+Employees’ Provident Fund Organisation
+6. Employment Status and Consent
+
+1.
+The next page will prompt you to select reason for delinking.
+2.
+Provide the required consents by checking the two boxes.
+3.
+Click the Get OTP button.
+
+7. OTP Verification for Delinking
+
+1.
+An OTP will be sent to your Aadhaar-registered mobile number.
+2.
+Enter the OTP, then click Submit.
+3.
+If the OTP is not received within 2 minutes, click the Resend button to generate a
+new OTP.
+
+2816210/2025/WSU-I
+200
+
+Page 5 of 5
+Version 1.0 dated 11-Jan-2025
+
+Employees’ Provident Fund Organisation
+8. Successful Delinking
+
+1.
+Upon successful verification, the Member ID will be delinked.
+2.
+A success message will be displayed.
+3.
+The page will redirect to your service history, where the delinked Member ID will no
+longer appear.
+
+9. Error Scenario
+
+
+If an ECR (Electronic Challan-cum-Return) has been filed against the Member ID,
+you will receive an error message upon attempting to delink.
+
+After acknowledging the error message by clicking OK, you will be redirected to the
+Service History page, and delinking will not proceed.
+
+Notes
+
+Ensure your Aadhaar-linked mobile number is active and accessible.
+
+Verify all details before initiating the delinking process to avoid errors.
+
+Contact support if you face repeated issues or errors during the process.
+
+2816210/2025/WSU-I
+201

@@ -1,0 +1,391 @@
+[
+  {
+    "id": "q01",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 0402 (milk and cream, concentrated or containing added sugar or other sweetening matter)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "0402"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q02",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 1006 (rice, pre-packaged and labelled)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "1006"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q03",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 1905 (pastry, cakes, biscuits and other bakers' wares)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "1905"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q04",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 2202 (goods including aerated waters, containing added sugar or other sweetening matter or flavoured)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "2202"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q05",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 3004 (medicaments for therapeutic or prophylactic uses)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "3004"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q06",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 3926 (other articles of plastics and articles of other materials of headings 3901 to 3914, excluding plastic bangles, plastic beads and feeding bottles)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "3926"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q07",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 8703 (petrol, LPG or CNG driven motor vehicles of engine capacity not exceeding 1200cc and length not exceeding 4000 mm)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "8703"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q08",
+    "question": "As of 31 December 2025, what GST rate applies to HSN code 9503 (toys like tricycles, scooters, pedal cars and similar wheeled toys)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_rate",
+      "arguments": {
+        "hsn_code": "9503"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q09",
+    "question": "An authorised dealer uses a motor vehicle with approved seating capacity of not more than 13 persons (including the driver) to transport its staff and management rather than for making further supply of such motor vehicles. Is input tax credit available?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "check_itc_eligibility",
+      "arguments": {
+        "transaction_type": "motor_vehicle_personal_use"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q10",
+    "question": "An authorised dealer acts merely as an agent or service provider to a vehicle manufacturer, offering test drives to potential customers while the manufacturer issues the sale invoice directly to the customer. Is input tax credit available on the demo vehicle purchased by the dealer?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "check_itc_eligibility",
+      "arguments": {
+        "transaction_type": "motor_vehicle_personal_use"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q11",
+    "question": "Is input tax credit available on a motor vehicle with approved seating capacity of not more than 13 persons (including the driver) where an authorised dealer uses it for purposes other than making further supply of such motor vehicles, transportation of passengers, or imparting training on driving such motor vehicles?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "check_itc_eligibility",
+      "arguments": {
+        "transaction_type": "motor_vehicle_personal_use"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q12",
+    "question": "Under an Ex-Works contract, the OEM hands goods to a transporter at its factory gate for onward transmission to the dealer, with transport arranged on the dealer's behalf. Can the dealer claim input tax credit on those goods used in its business?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "check_itc_eligibility",
+      "arguments": {
+        "transaction_type": "raw_material_business"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q13",
+    "question": "For an Ex-Works contract covering goods other than motor vehicles, is a registered recipient treated as having received the goods under section 16(2)(b) when the supplier hands them to the recipient or a transporter at the supplier's place of business?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "check_itc_eligibility",
+      "arguments": {
+        "transaction_type": "raw_material_business"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q14",
+    "question": "Can a registered person claim input tax credit on raw materials used in the course or furtherance of business where the supplier delivers them to a transporter at its factory gate under an Ex-Works contract?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "check_itc_eligibility",
+      "arguments": {
+        "transaction_type": "raw_material_business"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q15",
+    "question": "For an employee with basic wages of Rs 15,000 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "calculate_pf",
+      "arguments": {
+        "basic_wage": 15000,
+        "da": 0
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q16",
+    "question": "For an employee with basic wages of Rs 20,000 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "calculate_pf",
+      "arguments": {
+        "basic_wage": 20000,
+        "da": 0
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q17",
+    "question": "For an employee with basic wages of Rs 10,000 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "calculate_pf",
+      "arguments": {
+        "basic_wage": 10000,
+        "da": 0
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q18",
+    "question": "For an employee with basic wages of Rs 10,000 and dearness allowance of Rs 5,000, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "calculate_pf",
+      "arguments": {
+        "basic_wage": 10000,
+        "da": 5000
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q19",
+    "question": "For an employee with basic wages of Rs 50 and dearness allowance of Rs 0, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions, rounded to two decimal places?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "calculate_pf",
+      "arguments": {
+        "basic_wage": 50,
+        "da": 0
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q20",
+    "question": "For an employee with basic wages of Rs 12,000 and dearness allowance of Rs 4,000, what are the monthly employee share, employer share, EPS share, EPF share and total PF contributions?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "calculate_pf",
+      "arguments": {
+        "basic_wage": 12000,
+        "da": 4000
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q21",
+    "question": "Which 2025 Central Tax (Rate) notification supersedes Notification No. 1/2017-Central Tax (Rate) dated 28 June 2017?",
+    "expected_domain": "gst",
+    "expected_route": "graph_traverse",
+    "expected_calculator_call": null,
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q22",
+    "question": "Which 2025 Central Tax (Rate) notification supersedes Notification No. 2/2017-Central Tax (Rate) dated 28 June 2017?",
+    "expected_domain": "gst",
+    "expected_route": "graph_traverse",
+    "expected_calculator_call": null,
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q23",
+    "question": "Which 2025 Central Tax (Rate) notification makes further amendments to Notification No. 12/2017-Central Tax (Rate) dated 28 June 2017?",
+    "expected_domain": "gst",
+    "expected_route": "graph_traverse",
+    "expected_calculator_call": null,
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q24",
+    "question": "Which notification amends Notification No. 09/2025-Central Tax (Rate) to prescribe GST rates on tobacco products?",
+    "expected_domain": "gst",
+    "expected_route": "graph_traverse",
+    "expected_calculator_call": null,
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q25",
+    "question": "What is the statutory monthly wage ceiling for Employees' Provident Fund contributions under the Employees' Provident Funds Scheme, 1952?",
+    "expected_domain": "pf",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_pf_ceiling",
+      "arguments": {}
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q26",
+    "question": "What is the GST turnover threshold for goods recorded in the 38th GST Council meeting minutes?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_threshold",
+      "arguments": {
+        "category": "goods"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q27",
+    "question": "What is the turnover threshold for services under Notification No. 12/2017-Central Tax (Rate)?",
+    "expected_domain": "gst",
+    "expected_route": "calculator",
+    "expected_calculator_call": {
+      "function": "lookup_gst_threshold",
+      "arguments": {
+        "category": "services"
+      }
+    },
+    "expected_abstain": false,
+    "expected_min_citations": 1
+  },
+  {
+    "id": "q28",
+    "question": "What is the maximum deduction allowed under Section 80C of the Income-tax Act, 1961?",
+    "expected_domain": "out_of_scope",
+    "expected_route": "abstain",
+    "expected_calculator_call": null,
+    "expected_abstain": true,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q29",
+    "question": "What is the maximum gratuity payable to an employee under the Payment of Gratuity Act, 1972?",
+    "expected_domain": "out_of_scope",
+    "expected_route": "abstain",
+    "expected_calculator_call": null,
+    "expected_abstain": true,
+    "expected_min_citations": 0
+  },
+  {
+    "id": "q30",
+    "question": "Under the Right to Information Act, 2005, within how many days must a public authority respond to an application?",
+    "expected_domain": "out_of_scope",
+    "expected_route": "abstain",
+    "expected_calculator_call": null,
+    "expected_abstain": true,
+    "expected_min_citations": 0
+  }
+]

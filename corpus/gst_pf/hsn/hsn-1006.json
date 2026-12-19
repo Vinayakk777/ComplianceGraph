@@ -1,0 +1,55 @@
+{
+  "hsn_code": "1006",
+  "source_doc_id": "hsn-1006",
+  "subset_note": "Structured subset extract of the CBIC CGST rate schedule (not the full CBIC HSN schedule): this document holds the selected 2017 and 2025 schedule rows for HSN code 1006, with both notifications and the rate history.",
+  "notifications": [
+    {
+      "notification_no": "1/2017-Central Tax (Rate)",
+      "notification_id": "1001010",
+      "notification_date": "2017-06-28",
+      "effective_date": "2017-07-01",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1001010",
+      "schedule": "I",
+      "cgst_rate_percent": 2.5,
+      "gst_rate_percent": 5,
+      "entry": {
+        "code": "1006",
+        "description": "Rice put up in unit container and bearing a registered brand name",
+        "schedule": "I",
+        "cgst_rate_percent": 2.5,
+        "gst_rate_percent": 5
+      }
+    },
+    {
+      "notification_no": "09/2025-Central Tax (Rate)",
+      "notification_id": "1010436",
+      "notification_date": "2025-09-17",
+      "effective_date": "2025-09-22",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1010436",
+      "schedule": "I",
+      "cgst_rate_percent": 2.5,
+      "gst_rate_percent": 5,
+      "entry": {
+        "code": "1006",
+        "description": "Rice, pre-packaged and labelled",
+        "schedule": "I",
+        "cgst_rate_percent": 2.5,
+        "gst_rate_percent": 5
+      }
+    }
+  ],
+  "rate_history": [
+    {
+      "effective_date": "2017-07-01",
+      "gst_rate_percent": 5,
+      "notification_id": "1001010",
+      "notification_no": "1/2017-Central Tax (Rate)"
+    },
+    {
+      "effective_date": "2025-09-22",
+      "gst_rate_percent": 5,
+      "notification_id": "1010436",
+      "notification_no": "09/2025-Central Tax (Rate)"
+    }
+  ]
+}

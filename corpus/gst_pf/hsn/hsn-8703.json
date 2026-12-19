@@ -1,0 +1,55 @@
+{
+  "hsn_code": "8703",
+  "source_doc_id": "hsn-8703",
+  "subset_note": "Structured subset extract of the CBIC CGST rate schedule (not the full CBIC HSN schedule): this document holds the selected 2017 and 2025 schedule rows for HSN code 8703, with both notifications and the rate history.",
+  "notifications": [
+    {
+      "notification_no": "1/2017-Central Tax (Rate)",
+      "notification_id": "1001010",
+      "notification_date": "2017-06-28",
+      "effective_date": "2017-07-01",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1001010",
+      "schedule": "IV",
+      "cgst_rate_percent": 14.0,
+      "gst_rate_percent": 28,
+      "entry": {
+        "code": "8703",
+        "description": "Motor cars and other motor vehicles principally designed for the transport of persons (other than those of heading 8702), including station wagons and racing cars [other than Cars for physically handicapped persons]",
+        "schedule": "IV",
+        "cgst_rate_percent": 14.0,
+        "gst_rate_percent": 28
+      }
+    },
+    {
+      "notification_no": "09/2025-Central Tax (Rate)",
+      "notification_id": "1010436",
+      "notification_date": "2025-09-17",
+      "effective_date": "2025-09-22",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1010436",
+      "schedule": "II",
+      "cgst_rate_percent": 9.0,
+      "gst_rate_percent": 18,
+      "entry": {
+        "code": "8703 21 or 8703 22",
+        "description": "Petrol, Liquefied petroleum gases (LPG) or compressed natural gas (CNG) driven motor vehicles of engine capacity not exceeding 1200cc and of length not exceeding 4000 mm",
+        "schedule": "II",
+        "cgst_rate_percent": 9.0,
+        "gst_rate_percent": 18
+      }
+    }
+  ],
+  "rate_history": [
+    {
+      "effective_date": "2017-07-01",
+      "gst_rate_percent": 28,
+      "notification_id": "1001010",
+      "notification_no": "1/2017-Central Tax (Rate)"
+    },
+    {
+      "effective_date": "2025-09-22",
+      "gst_rate_percent": 18,
+      "notification_id": "1010436",
+      "notification_no": "09/2025-Central Tax (Rate)"
+    }
+  ]
+}

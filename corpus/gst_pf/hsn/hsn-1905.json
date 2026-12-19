@@ -1,0 +1,55 @@
+{
+  "hsn_code": "1905",
+  "source_doc_id": "hsn-1905",
+  "subset_note": "Structured subset extract of the CBIC CGST rate schedule (not the full CBIC HSN schedule): this document holds the selected 2017 and 2025 schedule rows for HSN code 1905, with both notifications and the rate history.",
+  "notifications": [
+    {
+      "notification_no": "1/2017-Central Tax (Rate)",
+      "notification_id": "1001010",
+      "notification_date": "2017-06-28",
+      "effective_date": "2017-07-01",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1001010",
+      "schedule": "III",
+      "cgst_rate_percent": 9.0,
+      "gst_rate_percent": 18,
+      "entry": {
+        "code": "1905 [other than 1905 32 11, 1905 90 40]",
+        "description": "All goods i.e. Waffles and wafers other than coated with chocolate or containing chocolate; biscuits; Pastries and cakes [other than pizza bread, Waffles and wafers coated with chocolate or containing chocolate, papad, bread]",
+        "schedule": "III",
+        "cgst_rate_percent": 9.0,
+        "gst_rate_percent": 18
+      }
+    },
+    {
+      "notification_no": "09/2025-Central Tax (Rate)",
+      "notification_id": "1010436",
+      "notification_date": "2025-09-17",
+      "effective_date": "2025-09-22",
+      "source_url": "https://taxinformation.cbic.gov.in/content-page/explore-notification/1010436",
+      "schedule": "I",
+      "cgst_rate_percent": 2.5,
+      "gst_rate_percent": 5,
+      "entry": {
+        "code": "1905",
+        "description": "Pastry, cakes, biscuits and other bakers’ wares, whether or not containing cocoa; communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products; Un-fried or un-cooked snack pellets, by whatever name called, manufactured through process of extrusion; Extruded or expanded products, savoury or salted",
+        "schedule": "I",
+        "cgst_rate_percent": 2.5,
+        "gst_rate_percent": 5
+      }
+    }
+  ],
+  "rate_history": [
+    {
+      "effective_date": "2017-07-01",
+      "gst_rate_percent": 18,
+      "notification_id": "1001010",
+      "notification_no": "1/2017-Central Tax (Rate)"
+    },
+    {
+      "effective_date": "2025-09-22",
+      "gst_rate_percent": 5,
+      "notification_id": "1010436",
+      "notification_no": "09/2025-Central Tax (Rate)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+﻿OK: 30 sample questions validated (8 GST rate/HSN, 6 ITC, 6 PF calc, 3 PF ceiling/GST threshold, 4 graph amendment/supersession, 3 abstain)

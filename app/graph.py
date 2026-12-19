@@ -119,11 +119,10 @@ class GraphClient:
     @contextmanager
     def session(self) -> Iterator[Session]:
         driver = self._connect()
-        # Neo4j Community's default database is "neo4j", but Aura names the
-        # database after the instance id. Passing None uses the server's home
-        # database, so the default value also works on Aura.
-        database = None if self._database in ("", "neo4j") else self._database
-        with driver.session(database=database) as session:
+        # Pass the configured database explicitly. On Neo4j Aura Free the
+        # database is named after the instance id (not "neo4j"), so relying on
+        # the server default is not sufficient.
+        with driver.session(database=self._database) as session:
             yield session
 
     def is_reachable(self) -> bool:

@@ -6,6 +6,26 @@ from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def _load_local_env(path: Path) -> None:
+    """Load repo-local .env values without overriding existing env vars."""
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_local_env(ROOT / ".env")
+
 # Corpus mode: synthetic | real_india | both
 # - synthetic: uses corpus/manifest.csv and DATABASE_URL
 # - real_india: uses corpus/real_india/manifest.csv and DATABASE_URL (same DB, different doc_id prefix)
@@ -141,3 +161,7 @@ GRAPHRAG_COMMUNITY_RANDOM_SEED = int(
 GRAPHRAG_SUMMARY_MAX_TOKENS = int(
     os.getenv("GRAPHRAG_SUMMARY_MAX_TOKENS", "500")
 )
+
+# Fixed cutoff date for the curated GST/PF corpus (corpus/gst_pf/). Documents
+# dated after this date are excluded by scripts/validate_manifest.py.
+CORPUS_CUTOFF_DATE = "2025-12-31"

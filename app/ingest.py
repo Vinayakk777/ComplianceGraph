@@ -42,6 +42,24 @@ REQUIRED_COLUMNS = {
     "permission_status",
 }
 
+GST_PF_REQUIRED_COLUMNS = {
+    "doc_id",
+    "source",
+    "source_url",
+    "license",
+    "public_domain_basis",
+    "category",
+    "date",
+    "title",
+    "checksum",
+}
+
+GST_PF_SOURCE_INSTITUTIONS = {
+    "taxinformation.cbic.gov.in": "CBIC",
+    "epfindia.gov.in": "EPFO",
+    "gstcouncil.gov.in": "GST Council",
+}
+
 
 class IngestionError(RuntimeError):
     """Raised when a manifest or fixture cannot be ingested."""
@@ -55,16 +73,101 @@ def _vector_literal(vector: list[float]) -> str:
     return "[" + ",".join(f"{value:.8f}" for value in vector) + "]"
 
 
+def _adapt_gst_pf_row(
+    row: dict[str, str], manifest_path: Path
+) -> dict[str, str]:
+    """Adapt a canonical GST/PF manifest row to the ingestion schema."""
+
+    doc_id = (row.get("doc_id") or "").strip()
+    if not doc_id:
+        raise IngestionError("manifest row missing doc_id")
+
+    required = (
+        "source",
+        "source_url",
+        "license",
+        "public_domain_basis",
+        "category",
+        "date",
+        "title",
+        "checksum",
+    )
+    missing = [field for field in required if not (row.get(field) or "").strip()]
+    if missing:
+        raise IngestionError(
+            f"{doc_id}: GST/PF manifest row missing required fields: {missing}"
+        )
+
+    base_dir = manifest_path.parent
+    raw_candidate = base_dir / "raw" / f"{doc_id}.txt"
+    hsn_candidate = base_dir / "hsn" / f"{doc_id}.json"
+    if raw_candidate.is_file():
+        raw_file = raw_candidate
+        raw_format = "txt"
+    elif hsn_candidate.is_file():
+        raw_file = hsn_candidate
+        raw_format = "json"
+    else:
+        raise IngestionError(
+            f"{doc_id}: raw file not found in raw/{doc_id}.txt "
+            f"or hsn/{doc_id}.json"
+        )
+
+    try:
+        raw_path = raw_file.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError as exc:
+        raise IngestionError(f"{doc_id}: raw_path escapes the repository") from exc
+
+    source = row["source"].strip()
+    source_url = row["source_url"].strip()
+    license_value = row["license"].strip()
+    public_domain_basis = row["public_domain_basis"].strip()
+    category = row["category"].strip()
+    document_date = row["date"].strip()
+    title = row["title"].strip()
+
+    return {
+        "doc_id": doc_id,
+        "source_id": source,
+        "source_type": "government_publication",
+        "court": GST_PF_SOURCE_INSTITUTIONS.get(source, source),
+        "title": title,
+        "case_number": "",
+        "neutral_citation": "",
+        "decision_date": document_date,
+        "bench": "",
+        "doc_class": category,
+        "language": "en",
+        "source_url": source_url,
+        "raw_path": raw_path,
+        "raw_format": raw_format,
+        "raw_sha256": row["checksum"].strip(),
+        "permission_status": "public_domain",
+        "permission_ref": "",
+        "attribution_text": f"Source: {source} ({source_url}). {license_value}.",
+        "synthetic_notice": "",
+        "notes": f"GST/PF corpus category: {category}",
+        "license": license_value,
+        "public_domain_basis": public_domain_basis,
+    }
+
+
 def load_manifest(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         fieldnames = set(reader.fieldnames or [])
-        missing = REQUIRED_COLUMNS - fieldnames
-        if missing:
-            raise IngestionError(
-                f"manifest missing required columns: {sorted(missing)}"
-            )
-        rows = [dict(row) for row in reader]
+        if GST_PF_REQUIRED_COLUMNS <= fieldnames:
+            rows = [
+                _adapt_gst_pf_row(dict(row), path.resolve())
+                for row in reader
+            ]
+        else:
+            missing = REQUIRED_COLUMNS - fieldnames
+            if missing:
+                raise IngestionError(
+                    f"manifest missing required columns: {sorted(missing)}"
+                )
+            rows = [dict(row) for row in reader]
     if not rows:
         raise IngestionError("manifest has no rows")
     return rows
@@ -119,9 +222,9 @@ def prepare_row(row: dict[str, str]) -> dict[str, Any]:
         raise IngestionError(
             f"{doc_id}: raw_format does not match {raw_path.name}"
         )
-    if raw_format not in {"txt", "pdf"}:
+    if raw_format not in {"txt", "pdf", "json"}:
         raise IngestionError(
-            f"{doc_id}: unsupported raw_format {raw_format!r}; expected txt or pdf"
+            f"{doc_id}: unsupported raw_format {raw_format!r}; expected txt, pdf, or json"
         )
 
     raw_bytes = raw_path.read_bytes()

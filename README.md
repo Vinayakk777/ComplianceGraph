@@ -1,142 +1,178 @@
-# LexGraph
+# GST & PF Compliance Engine — GraphRAG with Deterministic Calculation
 
-Source-linked legal research prototype over 8 synthetic arbitration fixtures and a downloaded 250-document Indian judgment corpus (not ingested).
+A source-linked Indian GST and Employees' Provident Fund compliance prototype. It separates two kinds of work: deterministic compliance questions route to pure-Python calculator functions, while research questions use PostgreSQL/pgvector retrieval and a GraphRAG projection in Neo4j/Aura. Answers and graph claims are tied to corpus documents and measured limitations.
 
-138 passed, 40 skipped, 1 failed locally without PostgreSQL · 22 routes (7 pages, 15 API/health) · Core code paths exist, but database tests need PostgreSQL and the real-corpus pipeline has not been run.
+**Status:** engineering prototype over a curated 180-document public-domain corpus (cutoff `2025-12-31`), with 8 synthetic fixtures retained as the CI regression set. It is not legal advice and the evaluation gates are not a legal-accuracy benchmark.
 
-## Implementation status
+## 1. Why deterministic routing
 
-### Fully implemented
+Questions with a numeric or rule-based answer must not depend on an LLM producing arithmetic. `scripts/evaluate_gst_pf.py` contains a deterministic text router (`route_question`) that sends each question to one of three routes before any model call:
 
-- Manifest ingestion with a permission gate for `synthetic`, `cleared`, and `public_domain` sources, SHA-256 checksums, and update/skip counts (`app/ingest.py:80,349`; `app/permissions.py:10,17`).
-- Paragraph/sentence chunking with exact character offsets and ordinal positions; text-only PDF extraction with page provenance (`app/chunking.py:100`; `app/pdf_extraction.py:35`).
-- Local FastEmbed embeddings (`BAAI/bge-small-en-v1.5`, 384 dimensions), pgvector vector search, PostgreSQL full-text search, and hybrid search (`app/embeddings.py:13,49`; `app/search.py:13,63`; `app/hybrid_search.py:26`; `compose.yaml:2`).
-- Extractive answers from retrieved passages with citation validation, abstention, and untrusted-passage sanitization (`app/answer.py:40,60,159`; `app/answer_safety.py:27`; `app/citations.py:157`).
-- Agent loop with five tools (`vector_search`, `fulltext_search`, `graph_traverse`, `citation_lookup`, `global_search`), a Groq OpenAI-compatible planner with deterministic heuristic fallback, duplicate-call blocking, and persisted traces (`app/agent.py:431,580`; `app/agent_planner.py:154,515`; `app/agent_tools.py:21,176`; `db/migrations/006_agent_trace.sql:1`).
-- GraphRAG pipeline: Groq/heuristic extraction, alias resolution, single-level Python Leiden communities (`leidenalg`), community summaries, and global search (`app/graphrag/extraction.py:221,367,473`; `app/graphrag/resolution.py:329`; `app/graphrag/communities.py:128,212`; `app/graphrag/summarize.py:292`; `app/graphrag/global_search.py:23`; `db/migrations/007_graphrag.sql:4`).
-- Optional Neo4j projection and reconciliation for the citation and entity graphs, with a PostgreSQL citation-index fallback when Neo4j is unavailable (`app/graph.py:76`; `app/graph_reconcile.py:38`; `app/graphrag/reconcile.py:94`; `app/citations.py:411`).
-- FastAPI/Jinja app with 22 routes, including Graph Explorer at `/graph` and `/api/graph/full` + `/api/graph/node/{node_id}` returning `degraded: true` when Neo4j is down, plus optional shared HTTP basic auth via `APP_BASIC_AUTH_USER`/`APP_BASIC_AUTH_PASSWORD` with `/health` left public (`app/main.py:57,108,123,138,197,242,279,286,296,312,381,407,412,423,435,448,625,660,741,792,865,879,1384`; `app/config.py:64,65`; `app/templates/graph.html:1`).
+- **`calculator`** — calls one of the five functions in `app/tools/gst_calculator.py` with explicit arguments.
+- **`graph_traverse`** — amendment/supersession research questions. See [section 3](#3-amendment-chains--honest-current-graph-limitations) for the current extraction limitation.
+- **`abstain`** — out-of-corpus topics where no answer should be fabricated.
 
-### Partial
+The acceptance harness compares the calculator's exact `Decimal` result and rendered answer string-for-string, validates return structure, and rejects unexpected calculator calls on non-calculator questions. No LLM is called (`llm_used=false`) and no arithmetic is performed outside `app.tools.gst_calculator`.
 
-| Area | Current state | Evidence |
+The 30-sample-question set splits into 23 `calculator` questions (8 HSN rate, 6 ITC, 6 PF calculation, 3 PF ceiling/GST threshold), 4 `graph_traverse` questions, and 3 `abstain` questions.
+
+## 2. Deterministic calculator — five functions and guarantees
+
+All five public functions live in `app/tools/gst_calculator.py`.
+
+| Function | Contract and source-linked behaviour |
+|---|---|
+| `lookup_gst_rate(hsn_code: str) -> dict` | Accepts an exact digit string only. Returns `{"rate", "effective_date", "source_doc_id"}` using the latest entry on or before the corpus cutoff (`2025-12-31`). Unknown, empty, or malformed input returns `{"error": "hsn_not_found"}`. Backed by the 25 selected HSN codes in `corpus/gst_pf/hsn_rates.json`. |
+| `check_itc_eligibility(transaction_type: str) -> dict` | Returns `{"eligible", "reason", "source_doc_id"}`. Covers two canonical transaction types: `motor_vehicle_personal_use` (blocked, `gst-circ-1003230`) and `raw_material_business` (eligible, `gst-circ-1003255`). Unknown or empty input returns `eligible=False`, a non-empty reason, and `source_doc_id=None`. |
+| `calculate_pf(basic_wage: Decimal, da: Decimal = Decimal("0")) -> dict` | Returns `{"employee_share", "employer_share", "epf_share", "eps_share", "capped_wage", "total_pf"}`, all `Decimal`. Negative inputs raise `ValueError`. |
+| `lookup_pf_ceiling() -> dict` | Returns `{"ceiling", "effective_date", "source"}`: wage ceiling `15000` from `1952-11-02`, source `pf-rule-epf-scheme-1952`. |
+| `lookup_gst_threshold(category: str) -> dict` | Returns `{"threshold", "effective_date", "source_doc_id"}` for `goods` (`4000000` from `2019-04-01`, `gstcouncil-minute-38`) and `services` (`2000000` from `2017-07-01`, `gst-notif-1000996`). Unknown or empty input returns `{"error": "threshold_not_found"}`. |
+
+Guarantees:
+
+- **Pure and deterministic:** no database, network, LLM, randomness, or mutable global state is used at call time. The only import-time data read is `corpus/gst_pf/hsn_rates.json`.
+- **Exact money arithmetic:** rates, ceilings, thresholds, wages, and outputs use `decimal.Decimal`. PF monetary values are quantized to two decimal places with `ROUND_HALF_UP` (for example `4.165 -> 4.17`), not banker's rounding.
+- **PF assumptions:** `capped_wage = min(basic_wage + da, 15000)`; employee share is 12% of capped wage; employer share is 12% of capped wage; EPS share is 8.33% of capped wage; EPF share is the employer 12% contribution minus the 8.33% EPS portion (`0.1567 * capped_wage` before field rounding); `total_pf = employee_share + employer_share`. This covers the agreed EPF calculation assumptions, not every payroll charge or pension rule.
+- **Provenance:** every successful result returns a `source_doc_id`/`source` that exists in `corpus/gst_pf/manifest.csv` and has the expected corpus category. Tests cover all five functions (44 calculator tests in `tests/test_gst_calculator.py`).
+- **Narrow GST scope:** the calculator performs HSN rate lookup, two ITC eligibility rules, and GST turnover threshold lookup. GST calculations do not cover every exemption, classification rule, valuation rule, or tax-liability computation.
+
+## 3. Amendment chains — honest current graph limitations
+
+The current implementation is **not** a fully functioning amendment-chain graph. The following are measured results from the existing heuristic extractor and must be read as extraction limits, not as proof that no amendment or supersession exists in the corpus:
+
+- **`CITES`: extracted and reconciled graph relationships.** Heuristic extraction produced 776 `CITES` relationship rows. After deterministic resolution and projection, Aura contains 633 `RELATES_TO` edges with `relationship_type='CITES'` (plus 3 pre-existing synthetic `Case`-to-`Case` `CITES` edges from the fixture projection).
+- **`AMENDS` / `SUPERSEDES`: zero extracted relationships.** Heuristic extraction produced **0 `AMENDS`**, **0 `SUPERSEDES`**, and **0 `EFFECTIVE_FROM`** relationship rows; there are correspondingly 0 projected edges of those types. No edges were fabricated to populate them.
+- **Amendment evaluation: raw-corpus evidence scanning.** The four `graph_traverse` sample questions (`q21`–`q24`) pass because `scripts/evaluate_gst_pf.py` (and `scripts/validate_sample_questions.py`) scan raw corpus text/manifest metadata for explicit amendment/supersession wording and produce a `relationship` record with evidence offsets. Those four records are **not** backed by extracted `AMENDS`/`SUPERSEDES` graph rows or Aura edges. Passing those questions does not demonstrate a working GraphRAG amendment-chain traversal.
+
+Other relationship types are heuristic structural links (`RELATED_TO`, `CO_OCCURS_WITH`, `PARTY_TO`, `APPLIES_TO_HSN`, `APPLIES_CONCEPT`, `ARBITRATOR_IN`) rather than manually validated legal holdings.
+
+## 4. Corpus counts, sourcing and license table
+
+**Corpus cutoff:** `CORPUS_CUTOFF_DATE = "2025-12-31"` (`app/config.py`), enforced by `scripts/validate_manifest.py`. The manifest is immutable for this run and all 180 rows pass validation. Dates range from `1952-03-04` to `2025-12-31`.
+
+### Counts by category and source
+
+| Category | Source institution | Source domain in manifest | Documents | Chunks | Raw format |
+|---|---|---|---:|---:|---|
+| `gst_notification` | CBIC | `taxinformation.cbic.gov.in` | 40 | 696 | `txt` |
+| `gst_circular` | CBIC | `taxinformation.cbic.gov.in` | 40 | 388 | `txt` |
+| `gst_council_minute` | GST Council | `gstcouncil.gov.in` | 15 | 2,984 | `txt` |
+| `epfo_circular` | EPFO | `epfindia.gov.in` | 40 | 389 | `txt` |
+| `pf_rule` | EPFO / EPF statutory rules | `epfindia.gov.in` | 20 | 608 | `txt` |
+| `hsn_table` | CBIC structured HSN extract | `taxinformation.cbic.gov.in` | 25 | 55 | `json` |
+| **GST/PF total** | | | **180** | **5,120** | 155 `txt` + 25 `json` |
+
+Source totals: CBIC 105 documents, EPFO 60 documents, GST Council 15 documents. All 180 manifest rows have unique checksums and doc IDs. The shared local database also holds 8 synthetic fixtures (17 chunks), giving 188 documents / 5,137 chunks when the two sets are combined.
+
+### License and public-domain basis
+
+No document uses a separate open license or third-party copyrighted database. Permission status is `public_domain` with one of the two exact bases below, both accepted by the permission gate in `app/permissions.py`:
+
+| Material | Manifest license string | `public_domain_basis` | Documents |
+|---|---|---|---:|
+| GST notifications and circulars | Government of India official publication; no separate open licence | Indian Copyright Act 1957 s.52(1)(q) — government notification | 80 |
+| EPFO circulars | Government of India official publication; no separate open licence | Indian Copyright Act 1957 s.17(d) + s.52(1)(q) — government work | 40 |
+| HSN table extracts | Government of India work; no separate open licence | Indian Copyright Act 1957 s.17(d) + s.52(1)(q) — government work | 25 |
+| PF rules | Statutory rules / Government of India work; no separate open licence | Indian Copyright Act 1957 s.17(d) + s.52(1)(q) — government work | 20 |
+| GST Council minutes | Government minutes/public record; no separate open licence | Indian Copyright Act 1957 s.17(d) + s.52(1)(q) — government work | 15 |
+
+**HSN subset warning:** the 25 HSN codes in `corpus/gst_pf/hsn/` and the 50 effective-dated entries in `hsn_rates.json` are a deliberately limited subset selected for the sample questions and neighbouring codes. They are **not** the complete CBIC HSN/rate schedule. Two effective dates are represented: `2017-07-01` and `2025-09-22`; later changes after the cutoff are excluded.
+
+**Synthetic fixtures:** the 8 fictional arbitration documents in `corpus/synthetic/` (17 chunks, 15 retrieval questions) remain the CI regression set and are clearly labelled synthetic. They are not part of the GST/PF corpus counts above.
+
+## 5. Evaluation results
+
+### 30-question GST/PF acceptance gates
+
+Command: `python scripts/evaluate_gst_pf.py --negative-tests --output reports/gst-pf-evaluation.json` — exit `0`, `overall_passed=true`, `llm_used=false`.
+
+| Gate | Result | Measured detail |
 |---|---|---|
-| Real Indian corpus | 250 `.txt` documents and manifest downloaded; ingestion, embeddings, and GraphRAG have not been run or measured here | `corpus/real_india/manifest.csv:1`; `scripts/download_real_india_corpus.py:1` |
-| Neo4j graph | Projection, reconcile, traversal, and Graph Explorer APIs exist; no Neo4j service is running here, so graph routes only exercise degraded/503 paths | `app/graph.py:76`; `app/main.py:625,879` |
-| Live Groq paths | Planner, extractor, and summarizer call Groq's `/chat/completions` API; tests use mocked `httpx.MockTransport` and no live call was verified here | `app/agent_planner.py:154`; `app/graphrag/extraction.py:367`; `tests/test_agent_planner.py:52` |
-| PDF ingestion | Extracts embedded text page-by-page; no OCR | `app/pdf_extraction.py:35` |
-| `both` corpus mode | Comment documents `synthetic\|real_india\|both`, but `get_manifest_path()` only branches `real_india` vs synthetic | `app/config.py:9,52` |
+| Calculator accuracy | passed | 23/23 calculator questions; function, arguments, return structure, exact `Decimal` result, and final answer all correct; 0 unexpected calculator calls |
+| Routing accuracy | passed | 30/30 expected routes and abstention flags correct (23 calculator, 4 graph_traverse, 3 abstain) |
+| Citation validity | passed | 30/30 questions valid; 25 citations; 0 validation errors, 0 manifest errors, 0 missing expected sources, 0 minimum-citation failures |
+| Negative self-tests | passed | 4/4 injected faults (routing, calculator result, final answer, citation source) failed the expected gate and exited non-zero |
 
-### Planned/stubbed
+#### GraphRAG pipeline measurements
 
-- No OCR: scanned/image-only PDFs are unsupported (`app/pdf_extraction.py:35`).
-- `scripts/evaluate_retrieval.py:390` is explicitly a placeholder for abstention checks requiring `/api/answer` and the database.
-- Real-India ingestion and measured GraphRAG results are pending; no `reports/real_india_structure.md` exists.
+| Stage | Measured result |
+|---|---|
+| Ingestion | 180 inserted, 0 errors |
+| Extraction (`--extractor heuristic`) | 5,120/5,120 chunks extracted, 3,956 entity mentions, 2,058 relationship rows, `llm_used=false` |
+| Entity resolution (`--no-llm`) | 3,956 mentions -> 923 canonical entities; 3,033 aliases merged (2,001 exact, 1,032 normalized), 1 ambiguous candidate, 0 errors |
+| Canonical entities by type | `Section` 450, `Rule` 172, `Notification` 132, `Circular` 80, `HSN` 38, `party` 25, `case_citation` 14, `legal_concept` 10, `arbitrator` 1, `contract_clause` 1 |
+| Relationships (extracted / Aura `RELATES_TO`) | `CITES` 776 / 633, `RELATED_TO` 1,214 / 999, `PARTY_TO` 31 / 29, `CO_OCCURS_WITH` 30 / 9, `APPLIES_CONCEPT` 4 / 4, `APPLIES_TO_HSN` 2 / 2, `ARBITRATOR_IN` 1 / 1, `AMENDS` 0 / 0, `SUPERSEDES` 0 / 0, `EFFECTIVE_FROM` 0 / 0 |
+| Communities (`scripts/detect_communities.py`, seed 42) | 160 single-level `leidenalg.leiden` communities over 923 entities and 1,593 unique undirected edges; modularity `0.618264385657748`; 118 singletons; largest community 92; `trivial=false` |
+| Aura reconciliation | Consistent: 923 entities (`Entity` 912, `Concept` 11, all with `community_id`) and 1,677 `RELATES_TO` edges in both stores; 0 missing/orphaned entities or relationships; 0 errors |
+| Summaries (`--limit 0`) | 160 rows: 42 `summarized_extractive` with embeddings, 118 `too_small_to_summarize`, 0 LLM summaries, 0 citation-validation errors |
 
-## Test status
+#### Retrieval evaluation
 
-Run from the repo root with no PostgreSQL on `localhost:5433` (override `TEST_DATABASE_URL`, `tests/conftest.py:13`). `python -m pytest --collect-only -q` reported `179 tests collected in 4.70s`. Exact tail output from `python -m pytest -q`:
+Command: `python scripts/evaluate_retrieval.py` — exit `0`, `exit_reason=ok`, PostgreSQL and Neo4j available. The 15 synthetic fixture questions run against the shared database (which also contains the 5,120 GST/PF chunks), so these numbers are engineering diagnostics and are not directly comparable to earlier synthetic-only runs.
 
-```text
-FAILED tests/test_agent.py::test_api_agent_trace_not_found - psycopg.errors.C...
-1 failed, 138 passed, 40 skipped, 1 warning in 535.34s (0:08:55)
-```
+| Method | Questions | Mean Recall@5 | Mean Precision@5 | Mean MRR | Non-empty results |
+|---|---:|---:|---:|---:|---:|
+| `keyword` | 15 | 0.6000 | 0.1333 | 0.6000 | 9/15 |
+| `vector` | 15 | 0.8667 | 0.2400 | 0.8167 | 15/15 |
+| `hybrid` | 15 | 0.8667 | 0.2533 | 0.8167 | 15/15 |
+| `graph_assisted` | 15 | 0.8667 | 0.1733 | 0.8167 | 15/15 |
 
-- Passing: 138; skipped: 40; failed: 1. Skips are session-level DB setup skips when PostgreSQL is unreachable (`tests/conftest.py:38`).
-- Failure: `tests/test_agent.py::test_api_agent_trace_not_found` (`tests/test_agent.py:297`) raises `psycopg.errors.ConnectionTimeout` because no PostgreSQL is available for the route query.
-- `python -m ruff check .` → `All checks passed!`
+`graph_assisted` is non-empty and non-zero: it hybrid-seeds from canonical PostgreSQL passages, expands up to two bounded `CITES` hops across Aura `Case` nodes, and returns canonical PostgreSQL chunks for seed and graph-reached documents.
 
-## What works (defendable)
+### Tests and validation
 
-- Manifest validation and chunking are implemented and `python scripts/validate_phase0.py` prints `OK: 8 documents, 15 questions, 8 unique doc IDs`; permission handling accepts `synthetic`, `cleared`, and licensed `public_domain` rows (`app/ingest.py:80,349`; `app/permissions.py:10,17`; `app/chunking.py:100`).
-- The search/answer stack is wired end to end for PostgreSQL with pgvector: local embeddings feed vector, full-text, and hybrid retrieval, and answers are extractive with citation validation and abstention (`app/search.py:13,63`; `app/hybrid_search.py:26`; `app/answer.py:60,159`).
-- The agent loop is bounded to at most 4 steps, blocks duplicate calls, executes 5 tools, persists `agent_runs`/`agent_steps`, and selects a deterministic heuristic planner when `GROQ_API_KEY` is absent (`app/agent.py:431,451,580`; `app/agent_planner.py:515`; `app/agent_tools.py:21`; `db/migrations/006_agent_trace.sql:1`).
-- All GraphRAG stages are implemented with CLI entry points and heuristic fallbacks, using `leidenalg.find_partition` for single-level community detection in PostgreSQL (`app/graphrag/extraction.py:850`; `app/graphrag/resolution.py:588`; `app/graphrag/communities.py:128`; `app/graphrag/summarize.py:564`; `app/graphrag/global_search.py:23`).
-- Graph Explorer routes have a 500-node default limit and server-side views; when Neo4j is unreachable `/api/graph/full` returns HTTP 200 with `degraded: true`, empty graph, and a warning (`app/main.py:879,882,953`; `tests/test_graph_explorer.py:193`).
+| Check | Result |
+|---|---|
+| `python -m pytest -q` | **227 passed, 1 warning** (warning: `fitz` deprecation in PDF test) |
+| `python scripts/validate_manifest.py corpus/gst_pf/manifest.csv` | `OK: header valid, 180 row(s), 0 violations (CORPUS_CUTOFF_DATE=2025-12-31)` |
+| `python scripts/validate_sample_questions.py` | `OK: 30 sample questions validated (8 GST rate/HSN, 6 ITC, 6 PF calc, 3 PF ceiling/GST threshold, 4 graph amendment/supersession, 3 abstain)` |
+| `python scripts/evaluate_gst_pf.py --negative-tests` | exit `0`, all gates and 4/4 negative checks passed |
 
-## What does NOT work yet
+Full structural evidence and reproducible queries are in [`reports/gst_pf_structure.md`](reports/gst_pf_structure.md); command outputs are preserved under `reports/subprompt8/` and `reports/subprompt9/`. The implementation evidence log is [`docs/RECON.md`](docs/RECON.md).
 
-- The full test suite is not green here: 1 test fails and 40 are skipped without PostgreSQL; DB-backed ingestion, retrieval, agent-trace, and integration paths were not executed in this environment (`tests/conftest.py:38`; `tests/test_agent.py:297`).
-- The real Indian corpus has not been ingested or evaluated: only 250 `.txt` files and a manifest exist, so chunk counts, embeddings, and GraphRAG structure for it are unmeasured (`scripts/download_real_india_corpus.py:1`; `corpus/real_india/manifest.csv:1`).
-- `LEXGRAPH_CORPUS_MODE=both` does not combine both manifests; it falls through to the synthetic manifest (`app/config.py:9,52`).
-- No OCR for scanned PDFs and no multi-user authentication/authorization; optional shared HTTP basic auth can gate the app, but the ingestion permission gate remains the only content-permission enforcement (`app/pdf_extraction.py:35`; `app/permissions.py:17`; `app/main.py:57`).
-- Neo4j and live Groq paths were not exercised here: graph APIs degrade to empty/503 responses without Neo4j, Graph Explorer loads Cytoscape.js from `unpkg.com`, and Groq tests use mock transports (`app/main.py:625,879`; `app/templates/graph.html:78`; `tests/test_agent_planner.py:52`).
+## 6. Honest limitations
+
+- **Heuristic extraction only in this run.** `GROQ_API_KEY` was unset, so extraction, resolution, and summarization ran deterministic/heuristic with `llm_used=false`. No LLM summaries were generated (42 extractive summaries + 118 too-small records).
+- **Zero amendment/supersession edges.** `AMENDS=0`, `SUPERSEDES=0`, and `EFFECTIVE_FROM=0` are measured zeros from the current heuristic extractor. The amendment questions pass via raw-corpus evidence scanning, not graph traversal. Do not describe the current graph as a complete amendment-chain engine.
+- **Heuristic graph quality.** `RELATED_TO`, `CO_OCCURS_WITH`, and legacy party/concept/co-occurrence edges are structural heuristics, not legal findings. `CITES` edges are heuristic extraction results, not a manually validated citator. Modularity and community counts describe this graph and seed; they are not proof of legal-topic correctness. 118 of 160 communities are singletons and receive no summary.
+- **Shared database.** The local PostgreSQL database contains both the 180 GST/PF documents and the 8 synthetic fixtures; GST/PF figures are reported separately where needed. Retrieval evaluation uses the synthetic questions against the combined store.
+- **Corpus is a bounded snapshot.** Corpus cutoff is `2025-12-31`; documents after that are excluded. HSN data is a 25-code subset, not the complete CBIC schedule. The corpus is curated, not the full body of GST or provident-fund law.
+- **Calculator scope is narrow.** PF calculations cover the agreed EPF assumptions described in section 2 (basic + DA capped at Rs 15,000, employee/employer/EPS/EPF shares with HALF_UP rounding); they do not model every payroll code, administrative charge, or pension rule. GST calculations do not cover every exemption, classification, valuation, or liability case; ITC eligibility covers two canonical transaction types only.
+- **No OCR.** PDF extraction reads embedded text only. Image-only scanned PDFs were excluded during corpus sourcing; no OCR path exists.
+- **No multi-user authentication.** There are no user accounts or role-based access controls. Optional shared HTTP basic auth (`APP_BASIC_AUTH_USER` / `APP_BASIC_AUTH_PASSWORD`, off by default) can gate the app as a single shared credential; `/health` remains public. The ingestion permission gate is a corpus-admission control, not runtime authorization.
+- **Synthetic fixtures remain in CI.** The 8 synthetic arbitration fixtures and their 17 chunks are the regression set; they are not real judgments and not part of GST/PF metrics.
+- **Engineering evaluation only.** The 30-question gates, retrieval metrics, graph metrics, and tests are reproducible engineering checks, not a legal-accuracy benchmark or legal advice.
 
 ## How to run
 
-```powershell
-# Docker path: starts PostgreSQL/pgvector + Neo4j + app, then migrates and ingests synthetic fixtures.
-docker compose up --build   # http://localhost:8000; host Postgres 5433, Neo4j Bolt 7687 (compose.yaml:9,46)
+Prerequisites: Python 3.11+, PostgreSQL with pgvector, and optionally Neo4j/Aura for graph projection and graph-assisted retrieval.
 
-# Local path: the app reads env vars via os.getenv and does not load .env (.env.example:1).
-docker compose up -d db     # add `neo4j` if you need graph routes
+```powershell
+# Environment (see .env.example); local PostgreSQL is on 5433 in this workspace
 $env:DATABASE_URL = "postgresql://lexgraph:lexgraph@localhost:5433/lexgraph"
 python -m pip install -r requirements.txt
 python scripts/migrate.py
-python -m app.ingest --manifest corpus/manifest.csv
+
+# Curated GST/PF corpus
+python -m app.ingest --manifest corpus/gst_pf/manifest.csv
+python -m app.graphrag.extraction --manifest corpus/gst_pf/manifest.csv --extractor heuristic --skip-resolve
+python -m app.graphrag.resolution --no-llm
+python scripts/detect_communities.py
+python scripts/reconcile_graphrag.py --auto-remediate
+python -m app.graphrag.summarize --limit 0
+
+# Verification
+python scripts/validate_manifest.py corpus/gst_pf/manifest.csv
+python scripts/validate_sample_questions.py
+python scripts/evaluate_gst_pf.py --negative-tests --output reports/gst-pf-evaluation.json
+python scripts/evaluate_retrieval.py
+python -m pytest -q
+```
+
+Web app (22 routes: 7 HTML pages + 15 API/health routes):
+
+```powershell
 uvicorn app.main:app --port 8000
 ```
 
-`DATABASE_URL` defaults to port 5432 in code (`app/config.py:15`), while Compose maps host port 5433 (`compose.yaml:9`). With no `GROQ_API_KEY`, the agent and GraphRAG use deterministic heuristic fallbacks (`app/agent_planner.py:515`; `app/graphrag/extraction.py:473`).
-
-## Deployment
-
-The production runbook is [`docs/deploy.md`](docs/deploy.md).
-
-**Docker Compose (VPS or any Docker host):**
-
-```bash
-cp .env.production.example .env      # fill in DOMAIN, passwords, basic-auth hash
-docker compose -f compose.prod.yaml up -d --build
-
-# optional graph explorer (Neo4j is not required for search/answer/GraphRAG)
-docker compose -f compose.prod.yaml --profile graph up -d neo4j
-```
-
-Caddy terminates TLS, enforces HTTP basic auth, and is the only service exposed
-to the internet; PostgreSQL and Neo4j stay on the internal Docker network. The
-app container runs migrations, ingests `INGEST_MANIFEST` (default: synthetic
-fixtures), then starts uvicorn (`Dockerfile:21`).
-
-**Free hosting (~$0):** [`render.yaml`](render.yaml) is a Render Blueprint that
-uses the native Python runtime (no Docker). Startup runs migrations + uvicorn
-only and intentionally skips ingestion; use a free external pgvector database
-(Neon or Supabase) for `DATABASE_URL` (`render.yaml:16,20,24`). Create the
-Blueprint, set `DATABASE_URL`, `APP_BASIC_AUTH_PASSWORD`, and optionally
-`GROQ_API_KEY` / `NEO4J_*` (Neo4j Aura), then seed a fresh database once:
-
-```bash
-python -m app.ingest --manifest corpus/manifest.csv
-```
-
-Hugging Face Spaces + Neon, Oracle Always Free, and other free options are
-documented in [`docs/deploy.md`](docs/deploy.md#8-free-hosting-options-0).
-In-app basic auth is a single shared credential via `APP_BASIC_AUTH_USER` /
-`APP_BASIC_AUTH_PASSWORD`, disabled when either is empty; `/health` stays
-public for health checks (`app/main.py:57-96`; `app/config.py:64-65`).
-`compose.prod.yaml` authenticates at Caddy instead.
-
-## Architecture
-
-```text
-Browser: Jinja pages (/search, /chat, /agent, /documents, /graph) + static/graph.js
-   |  HTTP (security headers: app/main.py:57)
-FastAPI app/main.py -- 22 routes (7 HTML, 15 API/health)
-   |                |                         |                    |
-   v                v                         v                    v
-PostgreSQL 16   Neo4j 5 (optional)      AgentRunner          GraphRAG CLI pipeline
-pgvector + FTS  CITES / RELATES_TO     planner + 5 tools    extraction -> resolution
-canonical store projection/reconcile   traces + guardrails  -> Leiden -> summaries
-   ^                ^                         |                    |
-   |                |                         v                    v
-   +-- app/ingest.py <-- manifest CSV   Groq HTTP API (optional; heuristic fallback)
-       permission gate, chunking, SHA-256
-       FastEmbed ONNX embeddings (384-d, local)
-```
-
-## Limitations
-
-- The synthetic corpus is 8 fictional arbitration fixtures (17 chunks) labelled `SYNTHETIC - NOT A REAL JUDGMENT`; saved GraphRAG reports are small transitional measurements, not evidence of legal or thematic quality (`app/config.py:69`; `reports/graphrag-evaluation.json`).
-- Retrieval and routing checks in `reports/` cover synthetic fixtures only; they are not a legal-accuracy benchmark or LLM evaluation.
-- The app has no multi-user accounts/access control, OCR, or rate limiting; optional shared HTTP basic auth is off by default and `/health` is always public, and the ingestion permission gate is not runtime authorization (`app/permissions.py:17`; `app/main.py:57`).
-- PostgreSQL is required for all search, document, answer, and agent routes; Neo4j is optional and degrades graph endpoints (`app/main.py:381,625,879`; `compose.yaml:2`).
+Deployment options are documented in [`docs/deploy.md`](docs/deploy.md). Docker Compose starts PostgreSQL/pgvector + Neo4j + the app; optional shared basic auth can be configured via environment variables. Production `compose.prod.yaml` terminates TLS and authenticates at Caddy. Without `GROQ_API_KEY`, agent and GraphRAG paths use deterministic/heuristic behavior.

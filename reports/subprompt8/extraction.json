@@ -1,0 +1,16 @@
+﻿{
+  "manifest_path": "corpus/gst_pf/manifest.csv",
+  "max_docs": null,
+  "documents_seen": 180,
+  "chunks_seen": 5120,
+  "chunks_extracted": 5120,
+  "chunks_skipped": 0,
+  "entities_created": 3956,
+  "relationships_created": 2058,
+  "llm_used": false,
+  "model": null,
+  "extractor": "heuristic",
+  "errors": [],
+  "warnings": [],
+  "extraction_run_id": 1
+}

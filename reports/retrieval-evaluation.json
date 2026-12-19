@@ -1,13 +1,13 @@
 {
   "evaluation": "retrieval harness over synthetic fixtures",
   "note": "Engineering evaluation only. Synthetic performance does not establish legal accuracy or real-world retrieval quality. The legal-evaluation gate is pending: no real corpus or permission is established, and no real judgments are ingested.",
-  "run_date": "2026-11-29T08:59:07.315742+00:00",
-  "code_version": "unknown",
+  "run_date": "2026-12-19T14:24:48.833753+00:00",
+  "code_version": "1235de61a69575247f9dad83d8ca96b79ae510d5",
   "corpus_snapshot": {
-    "manifest_path": "C:\\Users\\Admin\\Desktop\\Lexgraph\\corpus\\manifest.csv",
-    "manifest_sha256": "4b70f3d3b7e1f245239fba154e0b84a187212349628b701eb76d518c2310747a",
-    "questions_path": "C:\\Users\\Admin\\Desktop\\Lexgraph\\corpus\\retrieval-questions.csv",
-    "engineering_questions_path": "C:\\Users\\Admin\\Desktop\\Lexgraph\\corpus\\retrieval-engineering-questions.csv",
+    "manifest_path": "C:\\Users\\Admin\\Desktop\\ComplianceGraph\\corpus\\manifest.csv",
+    "manifest_sha256": "9cf90072d6116a0355146f4f8c280e922743494970cf9d3e39b28575f248ce63",
+    "questions_path": "C:\\Users\\Admin\\Desktop\\ComplianceGraph\\corpus\\retrieval-questions.csv",
+    "engineering_questions_path": "C:\\Users\\Admin\\Desktop\\ComplianceGraph\\corpus\\retrieval-engineering-questions.csv",
     "document_count": 8,
     "permission_status_counts": {
       "synthetic": 8
@@ -32,20 +32,1983 @@
     ]
   },
   "service_availability": {
-    "postgresql": false,
-    "neo4j": false,
-    "postgresql_error": "connection timeout expired\nMultiple connection attempts failed. All failures were:\n- host: 'localhost', port: '5433', hostaddr: '::1': connection timeout expired\n- host: 'localhost', port: '5433', hostaddr: '127.0.0.1': connection timeout expired",
-    "neo4j_error": "Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):\nFailed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)\nFailed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)"
+    "postgresql": true,
+    "neo4j": true
   },
   "methods": [
     {
+      "method": "keyword",
+      "questions": 15,
+      "mean_recall_at_5": 0.6,
+      "mean_precision_at_5": 0.1333,
+      "mean_mrr": 0.6,
+      "per_question": [
+        {
+          "question_id": "q01",
+          "question": "What did the court hold about whether an arbitration clause survives termination of the underlying contract?",
+          "expected_doc_id": "lexg-001",
+          "results": [],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q02",
+          "question": "Can an arbitral tribunal rule on its own jurisdiction?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 1.0,
+              "char_start": 1191,
+              "char_end": 2378
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q03",
+          "question": "When may an award be set aside for patent illegality?",
+          "expected_doc_id": "lexg-002",
+          "results": [
+            {
+              "doc_id": "lexg-002",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1172
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q04",
+          "question": "Are emergency arbitrator orders binding on the tribunal once it is constituted?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1077
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q05",
+          "question": "What disclosure must an arbitrator make about independence and impartiality?",
+          "expected_doc_id": "lexg-003",
+          "results": [],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q06",
+          "question": "What is the difference between the seat and the venue of arbitration?",
+          "expected_doc_id": "lexg-004",
+          "results": [],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q07",
+          "question": "How should a tribunal allocate costs?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": 0.9999599,
+              "char_start": 0,
+              "char_end": 1126
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q08",
+          "question": "Can a tribunal award interest on the sum awarded?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": 1.0,
+              "char_start": 1128,
+              "char_end": 2096
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q09",
+          "question": "When does arbitration commence for limitation purposes?",
+          "expected_doc_id": "lexg-006",
+          "results": [],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q10",
+          "question": "Do allegations of fraud make a dispute non-arbitrable?",
+          "expected_doc_id": "lexg-007",
+          "results": [],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q11",
+          "question": "When must a court refer parties to arbitration?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 993
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 1.0,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.99990416,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q12",
+          "question": "When may a tribunal permit redaction of commercially sensitive material?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1138
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q13",
+          "question": "Does confidentiality extend to the fact that an award has been made?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 1.0,
+              "char_start": 1140,
+              "char_end": 2216
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q14",
+          "question": "Which fixture states that a change of hearing venue does not change the seat?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "lexg-004",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1029
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q15",
+          "question": "What limit applies to redaction of the tribunal's reasoning?",
+          "expected_doc_id": "lexg-008",
+          "results": [],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "method": "vector",
+      "questions": 15,
+      "mean_recall_at_5": 0.8667,
+      "mean_precision_at_5": 0.24,
+      "mean_mrr": 0.8167,
+      "per_question": [
+        {
+          "question_id": "q01",
+          "question": "What did the court hold about whether an arbitration clause survives termination of the underlying contract?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 0.7912400836491649,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.7459133115955194,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.7427280987935139,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.7206731272145003,
+              "char_start": 0,
+              "char_end": 1189
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.7155055447374774,
+              "char_start": 1032,
+              "char_end": 1987
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q02",
+          "question": "Can an arbitral tribunal rule on its own jurisdiction?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 0.7401802384960807,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.7070102131673888,
+              "char_start": 27765,
+              "char_end": 28838
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.6939846094837564,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.6826251556053863,
+              "char_start": 20196,
+              "char_end": 21290
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.6798088562317663,
+              "char_start": 0,
+              "char_end": 1077
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q03",
+          "question": "When may an award be set aside for patent illegality?",
+          "expected_doc_id": "lexg-002",
+          "results": [
+            {
+              "doc_id": "pf-rule-startup-definition-2016-gsr180e",
+              "score": 0.6541288495063782,
+              "char_start": 11186,
+              "char_end": 12327
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.6538190451968297,
+              "char_start": 57294,
+              "char_end": 58335
+            },
+            {
+              "doc_id": "gstcouncil-minute-38",
+              "score": 0.6503882199757242,
+              "char_start": 84279,
+              "char_end": 85479
+            },
+            {
+              "doc_id": "gstcouncil-minute-39",
+              "score": 0.6480407118797302,
+              "char_start": 254481,
+              "char_end": 255245
+            },
+            {
+              "doc_id": "gstcouncil-minute-48",
+              "score": 0.6477823257446289,
+              "char_start": 56451,
+              "char_end": 57643
+            }
+          ],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q04",
+          "question": "Are emergency arbitrator orders binding on the tribunal once it is constituted?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": 0.8239296183628086,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.7144375187829114,
+              "char_start": 47548,
+              "char_end": 48676
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.7106632974546193,
+              "char_start": 0,
+              "char_end": 1077
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.6934345157911056,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "gst-notif-1010462",
+              "score": 0.688119888305669,
+              "char_start": 37036,
+              "char_end": 38222
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q05",
+          "question": "What disclosure must an arbitrator make about independence and impartiality?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": 0.6631950337646915,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.6564767556332578,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "epfo-circ-065893c8b220",
+              "score": 0.6207983904839066,
+              "char_start": 13566,
+              "char_end": 14465
+            },
+            {
+              "doc_id": "pf-rule-epf-scheme-1952",
+              "score": 0.6191319411734327,
+              "char_start": 216220,
+              "char_end": 216642
+            },
+            {
+              "doc_id": "pf-rule-epf-scheme-1952",
+              "score": 0.6141912111157901,
+              "char_start": 103679,
+              "char_end": 104668
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q06",
+          "question": "What is the difference between the seat and the venue of arbitration?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "lexg-004",
+              "score": 0.7675294737535415,
+              "char_start": 1031,
+              "char_end": 2017
+            },
+            {
+              "doc_id": "lexg-004",
+              "score": 0.6603415805203197,
+              "char_start": 0,
+              "char_end": 1029
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.6282757707916433,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.6280686855316162,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.6216382569562872,
+              "char_start": 134626,
+              "char_end": 135750
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q07",
+          "question": "How should a tribunal allocate costs?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": 0.7014756411753789,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.697833240032196,
+              "char_start": 44645,
+              "char_end": 45544
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.6972364783287048,
+              "char_start": 48678,
+              "char_end": 49830
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.6972346901893616,
+              "char_start": 33398,
+              "char_end": 34563
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.6832148243912962,
+              "char_start": 44693,
+              "char_end": 45797
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q08",
+          "question": "Can a tribunal award interest on the sum awarded?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": 0.787627899278042,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.7083246111869812,
+              "char_start": 48678,
+              "char_end": 49830
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.7061089277267456,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.7042019367218018,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.6991059184074402,
+              "char_start": 1182,
+              "char_end": 2381
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q09",
+          "question": "When does arbitration commence for limitation purposes?",
+          "expected_doc_id": "lexg-006",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 0.7118667364120483,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.689478874206543,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.680894672870636,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.678550740437232,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.6752097606658936,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "question_id": "q10",
+          "question": "Do allegations of fraud make a dispute non-arbitrable?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": 0.7217844128608704,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.672383725643158,
+              "char_start": 0,
+              "char_end": 993
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.6710508069709187,
+              "char_start": 0,
+              "char_end": 1172
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.6633163888250708,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.6589946150779724,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q11",
+          "question": "When must a court refer parties to arbitration?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": 0.7767889962666642,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.7443306515512457,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.7292266922728249,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.7044444504049105,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.6947927525268959,
+              "char_start": 0,
+              "char_end": 1030
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q12",
+          "question": "When may a tribunal permit redaction of commercially sensitive material?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 0.6977365197100341,
+              "char_start": 0,
+              "char_end": 1138
+            },
+            {
+              "doc_id": "lexg-008",
+              "score": 0.6796681487461376,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.6772796704006404,
+              "char_start": 47548,
+              "char_end": 48676
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.6729919910430908,
+              "char_start": 44645,
+              "char_end": 45544
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": 0.6721385717391968,
+              "char_start": 10584,
+              "char_end": 11207
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q13",
+          "question": "Does confidentiality extend to the fact that an award has been made?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 0.6989186197841607,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": 0.6098295268467234,
+              "char_start": 1087,
+              "char_end": 2027
+            },
+            {
+              "doc_id": "lexg-005",
+              "score": 0.6011680781493187,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": 0.5991261840387484,
+              "char_start": 9429,
+              "char_end": 10583
+            },
+            {
+              "doc_id": "epfo-circ-855bed60e271",
+              "score": 0.5960477235288796,
+              "char_start": 43179,
+              "char_end": 44137
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q14",
+          "question": "Which fixture states that a change of hearing venue does not change the seat?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": 0.5660462975502014,
+              "char_start": 29566,
+              "char_end": 30679
+            },
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": 0.5642470044795309,
+              "char_start": 44064,
+              "char_end": 45062
+            },
+            {
+              "doc_id": "gstcouncil-minute-50",
+              "score": 0.5595611333847046,
+              "char_start": 298925,
+              "char_end": 299892
+            },
+            {
+              "doc_id": "gstcouncil-minute-50",
+              "score": 0.5582961440086365,
+              "char_start": 131880,
+              "char_end": 133046
+            },
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": 0.5564998554140289,
+              "char_start": 7479,
+              "char_end": 8307
+            }
+          ],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q15",
+          "question": "What limit applies to redaction of the tribunal's reasoning?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 0.6999679028968753,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.695798417800618,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.6852898205903122,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.6849813665444069,
+              "char_start": 77781,
+              "char_end": 78887
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.6827867830630181,
+              "char_start": 46834,
+              "char_end": 47778
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
+      "method": "hybrid",
+      "questions": 15,
+      "mean_recall_at_5": 0.8667,
+      "mean_precision_at_5": 0.2533,
+      "mean_mrr": 0.8167,
+      "per_question": [
+        {
+          "question_id": "q01",
+          "question": "What did the court hold about whether an arbitration clause survives termination of the underlying contract?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": null,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 0,
+              "char_end": 1189
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": null,
+              "char_start": 1032,
+              "char_end": 1987
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q02",
+          "question": "Can an arbitral tribunal rule on its own jurisdiction?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 27765,
+              "char_end": 28838
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 20196,
+              "char_end": 21290
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 0,
+              "char_end": 1077
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q03",
+          "question": "When may an award be set aside for patent illegality?",
+          "expected_doc_id": "lexg-002",
+          "results": [
+            {
+              "doc_id": "pf-rule-startup-definition-2016-gsr180e",
+              "score": null,
+              "char_start": 11186,
+              "char_end": 12327
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 57294,
+              "char_end": 58335
+            },
+            {
+              "doc_id": "gstcouncil-minute-38",
+              "score": null,
+              "char_start": 84279,
+              "char_end": 85479
+            },
+            {
+              "doc_id": "gstcouncil-minute-39",
+              "score": null,
+              "char_start": 254481,
+              "char_end": 255245
+            },
+            {
+              "doc_id": "gstcouncil-minute-48",
+              "score": null,
+              "char_start": 56451,
+              "char_end": 57643
+            }
+          ],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q04",
+          "question": "Are emergency arbitrator orders binding on the tribunal once it is constituted?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 0,
+              "char_end": 1077
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 47548,
+              "char_end": 48676
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": null,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "gst-notif-1010462",
+              "score": null,
+              "char_start": 37036,
+              "char_end": 38222
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q05",
+          "question": "What disclosure must an arbitrator make about independence and impartiality?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "epfo-circ-065893c8b220",
+              "score": null,
+              "char_start": 13566,
+              "char_end": 14465
+            },
+            {
+              "doc_id": "pf-rule-epf-scheme-1952",
+              "score": null,
+              "char_start": 216220,
+              "char_end": 216642
+            },
+            {
+              "doc_id": "pf-rule-epf-scheme-1952",
+              "score": null,
+              "char_start": 103679,
+              "char_end": 104668
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q06",
+          "question": "What is the difference between the seat and the venue of arbitration?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "lexg-004",
+              "score": null,
+              "char_start": 1031,
+              "char_end": 2017
+            },
+            {
+              "doc_id": "lexg-004",
+              "score": null,
+              "char_start": 0,
+              "char_end": 1029
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": null,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 134626,
+              "char_end": 135750
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q07",
+          "question": "How should a tribunal allocate costs?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": null,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 44645,
+              "char_end": 45544
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 48678,
+              "char_end": 49830
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 33398,
+              "char_end": 34563
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 44693,
+              "char_end": 45797
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q08",
+          "question": "Can a tribunal award interest on the sum awarded?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": null,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 48678,
+              "char_end": 49830
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": null,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 1182,
+              "char_end": 2381
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q09",
+          "question": "When does arbitration commence for limitation purposes?",
+          "expected_doc_id": "lexg-006",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": null,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": null,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "question_id": "q10",
+          "question": "Do allegations of fraud make a dispute non-arbitrable?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 0,
+              "char_end": 993
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": null,
+              "char_start": 0,
+              "char_end": 1172
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": null,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": null,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q11",
+          "question": "When must a court refer parties to arbitration?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": null,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": null,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": null,
+              "char_start": 0,
+              "char_end": 993
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q12",
+          "question": "When may a tribunal permit redaction of commercially sensitive material?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": null,
+              "char_start": 0,
+              "char_end": 1138
+            },
+            {
+              "doc_id": "lexg-008",
+              "score": null,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 47548,
+              "char_end": 48676
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 44645,
+              "char_end": 45544
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": null,
+              "char_start": 10584,
+              "char_end": 11207
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q13",
+          "question": "Does confidentiality extend to the fact that an award has been made?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": null,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": null,
+              "char_start": 1087,
+              "char_end": 2027
+            },
+            {
+              "doc_id": "lexg-005",
+              "score": null,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": null,
+              "char_start": 9429,
+              "char_end": 10583
+            },
+            {
+              "doc_id": "epfo-circ-855bed60e271",
+              "score": null,
+              "char_start": 43179,
+              "char_end": 44137
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q14",
+          "question": "Which fixture states that a change of hearing venue does not change the seat?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": null,
+              "char_start": 29566,
+              "char_end": 30679
+            },
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": null,
+              "char_start": 44064,
+              "char_end": 45062
+            },
+            {
+              "doc_id": "gstcouncil-minute-50",
+              "score": null,
+              "char_start": 298925,
+              "char_end": 299892
+            },
+            {
+              "doc_id": "gstcouncil-minute-50",
+              "score": null,
+              "char_start": 131880,
+              "char_end": 133046
+            },
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": null,
+              "char_start": 7479,
+              "char_end": 8307
+            }
+          ],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q15",
+          "question": "What limit applies to redaction of the tribunal's reasoning?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": null,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": null,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": null,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": null,
+              "char_start": 77781,
+              "char_end": 78887
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": null,
+              "char_start": 46834,
+              "char_end": 47778
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
       "method": "graph_assisted",
       "questions": 15,
-      "mean_recall_at_5": 0.0,
-      "mean_precision_at_5": 0.0,
-      "mean_mrr": 0.0,
-      "note": "Neo4j unavailable; graph-assisted retrieval not executed",
-      "per_question": []
+      "mean_recall_at_5": 0.8667,
+      "mean_precision_at_5": 0.1733,
+      "mean_mrr": 0.8167,
+      "per_question": [
+        {
+          "question_id": "q01",
+          "question": "What did the court hold about whether an arbitration clause survives termination of the underlying contract?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1189
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.99918616,
+              "char_start": 1174,
+              "char_end": 2368
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 993
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.99999756,
+              "char_start": 0,
+              "char_end": 1030
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q02",
+          "question": "Can an arbitral tribunal rule on its own jurisdiction?",
+          "expected_doc_id": "lexg-001",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 1.0,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.9984994,
+              "char_start": 48896,
+              "char_end": 49999
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.99988264,
+              "char_start": 0,
+              "char_end": 1077
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.8852593,
+              "char_start": 0,
+              "char_end": 1172
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.64463305,
+              "char_start": 995,
+              "char_end": 2178
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q03",
+          "question": "When may an award be set aside for patent illegality?",
+          "expected_doc_id": "lexg-002",
+          "results": [
+            {
+              "doc_id": "pf-rule-startup-definition-2016-gsr180e",
+              "score": 0.03194197,
+              "char_start": 11186,
+              "char_end": 12327
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 1e-15,
+              "char_start": 48896,
+              "char_end": 49999
+            },
+            {
+              "doc_id": "gstcouncil-minute-38",
+              "score": 0.99988776,
+              "char_start": 149009,
+              "char_end": 150116
+            },
+            {
+              "doc_id": "gstcouncil-minute-39",
+              "score": 0.9910322,
+              "char_start": 127953,
+              "char_end": 129107
+            },
+            {
+              "doc_id": "gstcouncil-minute-48",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 676
+            }
+          ],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q04",
+          "question": "Are emergency arbitrator orders binding on the tribunal once it is constituted?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1077
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.99999994,
+              "char_start": 48678,
+              "char_end": 49830
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 1.3680369e-06,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "gst-notif-1010462",
+              "score": 0.9991398,
+              "char_start": 23572,
+              "char_end": 24723
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q05",
+          "question": "What disclosure must an arbitrator make about independence and impartiality?",
+          "expected_doc_id": "lexg-003",
+          "results": [
+            {
+              "doc_id": "lexg-003",
+              "score": 0.99992716,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.9697575,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "epfo-circ-065893c8b220",
+              "score": 7.9041727e-14,
+              "char_start": 4426,
+              "char_end": 5609
+            },
+            {
+              "doc_id": "pf-rule-epf-scheme-1952",
+              "score": 3.8348295e-05,
+              "char_start": 87960,
+              "char_end": 89133
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 1.9984014e-15,
+              "char_start": 1191,
+              "char_end": 2378
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q06",
+          "question": "What is the difference between the seat and the venue of arbitration?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "lexg-004",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1029
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1030
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1189
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 653
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 5.3750196e-06,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q07",
+          "question": "How should a tribunal allocate costs?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": 0.9999599,
+              "char_start": 0,
+              "char_end": 1126
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1181
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.31380913,
+              "char_start": 33398,
+              "char_end": 34563
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q08",
+          "question": "Can a tribunal award interest on the sum awarded?",
+          "expected_doc_id": "lexg-005",
+          "results": [
+            {
+              "doc_id": "lexg-005",
+              "score": 1.0,
+              "char_start": 1128,
+              "char_end": 2096
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.9850697,
+              "char_start": 1182,
+              "char_end": 2381
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.7963298,
+              "char_start": 0,
+              "char_end": 1172
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.46632534,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 993
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q09",
+          "question": "When does arbitration commence for limitation purposes?",
+          "expected_doc_id": "lexg-006",
+          "results": [
+            {
+              "doc_id": "lexg-001",
+              "score": 0.99908537,
+              "char_start": 0,
+              "char_end": 1189
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 4.2044146e-13,
+              "char_start": 1079,
+              "char_end": 2131
+            },
+            {
+              "doc_id": "lexg-007",
+              "score": 0.25614938,
+              "char_start": 995,
+              "char_end": 2178
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.99999726,
+              "char_start": 0,
+              "char_end": 1030
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1172
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "question_id": "q10",
+          "question": "Do allegations of fraud make a dispute non-arbitrable?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 993
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.97359556,
+              "char_start": 0,
+              "char_end": 1172
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.9777461,
+              "char_start": 0,
+              "char_end": 1030
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.6812492,
+              "char_start": 0,
+              "char_end": 1189
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q11",
+          "question": "When must a court refer parties to arbitration?",
+          "expected_doc_id": "lexg-007",
+          "results": [
+            {
+              "doc_id": "lexg-007",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 993
+            },
+            {
+              "doc_id": "lexg-006",
+              "score": 0.9999991,
+              "char_start": 1032,
+              "char_end": 1987
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.99998575,
+              "char_start": 0,
+              "char_end": 1189
+            },
+            {
+              "doc_id": "lexg-002",
+              "score": 0.99990416,
+              "char_start": 1174,
+              "char_end": 2368
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q12",
+          "question": "When may a tribunal permit redaction of commercially sensitive material?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 1.0,
+              "char_start": 0,
+              "char_end": 1138
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 1.0,
+              "char_start": 47548,
+              "char_end": 48676
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1085
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q13",
+          "question": "Does confidentiality extend to the fact that an award has been made?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 1.0,
+              "char_start": 1140,
+              "char_end": 2216
+            },
+            {
+              "doc_id": "gst-circ-1003256",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1085
+            },
+            {
+              "doc_id": "lexg-005",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1126
+            },
+            {
+              "doc_id": "epfo-circ-855bed60e271",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1191
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "question_id": "q14",
+          "question": "Which fixture states that a change of hearing venue does not change the seat?",
+          "expected_doc_id": "lexg-004",
+          "results": [
+            {
+              "doc_id": "gst-notif-1000996",
+              "score": 1e-20,
+              "char_start": 0,
+              "char_end": 1009
+            },
+            {
+              "doc_id": "gstcouncil-minute-50",
+              "score": 0.9541815,
+              "char_start": 10124,
+              "char_end": 11207
+            }
+          ],
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "question_id": "q15",
+          "question": "What limit applies to redaction of the tribunal's reasoning?",
+          "expected_doc_id": "lexg-008",
+          "results": [
+            {
+              "doc_id": "lexg-008",
+              "score": 0.9999412,
+              "char_start": 0,
+              "char_end": 1138
+            },
+            {
+              "doc_id": "lexg-001",
+              "score": 0.8574158,
+              "char_start": 1191,
+              "char_end": 2378
+            },
+            {
+              "doc_id": "lexg-003",
+              "score": 0.9524344,
+              "char_start": 0,
+              "char_end": 1077
+            },
+            {
+              "doc_id": "pf-rule-epf-act-1952",
+              "score": 0.973739,
+              "char_start": 48678,
+              "char_end": 49830
+            },
+            {
+              "doc_id": "gstcouncil-minute-49",
+              "score": 0.91490877,
+              "char_start": 16846,
+              "char_end": 18034
+            }
+          ],
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        }
+      ]
     }
   ],
   "citation_resolution": {

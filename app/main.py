@@ -29,6 +29,10 @@ from app.db import connection
 from app.graph import GraphClient, GraphUnavailable
 from app.graph_reconcile import reconcile
 from app.graphrag.reconcile import reconcile_graphrag
+from app.graphrag.schemas import (
+    COMPLIANCE_ENTITY_TYPES,
+    COMPLIANCE_RELATIONSHIP_TYPES,
+)
 from app.highlight import highlight_segments, query_terms
 from app.hybrid_search import hybrid_search
 from app.search import (
@@ -39,6 +43,29 @@ from app.search import (
 )
 
 APP_DIR = Path(__file__).resolve().parent
+
+LEGACY_CITATION_LABELS: tuple[str, ...] = ("Case", "Chunk", "Provision")
+CITATION_GRAPH_LABELS: tuple[str, ...] = (
+    COMPLIANCE_ENTITY_TYPES + LEGACY_CITATION_LABELS
+)
+GRAPH_ENTITY_COLORS: dict[str, str] = {
+    "Circular": "#1f77b4",
+    "Notification": "#ff7f0e",
+    "Section": "#2ca02c",
+    "HSN": "#d62728",
+    "Rule": "#9467bd",
+}
+GRAPH_EDGE_COLORS: dict[str, str] = {
+    "AMENDS": "#8c564b",
+    "SUPERSEDES": "#e377c2",
+    "APPLIES_TO_HSN": "#bcbd22",
+    "CITES": "#17becf",
+    "EFFECTIVE_FROM": "#aec7e8",
+}
+CITATION_GRAPH_LEGEND: dict[str, str] = {
+    **GRAPH_ENTITY_COLORS,
+    **GRAPH_EDGE_COLORS,
+}
 
 app = FastAPI(
     title="LexGraph",
@@ -887,7 +914,7 @@ def api_graph_full(
     """Return a bounded subgraph for visualization.
 
     Views:
-    - citation: Case/Chunk/Provision nodes + CITES edges (bounded depth 2, fan-out 10)
+    - citation: compliance/citation nodes + typed compliance and CITES edges (bounded depth 2, fan-out 10)
     - entity: Entity/Concept nodes + RELATES_TO edges
     - community: Entity nodes colored by community_id; community summaries from PostgreSQL
 
@@ -971,10 +998,10 @@ def _build_citation_graph(
     types: str | None,
     doc: str | None,
 ) -> dict:
-    """Build citation graph (Case/Chunk/Provision + CITES edges)."""
+    """Build citation/compliance graph (legacy labels + compliance types)."""
 
-    type_filter = set(types.split(",")) if types else {"Case", "Chunk", "Provision"}
-    allowed_labels = sorted(type_filter & {"Case", "Chunk", "Provision"})
+    type_filter = set(types.split(",")) if types else set(CITATION_GRAPH_LABELS)
+    allowed_labels = sorted(type_filter & set(CITATION_GRAPH_LABELS))
     doc_filter = doc.strip() if doc else None
 
     with client.session() as session:
@@ -982,11 +1009,31 @@ def _build_citation_graph(
         where_clauses = []
         params = {"limit": limit}
 
+        label_conditions: list[str] = []
         if allowed_labels:
-            label_clause = " OR ".join(f"n:{label}" for label in allowed_labels)
-        else:
-            label_clause = "false"
-        where_clauses.append(f"({label_clause})")
+            label_conditions.append(
+                "("
+                + " OR ".join(f"n:{label}" for label in allowed_labels)
+                + ")"
+            )
+        compliance_labels = [
+            label
+            for label in allowed_labels
+            if label in COMPLIANCE_ENTITY_TYPES
+        ]
+        if compliance_labels:
+            # GraphRAG projection keeps :Entity/:Concept labels and stores the
+            # domain type in entity_type; match that property as well as any
+            # explicit compliance labels.
+            label_conditions.append(
+                "(n.entity_type IN $compliance_entity_types)"
+            )
+            params["compliance_entity_types"] = compliance_labels
+        where_clauses.append(
+            "(" + " OR ".join(label_conditions) + ")"
+            if label_conditions
+            else "false"
+        )
 
         if doc_filter:
             where_clauses.append(
@@ -1010,6 +1057,7 @@ def _build_citation_graph(
 
         nodes = []
         node_ids = set()
+        node_key_to_id: dict[tuple[str, int], str] = {}
         for record in node_records:
             node = record["n"]
             degree = record.get("degree", 0)
@@ -1017,15 +1065,31 @@ def _build_citation_graph(
             if raw_labels is None:
                 raw_labels = getattr(node, "labels", ())
             labels = list(raw_labels)
-            label = labels[0] if labels else "Unknown"
+            stored_label = labels[0] if labels else "Unknown"
             props = dict(node)
-            pg_id = props.pop("pg_document_id", None) or props.pop("pg_chunk_id", None) or -1
+            entity_type_prop = str(props.get("entity_type") or "")
+            label = (
+                entity_type_prop
+                if stored_label in {"Entity", "Concept"}
+                and entity_type_prop in COMPLIANCE_ENTITY_TYPES
+                else stored_label
+            )
+            pg_id = props.pop("pg_document_id", None)
+            if pg_id is None:
+                pg_id = props.pop("pg_chunk_id", None)
+            if pg_id is None:
+                pg_id = props.pop("pg_entity_id", None)
+            if pg_id is None:
+                pg_id = -1
             props.pop("pg_table", "unknown")
 
             node_id = f"{label.lower()}-{pg_id}"
             nodes.append({
                 "id": node_id,
-                "label": props.get("doc_id") or props.get("title") or f"{label} {pg_id}",
+                "label": props.get("doc_id")
+                or props.get("title")
+                or props.get("name")
+                or f"{label} {pg_id}",
                 "type": label,
                 "degree": degree,
                 "community": None,
@@ -1034,8 +1098,10 @@ def _build_citation_graph(
                 "color": _node_color(label),
             })
             node_ids.add(node_id)
+            node_key_to_id[(str(label).lower(), int(pg_id))] = node_id
 
         # Fetch edges between selected nodes
+        edges = []
         if node_ids:
             edge_query = """
             MATCH (a:Case)-[r:CITES]->(b:Case)
@@ -1055,31 +1121,100 @@ def _build_citation_graph(
                 if n["type"] == "Case" and n["id"].startswith("case-")
             ]
             edge_params = {"node_case_ids": node_case_ids, "limit": limit}
-            edge_records = session.run(edge_query, edge_params).data()
+            if node_case_ids:
+                edge_records = session.run(edge_query, edge_params).data()
 
-            edges = []
-            for record in edge_records:
-                source_id = f"case-{record.get('source_pg')}"
-                target_id = f"case-{record.get('target_pg')}"
-                if source_id in node_ids and target_id in node_ids:
+                for record in edge_records:
+                    source_id = f"case-{record.get('source_pg')}"
+                    target_id = f"case-{record.get('target_pg')}"
+                    if source_id in node_ids and target_id in node_ids:
+                        edges.append({
+                            "id": f"cites-{record.get('source_pg')}-{record.get('target_pg')}",
+                            "source": source_id,
+                            "target": target_id,
+                            "type": "CITES",
+                            "weight": 1,
+                            "support_count": 1,
+                            "chunk_id": record.get("chunk_id"),
+                            "evidence_text": record.get("evidence_text"),
+                        })
+
+            compliance_nodes = [
+                n for n in nodes if n["type"] in COMPLIANCE_ENTITY_TYPES
+            ]
+            if compliance_nodes:
+                node_pg_ids = sorted({
+                    int(n["id"].rsplit("-", 1)[1]) for n in nodes
+                })
+                compliance_edge_query = """
+                MATCH (a)-[r]->(b)
+                WHERE type(r) IN $edge_types
+                  AND coalesce(a.pg_document_id, a.pg_chunk_id, a.pg_entity_id) IN $node_pg_ids
+                  AND coalesce(b.pg_document_id, b.pg_chunk_id, b.pg_entity_id) IN $node_pg_ids
+                RETURN labels(a) AS source_labels,
+                       labels(b) AS target_labels,
+                       a.entity_type AS source_entity_type,
+                       b.entity_type AS target_entity_type,
+                       coalesce(a.pg_document_id, a.pg_chunk_id, a.pg_entity_id) AS source_pg,
+                       coalesce(b.pg_document_id, b.pg_chunk_id, b.pg_entity_id) AS target_pg,
+                       type(r) AS rel_type,
+                       r.source_chunk_id AS chunk_id,
+                       r.evidence_text AS evidence_text
+                LIMIT $limit
+                """
+                seen_edge_ids = {edge["id"] for edge in edges}
+                compliance_records = session.run(
+                    compliance_edge_query,
+                    {
+                        "edge_types": list(COMPLIANCE_RELATIONSHIP_TYPES),
+                        "node_pg_ids": node_pg_ids,
+                        "limit": limit,
+                    },
+                ).data()
+                for record in compliance_records:
+                    source_labels = record.get("source_labels") or ()
+                    target_labels = record.get("target_labels") or ()
+                    if not source_labels or not target_labels:
+                        continue
+                    source_pg = record.get("source_pg")
+                    target_pg = record.get("target_pg")
+                    if source_pg is None or target_pg is None:
+                        continue
+                    source_type = (
+                        record.get("source_entity_type") or source_labels[0]
+                    )
+                    target_type = (
+                        record.get("target_entity_type") or target_labels[0]
+                    )
+                    source_id = node_key_to_id.get(
+                        (str(source_type).lower(), int(source_pg))
+                    )
+                    target_id = node_key_to_id.get(
+                        (str(target_type).lower(), int(target_pg))
+                    )
+                    if not source_id or not target_id:
+                        continue
+                    rel_type = str(record.get("rel_type") or "CITES")
+                    edge_id = f"{rel_type.lower()}-{source_id}-{target_id}"
+                    if edge_id in seen_edge_ids:
+                        continue
+                    seen_edge_ids.add(edge_id)
                     edges.append({
-                        "id": f"cites-{record.get('source_pg')}-{record.get('target_pg')}",
+                        "id": edge_id,
                         "source": source_id,
                         "target": target_id,
-                        "type": "CITES",
+                        "type": rel_type,
                         "weight": 1,
                         "support_count": 1,
                         "chunk_id": record.get("chunk_id"),
                         "evidence_text": record.get("evidence_text"),
                     })
-        else:
-            edges = []
 
         truncated = len(node_records) >= limit
         suggest = None
         if truncated:
             suggest = {
-                "available_types": ["Case", "Chunk", "Provision"],
+                "available_types": list(CITATION_GRAPH_LABELS),
                 "available_communities": [],
                 "doc_filter_example": "lexg-001",
             }
@@ -1090,11 +1225,7 @@ def _build_citation_graph(
             "truncated": truncated,
             "node_count": len(nodes),
             "edge_count": len(edges),
-            "legend": {
-                "Case": "#1f77b4",
-                "Chunk": "#ff7f0e",
-                "Provision": "#2ca02c",
-            },
+            "legend": dict(CITATION_GRAPH_LEGEND),
             "warnings": ["truncated to 500 nodes"] if truncated else [],
             "suggest": suggest,
         }
@@ -1579,6 +1710,32 @@ def api_graph_node(node_id: str) -> JSONResponse:
 
                     passages = _entity_evidence_passages(pg_id)
 
+            elif node_type.lower() in {
+                entity_type.lower() for entity_type in COMPLIANCE_ENTITY_TYPES
+            }:
+                # Compliance entity projected from GraphRAG (either an explicit
+                # compliance label or :Entity/:Concept with entity_type set).
+                canonical_type = next(
+                    entity_type
+                    for entity_type in COMPLIANCE_ENTITY_TYPES
+                    if entity_type.lower() == node_type.lower()
+                )
+                record = session.run(
+                    f"""
+                    MATCH (n)
+                    WHERE n.pg_entity_id = $pg_id
+                      AND (n:{canonical_type} OR n.entity_type = $entity_type)
+                    RETURN n
+                    """,
+                    {"pg_id": pg_id, "entity_type": canonical_type},
+                ).single()
+                if record:
+                    node_data = dict(record["n"])
+                    node_data["type"] = canonical_type
+                    node_data["pg_id"] = pg_id
+
+                    passages = _entity_evidence_passages(pg_id)
+
             else:
                 client.close()
                 return JSONResponse(
@@ -1633,6 +1790,7 @@ def _node_color(label: str) -> str:
         "Case": "#1f77b4",
         "Chunk": "#ff7f0e",
         "Provision": "#2ca02c",
+        **GRAPH_ENTITY_COLORS,
     }
     return colors.get(label, "#7f7f7f")
 

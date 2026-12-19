@@ -52,6 +52,126 @@ CORPORATE_SUFFIXES = {
     "corporation",
 }
 PARTY_TYPES = {"party", "arbitrator"}
+_SECTION_ACT_ALIASES: list[tuple[str, str]] = [
+    (
+        r"central\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "cgst act 2017",
+    ),
+    (r"\bcgst\s+act(?:\s*,?\s*2017)?", "cgst act 2017"),
+    (r"\bcgst\b", "cgst act 2017"),
+    (
+        r"integrated\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "igst act 2017",
+    ),
+    (r"\bigst\s+act(?:\s*,?\s*2017)?", "igst act 2017"),
+    (r"\bigst\b", "igst act 2017"),
+    (
+        r"state\s+goods\s+and\s+services\s+tax\s+act(?:\s*,?\s*2017)?",
+        "sgst act 2017",
+    ),
+    (r"\bsgst\s+act(?:\s*,?\s*2017)?", "sgst act 2017"),
+    (
+        r"union\s+territory\s+goods\s+and\s+services\s+tax\s+act"
+        r"(?:\s*,?\s*2017)?",
+        "utgst act 2017",
+    ),
+    (r"\butgst\s+act(?:\s*,?\s*2017)?", "utgst act 2017"),
+    (
+        r"employees['\u2019]?\s+provident\s+funds?\s+and\s+miscellaneous\s+"
+        r"provisions\s+act(?:\s*,?\s*1952)?",
+        "epf act 1952",
+    ),
+    (r"\bepf\s*(?:&|and)\s*mp\s*act(?:\s*,?\s*1952)?", "epf act 1952"),
+    (r"\bepf\s+act(?:\s*,?\s*1952)?", "epf act 1952"),
+    (
+        r"employees['\u2019]?\s+provident\s+funds?\s+scheme(?:\s*,?\s*1952)?",
+        "epf scheme 1952",
+    ),
+    (r"\bepf\s+scheme(?:\s*,?\s*1952)?", "epf scheme 1952"),
+    (r"employees['\u2019]?\s+pension\s+scheme(?:\s*,?\s*1995)?", "eps 1995"),
+    (
+        r"employees['\u2019]?\s+deposit\s+linked\s+insurance\s+scheme"
+        r"(?:\s*,?\s*1976)?",
+        "edli scheme 1976",
+    ),
+]
+
+
+def _canonical_circular_notification(name: str, entity_type: str) -> str | None:
+    """Canonical (kind, number, year) key for Circular / Notification names."""
+
+    text = unicodedata.normalize("NFKC", name).casefold()
+    kind = "circular" if entity_type == "Circular" else "notification"
+    match = re.search(
+        r"(?<!\d)(\d{1,4})\s*/\s*(\d{1,2})\s*/\s*(\d{4})(?!\d)", text
+    )
+    if match:
+        number = f"{int(match.group(1))}/{int(match.group(2))}"
+        year = match.group(3)
+    else:
+        match = re.search(r"(?<!\d)(\d{1,4})\s*/\s*(\d{4})(?!\d)", text)
+        if not match:
+            return None
+        number = str(int(match.group(1)))
+        year = match.group(2)
+    return f"{kind}:{number}:{year}"
+
+
+def _canonical_section(name: str) -> str | None:
+    """Canonical (act, section_number) key for Section references."""
+
+    text = unicodedata.normalize("NFKC", name).casefold()
+    match = re.search(
+        r"(?<![a-z])(?:section|sec\.?|s\.)\s*"
+        r"(\d+[a-z]?(?:\s*\(\s*\d+[a-z]?\s*\))?)",
+        text,
+    )
+    if not match:
+        return None
+    number = re.sub(r"\s+", "", match.group(1))
+    act = ""
+    for pattern, canonical in _SECTION_ACT_ALIASES:
+        if re.search(pattern, text):
+            act = canonical
+            break
+    if not act:
+        act_match = re.search(
+            r"\bof\s+(?:the\s+)?"
+            r"([a-z][a-z\s,&.\u2019'\-]{2,60}?(?:act|scheme|rules?)"
+            r"(?:\s*,?\s*\d{4})?)",
+            text,
+        )
+        if act_match:
+            act = re.sub(r"\s+", " ", act_match.group(1)).strip(" ,.")
+    return f"section:{act}:{number}"
+
+
+def _canonical_hsn(name: str) -> str | None:
+    """Resolve HSN codes by their exact digits."""
+
+    text = unicodedata.normalize("NFKC", name)
+    match = re.search(r"(?<!\d)(\d{4,8})(?!\d)", text)
+    if not match:
+        return None
+    return match.group(1)
+
+
+def _canonical_rule(name: str) -> str | None:
+    """Canonical rule key for Rule references such as Rule 36(4)."""
+
+    text = unicodedata.normalize("NFKC", name).casefold()
+    match = re.search(
+        r"(?<![a-z])(?:pf\s+)?rule\s*[:.]?\s*"
+        r"(\d+[a-z]?(?:\s*\([^)]{1,12}\))?)",
+        text,
+    )
+    if not match:
+        match = re.search(r"(\d+[a-z]?(?:\s*\([^)]{1,12}\))?)", text)
+    if not match:
+        return None
+    number = re.sub(r"\s+", "", match.group(1))
+    return f"rule:{number}"
+
 
 RESOLUTION_PROMPT = """You resolve duplicate entity names extracted from a legal corpus.
 
@@ -97,6 +217,23 @@ def normalize_entity_name(name: str, entity_type: str) -> str:
     stripping make "A. Rao" and "RAO" compare equal, while distinct case
     citations remain distinct.
     """
+
+    if entity_type in {"Circular", "Notification"}:
+        canonical = _canonical_circular_notification(name, entity_type)
+        if canonical:
+            return canonical
+    elif entity_type == "Section":
+        canonical = _canonical_section(name)
+        if canonical:
+            return canonical
+    elif entity_type == "HSN":
+        canonical = _canonical_hsn(name)
+        if canonical:
+            return canonical
+    elif entity_type == "Rule":
+        canonical = _canonical_rule(name)
+        if canonical:
+            return canonical
 
     text = unicodedata.normalize("NFKC", name).casefold()
     text = re.sub(r"[^a-z0-9\s]", " ", text)

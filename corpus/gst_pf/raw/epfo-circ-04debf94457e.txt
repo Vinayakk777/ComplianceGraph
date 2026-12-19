@@ -1,0 +1,313 @@
+Through Web Circulation Only
+
+कम[चारȣ भͪ वç य Ǔनͬ ध संगठन
+Employees’ Provident Fund Organisation
+(Įम एवं रोजगार मंğालय, भारत सरकार)
+(Ministry of Labour & Employment, Govt. Of India)
+मुÉ य काया[लय/Head Office
+भͪ वç य Ǔनͬ ध भवन, 14 भीकाएजी कामा Ü लेस, नई Ǒदã लȣ – 110066.
+Bhavishya Nidhi Bhawan,14-Bhikaiji Cama Place, New Delhi-110066
+www.epfindia.gov.inwww.epfindia.nic.in
+
+No. WSU/2020/Multi-location settlement of claims/
+       Date:04.11.2020
+
+To
+
+All Addl. CPFC (Zones),
+All Regional P.F. Commissioners-Incharge of
+Regional Offices.
+
+Sub: Multi-location settlement of claims.
+Ref:
+WSU/2020-21/SOP   dated 09.06.2020
+
+Sir/Madam,
+
+1. A facility for the streamlining of the process related to the mapping of the Regional Offices
+as DRO/CRO and the mapping of the officials to be engaged in the multi-location claim
+settlement has been functional by IS Division.
+
+2. The functionality provided is as follows:
+
+a) WSU section in HO will map the DRO and the CRO offices based on requests received
+from zonal ACC.
+
+b) The CRO from their login can offer their SSA/Sr SSA for the mapped DRO. The CRO will
+be free to add more SSA/SSSA or revoke previously assigned SSA/SSSA.
+
+c) The DRO can assign the User ids to the offered SSA/SSSA and when not in need they
+can revoke the rights.
+
+3. The following instructions are issued in this regard:
+
+a) In the first instance, As far as possible, the DRO and CRO will be from within the zone
+itself. Any request for distribution of work between two offices within a zone has to be
+made by the DRO to the Zonal ACC. The Zonal ACC has to then identify the CRO from
+among the other offices in the zone and then forward the request to map the CRO or CROs
+proposed against the DRO to WSU section and then WSU section will map the same.
+Similarly for any revoking or change of the mapping of the CROs and DROs the request will
+be forwarded by the zonal ACC. The ACC Zone will forward all such request for mapping of
+the DRO-CRO to the RPFC-I, WSU at rc.wsu@epfindia.gov.in
+
+b)  In case the workload
+Mumbai (Bandra) Mumba
+Linked Zone. This arrange
+failure in any of the Z
+arrangement is vice-versa
+
+ S.NO.
+1
+Mumbai - I
+2
+Mumbai - I
+3
+Gujarat (HQ
+4
+Delhi & Utt
+Laddakh
+5
+Haryana
+6
+Telangana
+7
+Chennai &
+8
+Bengaluru
+9
+WB, A&N Is
+(Kolkata)
+10
+Maharashtr
+11
+Tamil Nadu
+
+c) The ACC Zone where t
+to accept the distribution
+officials from such CROs t
+of the distribution and p
+CRO against the DRO in t
+
+d) The existing mapping
+before the issue of this di
+
+4. Further, in certain situat
+necessary for the mappin
+"B" so that he/she may b
+therein. As this is an ope
+mapping/revoking also.
+
+(This has approva
+
+Copy to:
+RPFC I IS Division…with a re
+for mapping of DRO-CRO is lau
+d of all the offices within the zone is very hig
+ai II (Thane) Bangalore etc, then the CRO can b
+ement is also proposed as a back up in the case
+Zones and all the existing zones shall have
+a as given below.
+Zonal Office
+Link Zona
+I (Bandra) Zone
+Rajasthan (Jaipu
+II (Thane)
+Bihar & Jharkhan
+Q)
+Madhya Pradesh
+tarakhand, J&K and
+UP (Kanpur)
+Punjab & HP (CH
+(Hyd)
+AP (Vijaywada)
+Puducherry Zone
+Tamil Nadu (Coim
+(BGL) (HQ)
+KN & Goa (Hubli)
+slands & Sikkim
+NER (Guwahati)
+ra (Pune)
+Odisha (BBR)
+u (Coimbatore)
+Kerala & Lakshad
+the DRO is located will request the ACC Zone o
+n of work from the DRO and propose the CROs
+to be mapped against the DRO, and on receipt
+roposal shall forward the request to WSU for t
+the module.
+gs of DRO and CRO for multi-location claim
+irections will continue.
+tions where an officer is holding additional c
+ng an Officer who is posted in Office "A" to be
+be allotted a user id in Office B and can perform
+rational requirement, the above functionality ca
+al of Central P.F. Commissioner).
+equest to upload this circular on website after
+nched.
+h as in the case of
+be mapped from the
+e of any operational
+a LINK zone and
+al Office
+ur)
+nd
+h & Chattisgarh
+HD)
+mbatore)
+)
+dweep
+of the LINKED ZONE
+and the number of
+of such acceptance
+the mapping of the
+ settlements made
+charge, it becomes
+mapped with Office
+m the tasks attached
+an be used for such
+Yours faithfully,
+
+(Salil Sankar)
+RPFC-I (WSU)
+r the functionality
+
+MULTILOCATION LOCATION CLAIMS
+Delegating Regional Office – Collaborating Regional Office and
+EID MAPPING
+
+(IS Division)
+Employees’ Provident Fund Organisation
+Ministry of Labour
+Govt. Of India
+
+             Instruction Manual for
+
+Page 2 of 18
+
+DOCUMENT UPDATE HISTORY
+
+S.
+No
+Date of
+Submission /
+Change
+Description
+Document
+Version
+No.
+TECHNICAL TEAM
+1.
+  16-10-2020
+Draft version
+for review
+1.0
+Sh.  R. Suresh Kumar, DD(IS),NDC
+Sh. Vikram Dattatri, AD(IS), NDC
+Ms. Divya Arora, AD(IS), NDC
+Sh. Yogesh Kumar , DPA, NDC
+
+Page 3 of 18
+Work Study Unit (WSU) with map the CROs with DROs.  Only afte the mapping the  details  of  DROs/CROs by
+WSU the DRO/CRO details will be available in the respective DRO/CRO s logins.
+WSU USER HEAD OFFICE:-
+
+CLICK MULTILOCATION CLAIMS:-
+
+Page 4 of 18
+CLICK WSU MAPPING:-
+Select the DRO to be mapped to CROs.
+
+SELECT OFFICE:-
+
+Page 5 of 18
+TICK THE ADD CHECK BOXES OF REQUIRED OFFICES:-
+
+GO TO BOTTOM  ENTER REMARKS  CLICK SUBMIT BUTTON:-
+
+TO CHECK SEELCT THE DRO:-
+
+Page 6 of 18
+
+SIMILARLY WSU CAN REMOVE THE ADDED OFFICE BY TICKING THE REMOVE CHECKBOX AGAINS THE
+REQUIRED OFFICE, ENTERING REMARKS AND CLICKING SUBMIT BUTTON.
+PLEASE NOTE THAT BEFORE REMOVING AN OFFICE FROM THE MAPPING LIST, FIRST ALL THE APPROVED
+USERS NEEDS TO BE REMOVED BY CROs. OTHERWISE THE FOLLOWING ERROR WILL BE DISPLAYED:-
+
+Page 7 of 18
+ON SUCCESSFUL REMOVAL:-
+
+Page 8 of 18
+FIELD OFFICES ACTIVITIES(DRO/CRO).
+On receipt of Request from DRO, the CRO can share the details of Dealing Assistant.
+The role of sharing the Dealing Assistant Details( only SSA,SSSA) from an CRO to DRO is available in the logins
+of RPFC-I,RPFC-2 and APFC.
+LOGIN SCREEN FOR MULTILOCATION PAGE:-
+
+AFTER SUCCESSFUL LOGIN:-
+
+Page 9 of 18
+
+To Add/share Dealing Assistant Details
+MULTILOCATION CLAIM  CRO  ADD USER CRO:-
+
+ENTER ATLEAST FIRST TWO LETTERS OF EID:-
+
+Page 10 of 18
+
+SELECT EID  CLICK SEARCH BUTTON:-
+
+CLICK ADD ROW BUTTON:-
+
+Page 11 of 18
+
+SELECT the required DRO  CLICK SUBMIT BUTTON:-
+
+ENTER REMARKS  CLICK SUBMIT BUTTON:-
+
+Page 12 of 18
+
+On submission
+DATA SUCCESFULLY UPLOADED SCREEN IS DISPLAYED:-
+
+Page 13 of 18
+DRO (DELEGATING REGIONAL OFFICE)
+The role of accepting/Revoking the Dealing Assistant Details from an CRO to DRO is available in the logins of
+AC and above  posted in the DRO
+
+MULTILOCATION CLAIM  DRO  CLICK APPROVE USER DRO :-
+
+Page 14 of 18
+SELECT GUNTUR :-
+
+Upon selection of the CRO all the EIDs shared will be displayed for want of DROs  PDB userid.  DRO need to
+create the user id and enter the userid, from date and up to date the service of the DA is required.
+CLICK SUBMIT:-
+
+Page 15 of 18
+ENTER USERID AND TICK APPROVAL CHECK BOX :-
+
+CLICK SUBMIT BUTTON:-
+
+Afte the data is submitted sucessfully, the DA from CRO can acess the PDB of DRO,
+
+Page 16 of 18
+Revocation of USER from DRO/CRO
+ EIDs Already mapped with CRO to DRO can be revoked at any time by CRO/DRO.
+MULTILOCATION CLAIM  DRO  REVOKE USER DRO  SELECT OFFICE
+
+TICK THE REVOCATION CHECK BOX AND CLICK SUBMIT BUTTON:-
+
+Page 17 of 18
+
+MULTILOCATION CLAIMS DRO EID STATUS  ENTER EID  CLICK GET STATUS:-
+
+CLICK HISTORY:-
+
+Page 18 of 18
+MULTILOCATION CLAIMS  MULTILOCTION DASHBOARD:-
+
+CLICK THE RESPECTIVE NUMBER HYPERLINK AND THE LIST WILL BE DOWNLOADED IN EXCEL FORMAT
+
+MULTILOCATION DASHBOARD:-
+
+******************************************END****************************************

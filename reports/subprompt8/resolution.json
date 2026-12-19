@@ -1,0 +1,13 @@
+﻿{
+  "entities_seen": 3956,
+  "canonical_entities": 923,
+  "aliases_merged": 3033,
+  "exact_merges": 2001,
+  "normalized_merges": 1032,
+  "llm_confirmed_merges": 0,
+  "ambiguous_candidates": 1,
+  "llm_used": false,
+  "model": null,
+  "scoped_documents": null,
+  "errors": []
+}
